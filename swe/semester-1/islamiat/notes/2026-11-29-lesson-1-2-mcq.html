@@ -1,0 +1,469 @@
+<title>Islamiat Exam MCQs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column; sticky score bar; questions grouped under each exam question */
+:root{
+  --bg:#F3F6F4; --surface:#FFFFFF; --ink:#16201A; --muted:#58665D; --line:#D8E1DB;
+  --accent:#2E7D32; --accent-soft:#E3F1E4; --on-accent:#FFFFFF;
+  --good:#1E7B45; --good-soft:#E2F4E8; --bad:#C0392B; --bad-soft:#FBE7E4;
+  --hadith:#B3540F; --chip:#EEF2EF;
+  --display:'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --body:'Inter', 'Segoe UI', system-ui, sans-serif;
+  --bangla:'Hind Siliguri', 'Nirmala UI', 'Vrinda', sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1411; --surface:#161F1A; --ink:#E4ECE6; --muted:#9BAAA1; --line:#2A3630;
+    --accent:#6CC07A; --accent-soft:#1E3324; --on-accent:#0E1411;
+    --good:#6CC98C; --good-soft:#163222; --bad:#F08A7E; --bad-soft:#3A1D1A;
+    --hadith:#F0A86A; --chip:#1D2722; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1411; --surface:#161F1A; --ink:#E4ECE6; --muted:#9BAAA1; --line:#2A3630;
+  --accent:#6CC07A; --accent-soft:#1E3324; --on-accent:#0E1411;
+  --good:#6CC98C; --good-soft:#163222; --bad:#F08A7E; --bad-soft:#3A1D1A;
+  --hadith:#F0A86A; --chip:#1D2722; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--body); font-size:15px; line-height:1.55;}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--surface);}
+.wrap{max-width:760px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); padding-block:28px 64px;}
+.bn{font-family:var(--bangla); line-height:1.6;}
+header.page{display:grid; gap:6px; margin-bottom:18px;}
+.eyebrow{font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:600;}
+h1{font-family:var(--display); font-size:clamp(26px, 5vw, 34px); line-height:1.15; margin:0; text-wrap:balance;}
+.lede{color:var(--muted); margin:0; max-width:62ch;}
+
+.bar{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--surface); border:1px solid var(--line); border-radius:10px;
+  padding:12px 14px; display:grid; gap:10px; margin-bottom:22px;}
+.bar-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;}
+.seg{display:inline-flex; background:var(--chip); border-radius:8px; padding:3px; gap:2px;}
+.seg button{border:0; background:transparent; color:var(--muted); font:600 13px var(--body); padding:6px 12px; border-radius:6px; cursor:pointer;}
+.seg button[aria-pressed="true"]{background:var(--surface); color:var(--ink); box-shadow:0 1px 2px rgba(0,0,0,.12);}
+.stats{display:flex; gap:14px; font-variant-numeric:tabular-nums; font-size:13px; color:var(--muted);}
+.stats b{color:var(--ink); font-size:15px;}
+.progress{height:6px; background:var(--chip); border-radius:99px; overflow:hidden; display:flex;}
+.progress span{display:block; height:100%;}
+.progress .p-good{background:var(--good);} .progress .p-bad{background:var(--bad);}
+.btn{border:1px solid var(--line); background:var(--surface); color:var(--ink); font:600 13px var(--body); padding:6px 12px; border-radius:8px; cursor:pointer;}
+.btn:hover{border-color:var(--accent);}
+.btn.danger{color:var(--bad);}
+.confirm{display:flex; gap:8px; align-items:center; font-size:13px; color:var(--muted); flex-wrap:wrap;}
+
+.group{margin:30px 0 12px; display:grid; gap:2px;}
+.group .tag{font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
+.group h2{font-family:var(--display); font-size:19px; margin:0; text-wrap:balance;}
+.group .gscore{font-size:12.5px; color:var(--muted); font-variant-numeric:tabular-nums;}
+.lesson-head{margin:38px 0 4px; padding-top:18px; border-top:2px solid var(--accent);}
+.lesson-head h2{font-family:var(--display); font-size:22px; margin:0; color:var(--accent);}
+
+.q{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px; margin:10px 0; display:grid; gap:10px;}
+.q-head{display:flex; gap:10px; align-items:flex-start;}
+.num{flex:none; font:700 12px var(--display); color:var(--accent); background:var(--accent-soft); border-radius:6px; padding:3px 7px; font-variant-numeric:tabular-nums;}
+.q-text{min-width:0;}
+.q-text p{margin:0; font-weight:600;}
+.q-text .bn{font-weight:500; color:var(--muted); font-size:14px; margin-top:2px;}
+.opts{display:grid; gap:7px;}
+.opt{display:flex; gap:10px; align-items:flex-start; text-align:left; width:100%; border:1px solid var(--line); background:var(--surface);
+  color:var(--ink); font:500 14.5px var(--body); padding:9px 11px; border-radius:8px; cursor:pointer; line-height:1.45;}
+.opt:hover:not(:disabled){border-color:var(--accent); background:var(--accent-soft);}
+.opt:focus-visible,.btn:focus-visible,.seg button:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+.opt .key{flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; font:700 12px var(--display); color:var(--muted);}
+.opt:disabled{cursor:default;}
+.opt.correct{border-color:var(--good); background:var(--good-soft);}
+.opt.correct .key{background:var(--good); border-color:var(--good); color:var(--surface);}
+.opt.wrong{border-color:var(--bad); background:var(--bad-soft);}
+.opt.wrong .key{background:var(--bad); border-color:var(--bad); color:var(--surface);}
+.opt.dim{opacity:.6;}
+.verdict{font-weight:700; font-size:13px;}
+.verdict.ok{color:var(--good);} .verdict.no{color:var(--bad);}
+.exp{border-top:1px dashed var(--line); padding-top:10px; display:grid; gap:4px; font-size:14px;}
+.exp p{margin:0;}
+.exp .bn{color:var(--muted);}
+.exp .ref{font-size:12px; color:var(--muted); letter-spacing:.02em;}
+.exp .ref b{color:var(--hadith); font-weight:600;}
+
+.summary{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px; margin-top:34px; display:grid; gap:10px;}
+.summary h2{font-family:var(--display); font-size:19px; margin:0;}
+.sum-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:8px;}
+.sum-item{border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:13px; display:grid; gap:2px; min-width:0;}
+.sum-item b{font-variant-numeric:tabular-nums;}
+.sum-item.weak{border-color:var(--bad); background:var(--bad-soft);}
+.sum-item.strong{border-color:var(--good); background:var(--good-soft);}
+.note{font-size:12.5px; color:var(--muted); margin:0;}
+@media (prefers-reduced-motion: no-preference){ .opt{transition:background .15s, border-color .15s;} }
+@media (max-width:480px){ .stats{gap:10px;} .q{padding:13px;} }
+</style>
+
+<div class="wrap">
+  <header class="page">
+    <span class="eyebrow">Hum 4145 · Islamiat · IUT</span>
+    <h1>Islamiat Exam MCQs</h1>
+    <p class="lede">Multiple-choice practice built from the 11 exam-preparation questions of Lesson 1 (Islam as Din and Tawheed) and Lesson 2 (Nullifiers of Iman). Every answer comes from the lesson slides. Pick an option to see if it is right, with the reason in English and বাংলা.</p>
+  </header>
+
+  <div class="bar" id="bar">
+    <div class="bar-row">
+      <div class="seg" role="group" aria-label="Choose lesson">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="1" aria-pressed="false">Lesson 1</button>
+        <button type="button" data-filter="2" aria-pressed="false">Lesson 2</button>
+      </div>
+      <div class="stats" aria-live="polite">
+        <span><b id="s-done">0</b> / <span id="s-total">0</span> answered</span>
+        <span><b id="s-right">0</b> correct</span>
+        <span><b id="s-pct">–</b></span>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"><span class="p-good" id="p-good"></span><span class="p-bad" id="p-bad"></span></div>
+    <div class="bar-row">
+      <span class="note">Your answers are kept on this device.</span>
+      <div class="confirm" id="reset-area">
+        <button type="button" class="btn" id="reset">Start over</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="list"></main>
+
+  <section class="summary" id="summary" aria-labelledby="sum-h">
+    <h2 id="sum-h">Score by exam question</h2>
+    <p class="note">Red cards are the exam questions to revise again. Green means every MCQ under it is correct.</p>
+    <div class="sum-grid" id="sum-grid"></div>
+  </section>
+</div>
+
+<script>
+const GROUPS = {
+  '1-1': 'Islam vs Iman (Qur\'an + Hadith of Jibril)',
+  '1-2': 'Rabb vs Ilah — why they cannot be swapped',
+  '1-3': 'Which Tawheed the Makkan pagans believed',
+  '1-4': 'Root Tawheed · parts of Uluhiyyah · 4 errors in Asma wa Sifat',
+  '1-5': 'Value of the 99 Names · belief in Al-Qadaa wal Qadar',
+  '2-1': 'Nawaqid al-Iman, Kufr and Shirk',
+  '2-2': 'The Trinity · a nullifier in society today',
+  '2-3': 'Short notes: Wala wal-Bara, magic, Istidraj, Taghut, Fard Ayn/Kifayah',
+  '2-4': 'Unity of faiths (2:62) · Tawassul · Ghaus ul-A\'zam',
+  '2-5': 'The tenth nullifier · Yaqeen in 15:99',
+  '2-6': 'Caution before Takfir · Zero and One analogy'
+};
+
+const QS = [
+ // ---------- Lesson 1 · Q1 ----------
+ {id:'1a', g:'1-1', q:'In the Hadith of Jibril, what did the Prophet list when asked "Tell me about Iman"?', qb:'জিবরীলের হাদীসে "ইমান সম্পর্কে বলুন" প্রশ্নে নবী (সা.) কী বলেছিলেন?',
+  o:['The five pillars','The six articles of faith','Ihsan only','The ten nullifiers'], a:1,
+  e:'Asked about Islam he listed the 5 pillars; asked about Iman he listed belief in Allah, His angels, Books, Messengers, the Last Day and qadar.', eb:'ইসলাম জিজ্ঞেস করলে ৫ স্তম্ভ, ইমান জিজ্ঞেস করলে ৬ রোকন বলা হয়।', r:'Sahih Muslim 1 · L1 slides 9–10'},
+ {id:'1b', g:'1-1', q:'In Al-Hujurat 49:14, what were the Bedouins told to say instead of "We have believed"?', qb:'সূরা হুজুরাত ৪৯:১৪-এ বেদুঈনদের কী বলতে বলা হয়েছিল?',
+  o:['"We have repented"','"We have migrated"','"We have submitted"','"We have fasted"'], a:2,
+  e:'"Say, \'We have submitted,\' for faith has not yet entered your hearts." Islam (submission) can come before Iman settles in the heart.', eb:'"বলো, \'আমরা আত্মসমর্পণ করেছি\', ইমান এখনো তোমাদের অন্তরে প্রবেশ করেনি।"', r:'Qur\'an 49:14 · L1 slide 13'},
+ {id:'1c', g:'1-1', q:'When Islam and Iman are mentioned together, what does Iman refer to?', qb:'ইসলাম ও ইমান একসাথে এলে ইমান বলতে কী বোঝায়?',
+  o:['The inner belief of the heart','The outward acts of worship','Excellence in worship','The five pillars'], a:0,
+  e:'Together: Islam = outward acts, Iman = inner belief. When either is mentioned alone, it includes the other.', eb:'একসাথে এলে ইসলাম = বাহ্যিক আমল, ইমান = অন্তরের বিশ্বাস।', r:'L1 slide 13'},
+ {id:'1d', g:'1-1', q:'What is Ihsan, the third level of the Din?', qb:'দ্বীনের তৃতীয় স্তর ইহসান কী?',
+  o:['Giving zakah on time','Worshipping Allah as though you see Him','Memorising the whole Qur\'an','Believing in the six articles'], a:1,
+  e:'"To worship Allah as though you see Him, and if you do not see Him, then He sees you."', eb:'"এমনভাবে আল্লাহর ইবাদত করো যেন তাঁকে দেখছ; না দেখলেও তিনি তোমাকে দেখছেন।"', r:'Hadith of Jibril · L1 slide 11'},
+
+ // ---------- Lesson 1 · Q2 ----------
+ {id:'2a', g:'1-2', q:'"Rabb" describes Allah as…', qb:'"রব" শব্দে আল্লাহকে কীভাবে বর্ণনা করা হয়?',
+  o:['The One who is worshipped and loved','Lord, owner, nourisher and controller','The Last Prophet','The One who forgives only'], a:1,
+  e:'Rabb shows a relationship of dominance and control over creation. Ilah is the One worshipped, loved and obeyed.', eb:'রব = প্রভু, মালিক, প্রতিপালক, নিয়ন্ত্রক; ইলাহ = যাঁর ইবাদত হয়।', r:'L1 slides 22, 25'},
+ {id:'2b', g:'1-2', q:'Why can "Rabb" not replace "Ilah" in "La ilaha illa Allah"?', qb:'কালেমায় কেন "ইলাহ"-এর জায়গায় "রব" বসানো যায় না?',
+  o:['Because Rabb is not an Arabic word','Because the Shahadah is only about angels','Because the pagans already accepted Allah as Lord; their error was worshipping others','Because Ilah means "creator"'], a:2,
+  e:'Saying "no Rabb but Allah" would not correct the pagans, who already said Allah is Lord. Their error was in worship (Ilah).', eb:'মুশরিকরা আগেই আল্লাহকে রব মানত; ভুল ছিল অন্যের ইবাদত — তাই "রব নেই" বললে সংশোধন হতো না।', r:'L1 slide 25'},
+ {id:'2c', g:'1-2', q:'Why is "Rabb" (not Ilah) used in "Alhamdu lillahi Rabbil \'alamin"?', qb:'ফাতিহায় "রাব্বিল আলামীন"-এ কেন রব, ইলাহ নয়?',
+  o:['Allah is praised for nurturing and sustaining all the worlds','Ilah is only used in Hadith','Rabb is shorter to recite','The verse is about the angels'], a:0,
+  e:'We praise Allah for nurturing and sustaining all the worlds. Ilah would lose this meaning of care and control.', eb:'সব জগতের প্রতিপালনের জন্য প্রশংসা; ইলাহ বসালে যত্ন ও নিয়ন্ত্রণের অর্থ হারায়।', r:'L1 slide 25'},
+
+ // ---------- Lesson 1 · Q3 ----------
+ {id:'3a', g:'1-3', q:'Which Tawheed did the pagans of Makkah accept?', qb:'মক্কার মুশরিকরা কোন তাওহীদ মানত?',
+  o:['Tawheed al-Uluhiyyah','Tawheed al-Asma wa as-Sifat','Tawheed ar-Rububiyyah','None of the three'], a:2,
+  e:'They accepted that Allah alone creates and controls (Rububiyyah), but worshipped others.', eb:'তারা রুবুবিয়্যাহ মানত, কিন্তু অন্যদের ইবাদত করত।', r:'L1 slide 23'},
+ {id:'3b', g:'1-3', q:'Which verse says: "If you ask them who created the heavens and the earth, they will surely say, \'Allah\'"?', qb:'কোন আয়াতে আছে, "জিজ্ঞেস করলে তারা বলবে, \'আল্লাহ\'"?',
+  o:['Luqman 31:25','Al-Ikhlas 112:1','Al-Baqarah 2:255','Adh-Dhariyat 51:56'], a:0,
+  e:'Luqman 31:25 shows the pagans accepted Allah as Creator.', eb:'লুকমান ৩১:২৫ দেখায় মুশরিকরা আল্লাহকে স্রষ্টা মানত।', r:'Qur\'an 31:25 · L1 slide 23'},
+ {id:'3c', g:'1-3', q:'Did belief in Rububiyyah alone save the pagans?', qb:'শুধু রুবুবিয়্যাহতে বিশ্বাস কি মুশরিকদের বাঁচিয়েছে?',
+  o:['Yes, it was enough','Yes, if they also prayed','No — they still worshipped others alongside Allah','No — because they did not know Arabic'], a:2,
+  e:'"Most of them believe in Allah only while associating others with Him" (12:106). Rububiyyah is the root, but not enough.', eb:'"অধিকাংশ আল্লাহকে বিশ্বাস করে শিরকসহ" (১২:১০৬)। রুবুবিয়্যাহ মূল, কিন্তু যথেষ্ট নয়।', r:'Qur\'an 12:106 · L1 slide 23'},
+
+ // ---------- Lesson 1 · Q4 ----------
+ {id:'4a', g:'1-4', q:'Which Tawheed is the root of all other Tawheed?', qb:'কোন তাওহীদ সব তাওহীদের মূল?',
+  o:['Tawheed ar-Rububiyyah','Tawheed al-Uluhiyyah','Tawheed al-Asma wa as-Sifat','Tawheed al-Hakimiyyah'], a:0,
+  e:'Rububiyyah is the root, which is why the Qur\'an begins with praise of Allah\'s Lordship: "Alhamdu lillahi Rabbil \'alamin".', eb:'রুবুবিয়্যাহ মূল — তাই কুরআন শুরু "রাব্বিল আলামীন" দিয়ে।', r:'L1 slide 23'},
+ {id:'4b', g:'1-4', q:'Which of these is NOT listed in the slides as a component of Tawheed al-Uluhiyyah?', qb:'নিচের কোনটি উলুহিয়্যাহর উপাদান হিসেবে স্লাইডে নেই?',
+  o:['Reliance','Supplication','Hope','Travelling for trade'], a:3,
+  e:'The components are: love, fear, hope, supplication, reliance, obedience, subservience and submission — all for Allah alone.', eb:'উপাদান: ভালোবাসা, ভয়, আশা, দোয়া, ভরসা, আনুগত্য, দাসত্ব, আত্মসমর্পণ।', r:'L1 slide 26'},
+ {id:'4c', g:'1-4', q:'Asking or deciding HOW one of Allah\'s attributes is formed is called…', qb:'আল্লাহর গুণ "কেমন" তা জানতে চাওয়া বা নির্ধারণ করাকে কী বলে?',
+  o:['At-Tashbih','At-Takyif','At-Tahrif','At-Ta\'til'], a:1,
+  e:'At-Takyif (التكييف): fixing the "how" of an attribute, which no one can know.', eb:'আত-তাকয়ীফ: গুণের "কেমন" নির্ধারণ করা।', r:'L1 slide 31'},
+ {id:'4d', g:'1-4', q:'Claiming that Isa or Uzair is the son of Allah is an example of…', qb:'ঈসা বা উযাইরকে আল্লাহর পুত্র দাবি করা কোন ভুলের উদাহরণ?',
+  o:['At-Tashbih — comparing Allah with creation','At-Ta\'til — denying attributes','At-Takyif — asking how','At-Tahrif — distorting meaning'], a:0,
+  e:'At-Tashbih (التشبيه) is comparing Allah with His creation.', eb:'আত-তাশবীহ: আল্লাহকে সৃষ্টির সাথে তুলনা করা।', r:'L1 slide 31'},
+
+ // ---------- Lesson 1 · Q5 ----------
+ {id:'5a', g:'1-5', q:'According to the hadith, what must a person do with the 99 names to enter Paradise?', qb:'হাদীস অনুযায়ী ৯৯ নাম নিয়ে কী করলে জান্নাত?',
+  o:['Write them and hang them on a wall','Memorise them, understand them and act upon them','Recite them only on Fridays','Teach them to one other person'], a:1,
+  e:'"Whoever memorises them, understands them and acts upon them will enter Paradise." (Bukhari & Muslim)', eb:'"যে মুখস্থ করবে, বুঝবে ও আমল করবে, সে জান্নাতে যাবে।"', r:'Bukhari & Muslim · L1 slide 32'},
+ {id:'5b', g:'1-5', q:'In the slides\' example, a student worried about his provision remembers which name?', qb:'স্লাইডের উদাহরণে রিযিক নিয়ে চিন্তিত ছাত্র কোন নাম স্মরণ করে?',
+  o:['Al-Basir','At-Tawwab','Ar-Razzaq','Al-Hakim'], a:2,
+  e:'He remembers Ar-Razzaq (The Provider), works with full effort and trusts Allah. After a mistake he remembers At-Tawwab and Al-Ghaffar.', eb:'সে আর-রাযযাক (রিযিকদাতা) স্মরণ করে; ভুলের পর আত-তাওয়াব ও আল-গাফফার।', r:'L1 slide 37'},
+ {id:'5c', g:'1-5', q:'Which of these is NOT one of the aspects of Al-Qadaa wal Qadar in the slides?', qb:'নিচের কোনটি স্লাইডে তাকদীরের দিক হিসেবে নেই?',
+  o:['Knowledge (Ilm)','Writing (Kitabah)','Luck (Bakht)','Creation (Khalq)'], a:2,
+  e:'The slides list Knowledge, Writing, Will (Mashi\'ah) and Creation. Nothing happens except by Allah\'s knowledge, will and power.', eb:'স্লাইডে আছে: ইলম, কিতাবাহ, মাশিয়্যাহ, খালক।', r:'L1 slide 43'},
+ {id:'5d', g:'1-5', q:'According to the slides, what does belief in Qadar bring?', qb:'স্লাইড অনুযায়ী তাকদীরে বিশ্বাস কী এনে দেয়?',
+  o:['Patience and trust, never laziness','A reason to stop working','Fear of the future','Freedom from responsibility'], a:0,
+  e:'A person has choice and responsibility, so belief in Qadar brings patience and trust, and never laziness.', eb:'মানুষের দায়িত্ব আছে, তাই তাকদীরে বিশ্বাস ধৈর্য ও ভরসা আনে, অলসতা নয়।', r:'L1 slide 43'},
+
+ // ---------- Lesson 2 · Q1 ----------
+ {id:'6a', g:'2-1', q:'"Nawaqid" is the plural of "naqid". What does naqid mean?', qb:'"নাকিদ" শব্দের অর্থ কী?',
+  o:['A thing that breaks or cancels something','A person who prays at night','A kind of charity','A chapter of the Qur\'an'], a:0,
+  e:'As wudu is broken by certain acts, Iman is broken by certain beliefs, words and deeds.', eb:'যেমন কিছু কাজে ওযু ভাঙে, তেমনি কিছু বিশ্বাস, কথা ও কাজে ইমান ভাঙে।', r:'L2 slide 7'},
+ {id:'6b', g:'2-1', q:'Showing off in worship (riya) is…', qb:'ইবাদতে লোক দেখানো (রিয়া) কী?',
+  o:['Major Shirk','Minor Shirk','Minor Kufr','Not a sin'], a:1,
+  e:'Minor Shirk weakens Iman but does not remove a person from Islam: showing off, swearing by other than Allah, trusting an amulet.', eb:'ছোট শিরক: রিয়া, অন্যের নামে কসম, তাবিজে ভরসা।', r:'L2 slides 14–15'},
+ {id:'6c', g:'2-1', q:'Which verse says Allah does not forgive association with Him, but forgives what is less than that?', qb:'কোন আয়াতে আছে আল্লাহ শিরক ক্ষমা করেন না?',
+  o:['An-Nisa 4:48','Al-Baqarah 2:186','Al-Hijr 15:99','Ibrahim 14:7'], a:0,
+  e:'An-Nisa 4:48: whoever dies in major Shirk without repenting will not be forgiven.', eb:'সূরা নিসা ৪:৪৮ — শিরক তওবা ছাড়া ক্ষমা হয় না।', r:'Qur\'an 4:48 · L2 slide 12'},
+ {id:'6d', g:'2-1', q:'Ingratitude for blessings (Ibrahim 14:7) is an example of…', qb:'নিয়ামতের অকৃতজ্ঞতা (ইবরাহীম ১৪:৭) কোনটির উদাহরণ?',
+  o:['Major Kufr','Minor Kufr','Major Shirk','Nifaq of belief'], a:1,
+  e:'Minor Kufr is a grave sin that does not remove a person from Islam: ingratitude, fighting a Muslim.', eb:'ছোট কুফর: অকৃতজ্ঞতা, মুসলিমের সাথে লড়াই।', r:'Qur\'an 14:7 · L2 slide 9'},
+
+ // ---------- Lesson 2 · Q2 ----------
+ {id:'7a', g:'2-2', q:'Most churches teach one God in three persons: the Father, the Son and…', qb:'ট্রিনিটিতে পিতা, পুত্র ও …',
+  o:['The Angel Jibril','The Holy Spirit','Prophet Musa','Maryam'], a:1,
+  e:'Islam judges the doctrine itself, which gives divinity to Isa and to the Spirit.', eb:'এই মতবাদ ঈসা ও রূহকে ঈশ্বরত্ব দেয়, তাই শিরক।', r:'L2 slide 18'},
+ {id:'7b', g:'2-2', q:'Which verse says "They have disbelieved who say, Allah is the third of three"?', qb:'কোন আয়াতে "আল্লাহ তিনজনের তৃতীয়" বলাকে কুফর বলা হয়েছে?',
+  o:['Aal Imran 3:64','Al-Ikhlas 112:3','Al-Ma\'idah 5:73','Al-Baqarah 2:62'], a:2,
+  e:'Al-Ma\'idah 5:73. Isa is a messenger and servant of Allah, and Allah has no son.', eb:'সূরা মায়িদা ৫:৭৩। ঈসা আল্লাহর রাসূল ও বান্দা।', r:'Qur\'an 5:73 · L2 slide 18'},
+ {id:'7c', g:'2-2', q:'Which of these is the slides\' example of a nullifier found in society?', qb:'স্লাইড অনুযায়ী সমাজে প্রচলিত নাওয়াকিদের উদাহরণ কোনটি?',
+  o:['Visiting graves to pray for the dead','Calling "Ya Ghaus ul-A\'zam" for help','Asking a living righteous person to make dua','Reciting Ayat al-Kursi'], a:1,
+  e:'Calling the dead or absent for help is a forbidden intermediary. Visiting graves to pray for the dead is Sunnah.', eb:'মৃতকে ডাকা নিষিদ্ধ; মৃতের জন্য দোয়া করতে কবর জিয়ারত সুন্নাহ।', r:'L2 slides 25–26'},
+
+ // ---------- Lesson 2 · Q3 ----------
+ {id:'8a', g:'2-3', q:'What is Istidraj?', qb:'ইসতিদরাজ কী?',
+  o:['A wrongdoer gets apparent success while sliding toward ruin','A type of voluntary prayer','Seeking knowledge abroad','Repenting after a sin'], a:0,
+  e:'"We will lead them on step by step from where they do not know." (Al-A\'raf 7:182)', eb:'"আমি তাদের ধাপে ধাপে নিয়ে যাব, তারা জানতেও পারবে না।"', r:'Qur\'an 7:182 · L2 slide 35'},
+ {id:'8b', g:'2-3', q:'According to the slides, Al-Bara (disassociation) means…', qb:'স্লাইড অনুযায়ী আল-বারা মানে…',
+  o:['Hating and insulting non-Muslims','Disliking disbelief and Shirk as acts, never a reason to harm people','Leaving one\'s home country','Avoiding all trade with others'], a:1,
+  e:'Allah does not forbid kindness and justice to those who did not fight you over religion (60:8).', eb:'যারা ধর্মের কারণে যুদ্ধ করেনি তাদের প্রতি সদয় ও ন্যায্য হতে নিষেধ নেই (৬০:৮)।', r:'Qur\'an 60:8 · L2 slide 37'},
+ {id:'8c', g:'2-3', q:'Pharaoh\'s magicians, whose ropes only seemed to move (20:66), are an example of…', qb:'ফেরাউনের জাদুকরদের রশি শুধু নড়তে দেখা — কোন জাদু?',
+  o:['True magic','False magic (tricks and illusions)','Allowed Tawassul','Istidraj'], a:1,
+  e:'False magic is tricks and illusions; true magic works through jinn. Both are forbidden.', eb:'মিথ্যা জাদু = কৌশল ও বিভ্রম; দুটোই হারাম।', r:'L2 slide 35'},
+ {id:'8d', g:'2-3', q:'Medicine and engineering are examples of…', qb:'চিকিৎসা ও প্রকৌশল কোনটির উদাহরণ?',
+  o:['Fard Ayn','Fard Kifayah','Sunnah only','Makruh'], a:1,
+  e:'Fard Kifayah: some of the community learn it on behalf of all. Fard Ayn is on every Muslim (belief, prayer, halal and haram).', eb:'ফরজে কিফায়া: সবার পক্ষে কিছু মানুষ শেখে।', r:'L2 slide 40'},
+ {id:'8e', g:'2-3', q:'"Anything that is worshipped, obeyed or followed beyond its limits besides Allah" defines…', qb:'আল্লাহ ছাড়া সীমা ছাড়িয়ে যার ইবাদত বা আনুগত্য হয় — তাকে কী বলে?',
+  o:['Taghut','Tawassul','Fisq','Ridda'], a:0,
+  e:'Preferring Taghut\'s judgment to Allah\'s, while believing it is better, is a nullifier.', eb:'তাগুতের বিধানকে আল্লাহর চেয়ে উত্তম মনে করা নাওয়াকিদ।', r:'L2 slide 31'},
+
+ // ---------- Lesson 2 · Q4 ----------
+ {id:'9a', g:'2-4', q:'According to the slides, who does Al-Baqarah 2:62 speak about?', qb:'স্লাইড অনুযায়ী ২:৬২ কাদের কথা বলে?',
+  o:['Anyone of any religion, at any time','Those who truly followed their own prophet before Muhammad was sent','Only the Companions','Only the angels'], a:1,
+  e:'After his message reached them, belief in Allah includes belief in him (3:85; Sahih Muslim 153).', eb:'তাঁর বার্তা পৌঁছানোর পর তাঁকে মানতে হবে (৩:৮৫; মুসলিম ১৫৩)।', r:'L2 slides 27–28'},
+ {id:'9b', g:'2-4', q:'Who was Buhaira?', qb:'বুহাইরা কে ছিলেন?',
+  o:['A companion who compiled hadith','A Christian monk in Syria who recognised signs of prophethood in young Muhammad','A king of Yemen','One of the Sabeans\' prophets'], a:1,
+  e:'Such people believed the truth when it came to them.', eb:'এমন মানুষ সত্য এলে তা গ্রহণ করত।', r:'L2 slide 29'},
+ {id:'9c', g:'2-4', q:'Which of these is ALLOWED Tawassul?', qb:'কোনটি বৈধ তাওয়াসসুল?',
+  o:['Calling a dead saint for help','Asking a living, present, righteous person to make dua','Saying "Ya Ghaus ul-A\'zam"','Believing dua cannot reach Allah without a middleman'], a:1,
+  e:'Allowed: through Allah\'s Names, your own good deeds, or the dua of a living righteous person (Umar asked Abbas to pray for rain).', eb:'বৈধ: আল্লাহর নাম, নিজের নেক আমল, জীবিত নেককারের দোয়া।', r:'L2 slide 25'},
+ {id:'9d', g:'2-4', q:'"Din al-Hanif" refers to…', qb:'"দ্বীনুল হানীফ" কী?',
+  o:['The pure monotheism of Ibrahim','The religion of the Sabeans','A school of law','The Trinity'], a:0,
+  e:'"Ibrahim was neither a Jew nor a Christian, but a Hanif, a Muslim" (3:67).', eb:'"ইবরাহীম ইহুদি বা খ্রিস্টান নন, বরং হানীফ মুসলিম" (৩:৬৭)।', r:'L2 slide 29'},
+
+ // ---------- Lesson 2 · Q5 ----------
+ {id:'10a', g:'2-5', q:'What is the tenth nullifier?', qb:'দশম নাওয়াকিদ কী?',
+  o:['Missing one prayer','Turning away from the religion — neither learning it nor acting on it','Travelling during Ramadan','Asking a scholar a question'], a:1,
+  e:'A complete and persistent turning away, with no interest in knowing or practising the Din at all.', eb:'দ্বীন থেকে সম্পূর্ণ ও স্থায়ীভাবে মুখ ফেরানো — শেখেও না, আমলও না।', r:'L2 slide 39'},
+ {id:'10b', g:'2-5', q:'In "Worship your Lord until al-Yaqeen comes to you" (15:99), Yaqeen means…', qb:'১৫:৯৯-এ "ইয়াকীন" মানে…',
+  o:['Spiritual certainty that ends worship','Death','The Day of Judgment','Paradise'], a:1,
+  e:'As the Companions explained, Yaqeen here is death. Even the Prophet did not stop worshipping until he died.', eb:'ইয়াকীন = মৃত্যু; নবী (সা.)-ও মৃত্যু পর্যন্ত ইবাদত করেছেন।', r:'Qur\'an 15:99 · L2 slide 38'},
+ {id:'10c', g:'2-5', q:'A Muslim who learns and believes but is weak in practice is…', qb:'যে মুসলিম শেখে ও বিশ্বাস করে কিন্তু আমলে দুর্বল, সে…',
+  o:['A disbeliever','A sinner who has not turned away from the Din','Free from all duties','Committing the tenth nullifier'], a:1,
+  e:'Knowledge must lead to action, and action must rest on knowledge.', eb:'জ্ঞান আমলে রূপ নেবে, আমল জ্ঞানের ওপর দাঁড়াবে।', r:'L2 slide 39'},
+
+ // ---------- Lesson 2 · Q6 ----------
+ {id:'11a', g:'2-6', q:'Which of these is NOT a condition before a ruling of Takfir?', qb:'তাকফীরের আগে কোনটি শর্ত নয়?',
+  o:['Knowledge','Intention','Freedom (not forced)','A vote by the people present'], a:3,
+  e:'The conditions are knowledge, intention, freedom (16:106) and qualified authority — scholars and the court.', eb:'শর্ত: জ্ঞান, নিয়ত, স্বাধীনতা, যোগ্য কর্তৃপক্ষ।', r:'L2 slide 44'},
+ {id:'11b', g:'2-6', q:'"If a man says to his brother, \'O disbeliever,\' then…"', qb:'"কেউ তার ভাইকে \'হে কাফির\' বললে…"',
+  o:['…the brother must repent','…one of them has earned it','…nothing happens','…he must pay charity'], a:1,
+  e:'If the accusation is false, it returns to the speaker. (Bukhari 6104)', eb:'অভিযোগ মিথ্যা হলে তা বক্তার দিকে ফেরে।', r:'Bukhari 6104 · L2 slide 43'},
+ {id:'11c', g:'2-6', q:'In the Zero and One analogy, what is the "One"?', qb:'শূন্য-এক উপমায় "এক" কী?',
+  o:['Prayer','Engineering skill','Tawheed','Charity'], a:2,
+  e:'10000 = 16 but 00000 = 0. Prayer, charity, knowledge and skill are zeros that gain value only when Tawheed comes first.', eb:'তাওহীদ "১"; নামাজ, দান, জ্ঞান, দক্ষতা "০"।', r:'L2 slide 50'}
+];
+
+const KEY = 'islamiat-mcq-v1';
+let answers = {};
+try { answers = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { answers = {}; }
+let filter = 'all';
+try { filter = localStorage.getItem(KEY + '-filter') || 'all'; } catch (e) {}
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(answers)); } catch (e) {}
+}
+
+const list = document.getElementById('list');
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+function el(tag, attrs, children) {
+  const n = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    if (k === 'class') n.className = attrs[k];
+    else if (k === 'text') n.textContent = attrs[k];
+    else n.setAttribute(k, attrs[k]);
+  }
+  (children || []).forEach(c => n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c));
+  return n;
+}
+
+function visible() {
+  return QS.filter(q => filter === 'all' || q.g.startsWith(filter + '-'));
+}
+
+function renderList() {
+  list.innerHTML = '';
+  let lastLesson = null, lastGroup = null, n = 0;
+  visible().forEach(q => {
+    const lesson = q.g.split('-')[0];
+    if (lesson !== lastLesson) {
+      lastLesson = lesson;
+      const lh = el('div', {class: 'lesson-head'}, [
+        el('h2', {text: lesson === '1' ? 'Lesson 1 — Islam as Din and Tawheed' : 'Lesson 2 — Nullifiers of Iman'})
+      ]);
+      list.appendChild(lh);
+    }
+    if (q.g !== lastGroup) {
+      lastGroup = q.g;
+      const qn = q.g.split('-')[1];
+      list.appendChild(el('div', {class: 'group', id: 'g-' + q.g}, [
+        el('span', {class: 'tag', text: 'Lesson ' + lesson + ' · Exam question ' + qn}),
+        el('h2', {text: GROUPS[q.g]}),
+        el('span', {class: 'gscore', id: 'gs-' + q.g})
+      ]));
+    }
+    n += 1;
+    list.appendChild(renderQ(q, n));
+  });
+  updateStats();
+}
+
+function permFor(id) {
+  let h = 2166136261;
+  for (const c of id) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  const rand = () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+  const p = [0, 1, 2, 3];
+  for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
+  return p;
+}
+
+function renderQ(q, n) {
+  const perm = permFor(q.id);
+  const card = el('article', {class: 'q', id: 'q-' + q.id});
+  card.appendChild(el('div', {class: 'q-head'}, [
+    el('span', {class: 'num', text: String(n)}),
+    el('div', {class: 'q-text'}, [el('p', {text: q.q}), el('p', {class: 'bn', text: q.qb})])
+  ]));
+  const opts = el('div', {class: 'opts', role: 'group', 'aria-label': 'Options for question ' + n});
+  const chosen = answers[q.id];
+  const done = chosen !== undefined;
+  perm.forEach((i, pos) => {
+    const text = q.o[i];
+    const b = el('button', {type: 'button', class: 'opt'}, [el('span', {class: 'key', text: LETTERS[pos]}), el('span', {text: text})]);
+    if (done) {
+      b.disabled = true;
+      if (i === q.a) b.classList.add('correct');
+      else if (i === chosen) b.classList.add('wrong');
+      else b.classList.add('dim');
+    }
+    b.addEventListener('click', () => choose(q, i));
+    opts.appendChild(b);
+  });
+  card.appendChild(opts);
+  if (done) {
+    const ok = chosen === q.a;
+    card.appendChild(el('div', {class: 'exp'}, [
+      el('p', {class: 'verdict ' + (ok ? 'ok' : 'no'), text: ok ? '✓ Correct' : '✗ Not quite — the answer is ' + LETTERS[perm.indexOf(q.a)] + '.'}),
+      el('p', {text: q.e}),
+      el('p', {class: 'bn', text: q.eb}),
+      el('p', {class: 'ref'}, ['Source: ', el('b', {text: q.r})])
+    ]));
+  }
+  return card;
+}
+
+function choose(q, i) {
+  if (answers[q.id] !== undefined) return;
+  answers[q.id] = i;
+  save();
+  const old = document.getElementById('q-' + q.id);
+  const n = old.querySelector('.num').textContent;
+  const fresh = renderQ(q, Number(n));
+  old.replaceWith(fresh);
+  const first = fresh.querySelector('.opt.correct');
+  if (first) first.focus({preventScroll: true});
+  updateStats();
+}
+
+function updateStats() {
+  const vis = visible();
+  const done = vis.filter(q => answers[q.id] !== undefined);
+  const right = done.filter(q => answers[q.id] === q.a);
+  document.getElementById('s-total').textContent = vis.length;
+  document.getElementById('s-done').textContent = done.length;
+  document.getElementById('s-right').textContent = right.length;
+  document.getElementById('s-pct').textContent = done.length ? Math.round(right.length / done.length * 100) + '%' : '–';
+  document.getElementById('p-good').style.width = (right.length / vis.length * 100) + '%';
+  document.getElementById('p-bad').style.width = ((done.length - right.length) / vis.length * 100) + '%';
+
+  const grid = document.getElementById('sum-grid');
+  grid.innerHTML = '';
+  Object.keys(GROUPS).filter(g => filter === 'all' || g.startsWith(filter + '-')).forEach(g => {
+    const qs = QS.filter(q => q.g === g);
+    const d = qs.filter(q => answers[q.id] !== undefined);
+    const r = d.filter(q => answers[q.id] === q.a);
+    const [l, qn] = g.split('-');
+    const item = el('div', {class: 'sum-item'}, [
+      el('span', {text: 'L' + l + ' · Q' + qn + ' — ' + GROUPS[g]}),
+      el('b', {text: r.length + ' / ' + qs.length + ' correct' + (d.length < qs.length ? ' (' + (qs.length - d.length) + ' left)' : '')})
+    ]);
+    if (d.length && r.length < d.length) item.classList.add('weak');
+    else if (d.length === qs.length && r.length === qs.length) item.classList.add('strong');
+    grid.appendChild(item);
+    const gs = document.getElementById('gs-' + g);
+    if (gs) gs.textContent = d.length ? r.length + ' of ' + qs.length + ' correct so far' : qs.length + ' questions';
+  });
+}
+
+document.querySelectorAll('.seg button').forEach(b => {
+  b.addEventListener('click', () => {
+    filter = b.dataset.filter;
+    try { localStorage.setItem(KEY + '-filter', filter); } catch (e) {}
+    document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    renderList();
+  });
+  b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
+});
+
+const resetArea = document.getElementById('reset-area');
+function showResetButton() {
+  resetArea.innerHTML = '';
+  const b = el('button', {type: 'button', class: 'btn', id: 'reset', text: 'Start over'});
+  b.addEventListener('click', showConfirm);
+  resetArea.appendChild(b);
+}
+function showConfirm() {
+  resetArea.innerHTML = '';
+  const yes = el('button', {type: 'button', class: 'btn danger', text: 'Clear my answers'});
+  const no = el('button', {type: 'button', class: 'btn', text: 'Keep them'});
+  yes.addEventListener('click', () => { answers = {}; save(); showResetButton(); renderList(); });
+  no.addEventListener('click', showResetButton);
+  resetArea.append(el('span', {text: 'Clear all answers?'}), yes, no);
+  no.focus();
+}
+showResetButton();
+renderList();
+</script>
