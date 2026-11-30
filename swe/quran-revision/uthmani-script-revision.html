@@ -778,10 +778,34 @@ footer a{color:var(--accent)}
       var row = nxt.closest('.ayah');
       if (row !== r.lastRow){ r.lastRow = row; row.scrollIntoView({block:'center', behavior:'smooth'}); }
     }
+    var said = (r.finals + ' ' + r.partial).trim();
+    if (said && !/[ء-ي]/.test(said)){
+      status('Hearing "' + said.slice(-40) + '", which isn\'t Arabic letters. Press Stop, then 🎙 Recite again to try the next option.');
+      return;
+    }
     status('Listening… ' + matched + ' of ' + r.words.length + ' words matched' + (cur >= r.words.length ? ' — you reached the end. Press Stop.' : '.'));
   }
   function clearMarks(block){
     block.querySelectorAll('.w.ok, .w.miss, .w.next').forEach(function(w){ w.classList.remove('ok', 'miss', 'next'); });
+  }
+  // Every way this view might hear Arabic, tried one per press of Recite (each start
+  // must come straight from a click), so a refusal moves on to the next option.
+  var attemptIdx = 0;
+  function attempts(){
+    var list = [];
+    if (dict){
+      list.push({engine:'dictation', lang:'ar', label:'Claude dictation, Arabic'});
+      list.push({engine:'dictation', lang:'ar-SA', label:'Claude dictation, Arabic (Saudi)'});
+      list.push({engine:'dictation', lang:null, label:'Claude dictation, automatic language'});
+    }
+    if (SR) list.push({engine:'browser', label:'this browser\'s Arabic speech recognition'});
+    return list;
+  }
+  var WEB_URL = '';   // website copy of this page, where the browser's own recognizer is allowed
+  function noArabicHere(){
+    return 'Arabic speech recognition isn\'t offered in this view. Claude\'s dictation doesn\'t serve Arabic here, and this window doesn\'t let the page use the browser\'s own recognizer. ' +
+      (WEB_URL ? 'Open the website version (' + WEB_URL + ') in Chrome, Edge, Android Chrome or iPhone Safari to recite.'
+               : 'Open this page\'s file in Chrome or Edge on your PC to recite.');
   }
   function finishRecite(reason){
     var r = reciting; if (!r) return;
@@ -790,9 +814,26 @@ footer a{color:var(--accent)}
     r.words.forEach(function(w){ w.classList.remove('next'); });
     for (var i = r.cur; i < r.words.length; i++) r.words[i].classList.remove('miss');
     var missed = r.block.querySelectorAll('.w.miss').length;
+    // The recognizer answered, but not in Arabic letters: this option can't check Quran words.
+    if ((!reason || reason === 'stopped' || reason === 'viewer_stopped') && r.finals.trim() && !/[ء-ي]/.test(r.finals)){ reason = 'not_arabic'; }
+    var refused = {unavailable:1, not_arabic:1, 'not-allowed':1, 'service-not-allowed':1, 'language-not-supported':1, no_gesture:1};
+    if (refused[reason] && r.attempt){
+      var plan = attempts();
+      if (attemptIdx < plan.length - 1){
+        attemptIdx++;
+        r.statusEl.textContent = (reason === 'not_arabic'
+            ? 'That option wrote what it heard in non-Arabic letters (' + r.finals.trim().slice(0, 40) + '…).'
+            : 'Not available: ' + r.attempt.label + '.') +
+          ' Press 🎙 Recite again to try ' + plan[attemptIdx].label + '.';
+        return;
+      }
+      r.statusEl.textContent = noArabicHere() + ' (Tried: ' + plan.map(function(p){ return p.label; }).join('; ') + '.)';
+      return;
+    }
     var msg = {
+      none: noArabicHere(),
       not_granted: 'Microphone not allowed for this page. You can turn it on from the page\'s Permissions menu.',
-      unavailable: 'Arabic speech recognition is not available in this view. Open the page file in Chrome or Edge on your PC and try again there.',
+      unavailable: noArabicHere(),
       rate_limited: 'The speech service is busy. Wait a moment and press Recite again.',
       upstream_error: 'The microphone or speech service failed. Press Recite to try again.',
       'not-allowed': 'Microphone not allowed. Allow it in the browser\'s address bar and press Recite again.',
@@ -812,13 +853,16 @@ footer a{color:var(--accent)}
     clearMarks(block);
     statusEl.hidden = false;
     btn.setAttribute('aria-pressed', 'true'); btn.textContent = '■ Stop reciting';
-    if (dict){
+    var plan = attempts(), a = plan[Math.min(attemptIdx, plan.length - 1)];
+    if (!a){ finishRecite('none'); return; }
+    reciting.attempt = a;
+    if (a.engine === 'dictation'){
       reciting.engine = 'dictation';
-      status('Starting the microphone…');
-      dict.start({language: 'ar'}).catch(function(err){ finishRecite(err && err.code); });
+      status('Starting the microphone (' + a.label + ')…');
+      dict.start(a.lang ? {language: a.lang} : undefined).catch(function(err){ finishRecite(err && err.code); });
       return;
     }
-    if (SR){
+    if (a.engine === 'browser'){
       reciting.engine = 'browser';
       sr = new SR();
       sr.lang = 'ar-SA'; sr.continuous = true; sr.interimResults = true;
@@ -837,7 +881,7 @@ footer a{color:var(--accent)}
       try{ sr.start(); }catch(e){ finishRecite('upstream_error'); }
       return;
     }
-    finishRecite('unavailable');
+    finishRecite('none');
   }
   function stopRecite(){
     if (!reciting) return;
