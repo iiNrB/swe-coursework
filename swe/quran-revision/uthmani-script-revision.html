@@ -325,38 +325,76 @@ footer a{color:var(--accent)}
     grid.appendChild(card);
   });
 
-  // Click-to-hear: speak the Arabic text in any [data-say] element via the browser's speech engine
+  // Click-to-hear: speak the Arabic text in any [data-say] element via the browser's speech engine.
+  // Defensive against two real-world quirks: voices loading asynchronously, and some
+  // browsers silently dropping the very first utterance before the engine has "woken up".
   var arabicVoice = null;
+  var voicesReady = false;
+  function setHint(msg){
+    var hint = document.getElementById('audioHint');
+    if (hint) hint.textContent = msg;
+  }
   function pickVoice(){
     if (!('speechSynthesis' in window)) return;
     var voices = window.speechSynthesis.getVoices() || [];
+    if (voices.length) voicesReady = true;
     arabicVoice = voices.find(function(v){ return /^ar/i.test(v.lang); }) || null;
+  }
+  var warmedUp = false;
+  function warmUp(){
+    if (warmedUp || !('speechSynthesis' in window)) return;
+    warmedUp = true;
+    try{
+      // Chrome/Edge sometimes need an empty call before the very first real utterance will play.
+      var w = new SpeechSynthesisUtterance(' ');
+      w.volume = 0;
+      window.speechSynthesis.speak(w);
+    }catch(e){}
   }
   if ('speechSynthesis' in window){
     pickVoice();
     window.speechSynthesis.onvoiceschanged = pickVoice;
+  } else {
+    setHint("This browser doesn't support spoken audio — the letters and harakat are still shown as usual, just without sound.");
   }
+  document.addEventListener('pointerdown', warmUp, {once:true});
+
   function speakArabic(text, btn){
     if (!('speechSynthesis' in window)){
-      var hint = document.getElementById('audioHint');
-      if (hint) hint.textContent = "Your browser doesn't support spoken audio — try Chrome or Edge.";
+      setHint("This browser doesn't support spoken audio — try Chrome or Edge.");
       return;
     }
+    try{ window.speechSynthesis.resume(); }catch(e){}
     window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text);
-    if (arabicVoice) u.voice = arabicVoice;
-    u.lang = 'ar-SA';
-    u.rate = 0.7;
-    if (btn){
-      btn.classList.add('speaking');
-      u.onend = function(){ btn.classList.remove('speaking'); };
-      u.onerror = function(){ btn.classList.remove('speaking'); };
-    }
-    window.speechSynthesis.speak(u);
+    setTimeout(function(){
+      var u = new SpeechSynthesisUtterance(text);
+      if (arabicVoice) u.voice = arabicVoice;
+      u.lang = 'ar-SA';
+      u.rate = 0.7;
+      var started = false;
+      if (btn) btn.classList.add('speaking');
+      u.onstart = function(){ started = true; };
+      u.onend = function(){ if (btn) btn.classList.remove('speaking'); };
+      u.onerror = function(ev){
+        if (btn) btn.classList.remove('speaking');
+        setHint("Couldn't play sound (" + (ev && ev.error || 'unknown error') + ") — your device may not have an Arabic voice installed, or this view blocks audio. The letters and markings above are accurate either way.");
+      };
+      try{ window.speechSynthesis.speak(u); }
+      catch(e){ setHint("Audio failed to start here — try opening this page in a regular browser tab instead of an embedded view."); return; }
+      setTimeout(function(){
+        if (!started && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) return; // still trying, give it more time
+        if (!started){
+          if (btn) btn.classList.remove('speaking');
+          setHint(!voicesReady || !arabicVoice
+            ? "No Arabic voice found on this device/browser — this feature depends on your system having one installed (most Android phones and recent Chrome/Edge do)."
+            : "No sound played — try tapping again, or check your device's media volume.");
+        }
+      }, 1200);
+    }, 60);
   }
   document.addEventListener('click', function(e){
     var el = e.target.closest('[data-say]');
-    if (el) speakArabic(el.getAttribute('data-say'), el);
+    if (el){ warmUp(); speakArabic(el.getAttribute('data-say'), el); }
   });
 })();
 </script>
