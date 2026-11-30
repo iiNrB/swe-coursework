@@ -83,7 +83,19 @@ h2{font-family:var(--font-display); font-size:22px; font-weight:700; margin:0 0 
 .playable .spk{flex:none; opacity:.55; transition:opacity .15s}
 .playable:hover .spk, .playable:focus-visible .spk{opacity:1}
 .playable.speaking .spk{opacity:1}
-.hint{font-family:var(--font-mono); font-size:10px; color:var(--muted); letter-spacing:.04em; margin:0 0 16px}
+.hint{font-family:'Noto Sans Bengali',var(--font-mono); font-size:12px; color:var(--muted); line-height:1.6; margin:0 0 16px; padding:8px 12px; border-radius:8px; background:var(--gold-soft); border:1px solid var(--line)}
+@keyframes hintflash{0%{box-shadow:0 0 0 0 var(--gold)}100%{box-shadow:0 0 0 6px transparent}}
+.hint.flash{animation:hintflash .7s ease-out 2}
+@media (prefers-reduced-motion: reduce){ .hint.flash{animation:none} }
+
+/* Bangla pronunciation + listen links */
+.ayah .bnt{font-family:'Noto Sans Bengali','Inter',sans-serif; font-size:14.5px; color:var(--ink); margin-top:2px; line-height:1.75}
+.surah-block .sb-meta{display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+.surah-block .listen{
+  font-size:11.5px; color:var(--accent); text-decoration:none; white-space:nowrap;
+  border:1px solid var(--line); padding:3px 10px; border-radius:999px; background:var(--surface);
+}
+.surah-block .listen:hover, .surah-block .listen:focus-visible{background:var(--accent-soft)}
 
 /* Comparison */
 .compare{display:grid; grid-template-columns:1fr 1fr; gap:14px}
@@ -111,7 +123,7 @@ h2{font-family:var(--font-display); font-size:22px; font-weight:700; margin:0 0 
 
 /* Surah / Hadith context blocks */
 .surah-block{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px 22px; margin-bottom:16px}
-.surah-block .sb-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--line)}
+.surah-block .sb-head{display:flex; flex-wrap:wrap; gap:8px 12px; justify-content:space-between; align-items:center; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--line)}
 .surah-block .sb-head h3{font-size:16px; margin:0}
 .surah-block .sb-head span{font-family:var(--font-mono); font-size:10.5px; color:var(--muted); letter-spacing:.04em}
 .ayah{display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-bottom:1px dashed var(--line)}
@@ -241,26 +253,70 @@ footer a{color:var(--accent)}
   </section>
 
   <section>
-    <h2>Read it in context — a real Surah</h2>
-    <p class="section-note">Al-Fatiha, the Surah you already read in every rak'ah, shown fully in Uthmani script. Every Uthmani feature from the comparison above shows up in this one Surah — that's the point: it's not new text, just familiar text marked a bit differently.</p>
+    <h2>Read it in context — famous Surahs</h2>
+    <p class="section-note">Seven Surahs you almost certainly learned in Ampara, shown in Uthmani script with Bangla <span class="bn">উচ্চারণ</span> under each ayah. Al-Fatiha and Al-Ikhlas also point out exactly where each Uthmani feature appears. Use the <b>Listen</b> link on each Surah to hear a real Qari recite it on Quran.com — learn the sound from a Qari, not from a computer voice.</p>
+    <div class="callout" style="margin:0 0 18px"><b class="bn">সতর্কতা:</b> <span class="bn">বাংলা উচ্চারণ শুধু সহায়ক — বাংলা হরফে আরবির অনেক আলাদা শব্দ এক হয়ে যায় (যেমন ث س ص তিনটাই "স", ذ ز ظ তিনটাই "য")। সঠিক মাখরাজের জন্য আরবি লেখাটাই পড়ুন আর ক্বারীর তিলাওয়াত শুনে মিলিয়ে নিন।</span></div>
 
     <div class="surah-block">
-      <div class="sb-head"><h3>سُورَةُ ٱلْفَاتِحَة — Al-Fatiha</h3><span>7 ayat · Makkiyyah</span></div>
-      <div class="ayah"><div class="num">1</div><div class="body"><div class="txt">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div class="note">ٱللَّهِ, ٱلرَّحْمَٰنِ — hamzat-ul-wasl, then a dagger alif in ar-Rahmaan</div></div></div>
-      <div class="ayah"><div class="num">2</div><div class="body"><div class="txt">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ</div><div class="note">ٱلْحَمْدُ — hamzat-ul-wasl; ٱلْعَٰلَمِينَ — dagger alif in "al-'aalameen"</div></div></div>
-      <div class="ayah"><div class="num">3</div><div class="body"><div class="txt">ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div class="note">Same ar-Rahmaan pattern as ayah 1</div></div></div>
-      <div class="ayah"><div class="num">4</div><div class="body"><div class="txt">مَٰلِكِ يَوْمِ ٱلدِّينِ</div><div class="note">مَٰلِكِ — dagger alif in "maaliki"; ٱلدِّينِ — hamzat-ul-wasl</div></div></div>
-      <div class="ayah"><div class="num">5</div><div class="body"><div class="txt">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</div><div class="note">No new marks here — a good line to confirm you're not just sounding it out but actually reading the page</div></div></div>
-      <div class="ayah"><div class="num">6</div><div class="body"><div class="txt">ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ</div><div class="note">ٱهْدِنَا, ٱلْمُسْتَقِيمَ — hamzat-ul-wasl twice; ٱلصِّرَٰطَ — dagger alif in "siraat"</div></div></div>
-      <div class="ayah"><div class="num">7</div><div class="body"><div class="txt">صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ</div><div class="note">صِرَٰطَ — dagger alif again; أَنْعَمْتَ — a real hamza (not wasl) on alif, marked exactly like you'd expect; ٱلضَّآلِّينَ — hamza-over-alif-with-madd in "adh-dhaalleen"</div></div></div>
+      <div class="sb-head"><h3>سُورَةُ ٱلْفَاتِحَة — Al-Fatiha</h3><div class="sb-meta"><span>1 · 7 ayat · Makkiyyah</span><a class="listen" href="https://quran.com/1" target="_blank" rel="noopener">Listen ↗</a></div></div>
+      <div class="ayah"><div class="num">1</div><div class="body"><div class="txt">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div class="bnt">বিসমিল্লা-হির রাহমা-নির রাহীম</div><div class="note">ٱللَّهِ, ٱلرَّحْمَٰنِ — hamzat-ul-wasl, then a dagger alif in ar-Rahmaan</div></div></div>
+      <div class="ayah"><div class="num">2</div><div class="body"><div class="txt">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ</div><div class="bnt">আলহামদু লিল্লা-হি রাব্বিল ‘আ-লামীন</div><div class="note">ٱلْحَمْدُ — hamzat-ul-wasl; ٱلْعَٰلَمِينَ — dagger alif in "al-'aalameen"</div></div></div>
+      <div class="ayah"><div class="num">3</div><div class="body"><div class="txt">ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div class="bnt">আর রাহমা-নির রাহীম</div><div class="note">Same ar-Rahmaan pattern as ayah 1</div></div></div>
+      <div class="ayah"><div class="num">4</div><div class="body"><div class="txt">مَٰلِكِ يَوْمِ ٱلدِّينِ</div><div class="bnt">মা-লিকি ইয়াওমিদ্দীন</div><div class="note">مَٰلِكِ — dagger alif in "maaliki"; ٱلدِّينِ — hamzat-ul-wasl</div></div></div>
+      <div class="ayah"><div class="num">5</div><div class="body"><div class="txt">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</div><div class="bnt">ইয়্যা-কা না‘বুদু ওয়া ইয়্যা-কা নাসতা‘ঈন</div><div class="note">No new marks here — a good line to confirm you're not just sounding it out but actually reading the page</div></div></div>
+      <div class="ayah"><div class="num">6</div><div class="body"><div class="txt">ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ</div><div class="bnt">ইহদিনাস সিরা-তাল মুসতাকীম</div><div class="note">ٱهْدِنَا, ٱلْمُسْتَقِيمَ — hamzat-ul-wasl twice; ٱلصِّرَٰطَ — dagger alif in "siraat"</div></div></div>
+      <div class="ayah"><div class="num">7</div><div class="body"><div class="txt">صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ</div><div class="bnt">সিরা-তাল্লাযীনা আন‘আমতা ‘আলাইহিম, গাইরিল মাগদূবি ‘আলাইহিম ওয়ালাদ্দ-ল্লীন</div><div class="note">صِرَٰطَ — dagger alif again; أَنْعَمْتَ — a real hamza (not wasl) on alif, marked exactly like you'd expect; ٱلضَّآلِّينَ — hamza-over-alif-with-madd in "adh-dhaalleen"</div></div></div>
     </div>
 
     <div class="surah-block">
-      <div class="sb-head"><h3>سُورَةُ ٱلْإِخْلَاص — Al-Ikhlas</h3><span>4 ayat · Makkiyyah</span></div>
-      <div class="ayah"><div class="num">1</div><div class="body"><div class="txt">قُلْ هُوَ ٱللَّهُ أَحَدٌ</div><div class="note">ٱللَّهُ — hamzat-ul-wasl, same as in Al-Fatiha</div></div></div>
-      <div class="ayah"><div class="num">2</div><div class="body"><div class="txt">ٱللَّهُ ٱلصَّمَدُ</div><div class="note">Both words open with the same hamzat-ul-wasl mark</div></div></div>
-      <div class="ayah"><div class="num">3</div><div class="body"><div class="txt">لَمْ يَلِدْ وَلَمْ يُولَدْ</div><div class="note">No special marks — plain reading</div></div></div>
-      <div class="ayah"><div class="num">4</div><div class="body"><div class="txt">وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌ</div><div class="note">لَّهُۥ — a small waw above the letter marks a silent "his" ending, a detail some Indo-Pak prints simplify away</div></div></div>
+      <div class="sb-head"><h3>سُورَةُ ٱلْإِخْلَاص — Al-Ikhlas</h3><div class="sb-meta"><span>112 · 4 ayat · Makkiyyah</span><a class="listen" href="https://quran.com/112" target="_blank" rel="noopener">Listen ↗</a></div></div>
+      <div class="ayah"><div class="num">1</div><div class="body"><div class="txt">قُلْ هُوَ ٱللَّهُ أَحَدٌ</div><div class="bnt">কুল হুওয়াল্লা-হু আহাদ</div><div class="note">ٱللَّهُ — hamzat-ul-wasl, same as in Al-Fatiha</div></div></div>
+      <div class="ayah"><div class="num">2</div><div class="body"><div class="txt">ٱللَّهُ ٱلصَّمَدُ</div><div class="bnt">আল্লা-হুস সামাদ</div><div class="note">Both words open with the same hamzat-ul-wasl mark</div></div></div>
+      <div class="ayah"><div class="num">3</div><div class="body"><div class="txt">لَمْ يَلِدْ وَلَمْ يُولَدْ</div><div class="bnt">লাম ইয়ালিদ ওয়া লাম ইউলাদ</div><div class="note">No special marks — plain reading</div></div></div>
+      <div class="ayah"><div class="num">4</div><div class="body"><div class="txt">وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌ</div><div class="bnt">ওয়া লাম ইয়াকুল্লাহূ কুফুওয়ান আহাদ</div><div class="note">لَّهُۥ — a small waw above the letter marks a silent "his" ending, a detail some Indo-Pak prints simplify away</div></div></div>
+    </div>
+
+    <div class="surah-block">
+      <div class="sb-head"><h3>سُورَةُ ٱلْفَلَق — Al-Falaq</h3><div class="sb-meta"><span>113 · 5 ayat · Makkiyyah</span><a class="listen" href="https://quran.com/113" target="_blank" rel="noopener">Listen ↗</a></div></div>
+      <div class="ayah"><div class="num">1</div><div class="body"><div class="txt">قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ</div><div class="bnt">কুল আ‘ঊযু বিরাব্বিল ফালাক্ব</div></div></div>
+      <div class="ayah"><div class="num">2</div><div class="body"><div class="txt">مِن شَرِّ مَا خَلَقَ</div><div class="bnt">মিন শাররি মা- খালাক্ব</div></div></div>
+      <div class="ayah"><div class="num">3</div><div class="body"><div class="txt">وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ</div><div class="bnt">ওয়া মিন শাররি গা-সিক্বিন ইযা- ওয়াক্বাব</div></div></div>
+      <div class="ayah"><div class="num">4</div><div class="body"><div class="txt">وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ</div><div class="bnt">ওয়া মিন শাররিন নাফফা-সা-তি ফিল ‘উক্বাদ</div></div></div>
+      <div class="ayah"><div class="num">5</div><div class="body"><div class="txt">وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ</div><div class="bnt">ওয়া মিন শাররি হা-সিদিন ইযা- হাসাদ</div></div></div>
+    </div>
+
+    <div class="surah-block">
+      <div class="sb-head"><h3>سُورَةُ ٱلنَّاس — An-Nas</h3><div class="sb-meta"><span>114 · 6 ayat · Makkiyyah</span><a class="listen" href="https://quran.com/114" target="_blank" rel="noopener">Listen ↗</a></div></div>
+      <div class="ayah"><div class="num">1</div><div class="body"><div class="txt">قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ</div><div class="bnt">কুল আ‘ঊযু বিরাব্বিন না-স</div></div></div>
+      <div class="ayah"><div class="num">2</div><div class="body"><div class="txt">مَلِكِ ٱلنَّاسِ</div><div class="bnt">মালিকিন না-স</div></div></div>
+      <div class="ayah"><div class="num">3</div><div class="body"><div class="txt">إِلَٰهِ ٱلنَّاسِ</div><div class="bnt">ইলা-হিন না-স</div></div></div>
+      <div class="ayah"><div class="num">4</div><div class="body"><div class="txt">مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ</div><div class="bnt">মিন শাররিল ওয়াসওয়া-সিল খান্না-স</div></div></div>
+      <div class="ayah"><div class="num">5</div><div class="body"><div class="txt">ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ</div><div class="bnt">আল্লাযী ইউওয়াসউইসু ফী সুদূরিন না-স</div></div></div>
+      <div class="ayah"><div class="num">6</div><div class="body"><div class="txt">مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ</div><div class="bnt">মিনাল জিন্নাতি ওয়ান না-স</div></div></div>
+    </div>
+
+    <div class="surah-block">
+      <div class="sb-head"><h3>سُورَةُ ٱلْكَوْثَر — Al-Kawthar</h3><div class="sb-meta"><span>108 · 3 ayat · Makkiyyah</span><a class="listen" href="https://quran.com/108" target="_blank" rel="noopener">Listen ↗</a></div></div>
+      <div class="ayah"><div class="num">1</div><div class="body"><div class="txt">إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ</div><div class="bnt">ইন্না- আ‘ত্বাইনা-কাল কাওসার</div></div></div>
+      <div class="ayah"><div class="num">2</div><div class="body"><div class="txt">فَصَلِّ لِرَبِّكَ وَٱنْحَرْ</div><div class="bnt">ফাসাল্লি লিরাব্বিকা ওয়ানহার</div></div></div>
+      <div class="ayah"><div class="num">3</div><div class="body"><div class="txt">إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ</div><div class="bnt">ইন্না শা-নিআকা হুওয়াল আবতার</div></div></div>
+    </div>
+
+    <div class="surah-block">
+      <div class="sb-head"><h3>سُورَةُ ٱلْعَصْر — Al-Asr</h3><div class="sb-meta"><span>103 · 3 ayat · Makkiyyah</span><a class="listen" href="https://quran.com/103" target="_blank" rel="noopener">Listen ↗</a></div></div>
+      <div class="ayah"><div class="num">1</div><div class="body"><div class="txt">وَٱلْعَصْرِ</div><div class="bnt">ওয়াল ‘আসর</div></div></div>
+      <div class="ayah"><div class="num">2</div><div class="body"><div class="txt">إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ</div><div class="bnt">ইন্নাল ইনসা-না লাফী খুসর</div></div></div>
+      <div class="ayah"><div class="num">3</div><div class="body"><div class="txt">إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ</div><div class="bnt">ইল্লাল্লাযীনা আ-মানূ ওয়া ‘আমিলুস সা-লিহা-তি ওয়া তাওয়া-সাও বিলহাক্কি ওয়া তাওয়া-সাও বিসসাবর</div></div></div>
+    </div>
+
+    <div class="surah-block">
+      <div class="sb-head"><h3>سُورَةُ ٱلْكَافِرُون — Al-Kafirun</h3><div class="sb-meta"><span>109 · 6 ayat · Makkiyyah</span><a class="listen" href="https://quran.com/109" target="_blank" rel="noopener">Listen ↗</a></div></div>
+      <div class="ayah"><div class="num">1</div><div class="body"><div class="txt">قُلْ يَٰٓأَيُّهَا ٱلْكَٰفِرُونَ</div><div class="bnt">কুল ইয়া- আইয়্যুহাল কা-ফিরূন</div></div></div>
+      <div class="ayah"><div class="num">2</div><div class="body"><div class="txt">لَآ أَعْبُدُ مَا تَعْبُدُونَ</div><div class="bnt">লা- আ‘বুদু মা- তা‘বুদূন</div></div></div>
+      <div class="ayah"><div class="num">3</div><div class="body"><div class="txt">وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ</div><div class="bnt">ওয়ালা- আনতুম ‘আ-বিদূনা মা- আ‘বুদ</div></div></div>
+      <div class="ayah"><div class="num">4</div><div class="body"><div class="txt">وَلَآ أَنَا۠ عَابِدٌ مَّا عَبَدتُّمْ</div><div class="bnt">ওয়ালা- আনা ‘আ-বিদুম মা- ‘আবাদতুম</div></div></div>
+      <div class="ayah"><div class="num">5</div><div class="body"><div class="txt">وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ</div><div class="bnt">ওয়ালা- আনতুম ‘আ-বিদূনা মা- আ‘বুদ</div></div></div>
+      <div class="ayah"><div class="num">6</div><div class="body"><div class="txt">لَكُمْ دِينُكُمْ وَلِىَ دِينِ</div><div class="bnt">লাকুম দীনুকুম ওয়ালিয়া দীন</div></div></div>
     </div>
   </section>
 
@@ -334,12 +390,20 @@ footer a{color:var(--accent)}
     var hint = document.getElementById('audioHint');
     if (hint) hint.textContent = msg;
   }
+  var NO_AR_VOICE = "এই ব্রাউজারে কোনো Arabic voice নেই, তাই শব্দ আসছে না (Windows-এ Google Chrome-এ Arabic voice থাকে না)। পেজটা Microsoft Edge-এ খুললে ক্লিক করলেই শোনা যাবে।";
   function pickVoice(){
     if (!('speechSynthesis' in window)) return;
     var voices = window.speechSynthesis.getVoices() || [];
     if (voices.length) voicesReady = true;
-    arabicVoice = voices.find(function(v){ return /^ar/i.test(v.lang); }) || null;
+    arabicVoice = voices.find(function(v){ return /^ar/i.test(v.lang); })
+               || voices.find(function(v){ return /arabic/i.test(v.name); })
+               || null;
+    if (voicesReady && !arabicVoice) setHint(NO_AR_VOICE);
+    if (arabicVoice) setHint("Tap any Arabic glyph on this page to hear it (voice: " + arabicVoice.name + ").");
   }
+  setTimeout(function(){
+    if ('speechSynthesis' in window && !arabicVoice){ pickVoice(); if (!arabicVoice) setHint(NO_AR_VOICE); }
+  }, 1500);
   var warmedUp = false;
   function warmUp(){
     if (warmedUp || !('speechSynthesis' in window)) return;
@@ -364,6 +428,13 @@ footer a{color:var(--accent)}
       setHint("This browser doesn't support spoken audio — try Chrome or Edge.");
       return;
     }
+    if (!arabicVoice) pickVoice();
+    if (voicesReady && !arabicVoice){
+      setHint(NO_AR_VOICE);
+      var h = document.getElementById('audioHint');
+      if (h){ h.classList.remove('flash'); void h.offsetWidth; h.classList.add('flash'); h.scrollIntoView({block:'nearest', behavior:'smooth'}); }
+      return;
+    }
     try{ window.speechSynthesis.resume(); }catch(e){}
     window.speechSynthesis.cancel();
     setTimeout(function(){
@@ -386,8 +457,8 @@ footer a{color:var(--accent)}
         if (!started){
           if (btn) btn.classList.remove('speaking');
           setHint(!voicesReady || !arabicVoice
-            ? "No Arabic voice found on this device/browser — this feature depends on your system having one installed (most Android phones and recent Chrome/Edge do)."
-            : "No sound played — try tapping again, or check your device's media volume.");
+            ? NO_AR_VOICE
+            : "শব্দ আসেনি — আরেকবার ক্লিক করুন, অথবা ডিভাইসের volume চেক করুন।");
         }
       }, 1200);
     }, 60);
