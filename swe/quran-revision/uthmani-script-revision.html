@@ -1,6 +1,8 @@
+<meta charset="utf-8">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Qaida to Uthmani Script</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600&family=JetBrains+Mono:wght@500;600&display=swap');
 /* Layout: single-column scrolling reference — hero, letter-form revision grid, harakat cards, path confirmation, Indo-Pak/Uthmani comparison, practice words */
 :root{
   --bg:#FAF7F0; --surface:#FFFFFF; --ink:#241F18; --muted:#6B6150; --line:#E2D9C6;
@@ -20,7 +22,6 @@
   color-scheme: dark;
 }
 *{box-sizing:border-box}
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600&family=JetBrains+Mono:wght@500;600&display=swap');
 body{
   margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body);
   padding-left:max(16px, env(safe-area-inset-left,0px));
@@ -96,6 +97,28 @@ h2{font-family:var(--font-display); font-size:22px; font-weight:700; margin:0 0 
   border:1px solid var(--line); padding:3px 10px; border-radius:999px; background:var(--surface);
 }
 .surah-block .listen:hover, .surah-block .listen:focus-visible{background:var(--accent-soft)}
+
+/* Recitation audio (Qari, per ayah) */
+.play-surah{
+  font:600 11.5px var(--font-body); color:var(--surface); background:var(--accent); cursor:pointer;
+  border:1px solid var(--accent); padding:4px 12px; border-radius:999px; display:inline-flex; align-items:center; gap:6px;
+}
+.play-surah:hover{filter:brightness(1.08)}
+.play-surah:focus-visible, button.num:focus-visible, .clip-chip:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+button.num{border:none; padding:0; cursor:pointer; transition:background .15s, color .15s}
+button.num:hover{background:var(--accent); color:var(--surface)}
+.ayah .txt[data-clip], [data-say]:not(.playable){cursor:pointer}
+.ayah .txt[data-clip]:hover{color:var(--accent)}
+.ayah.playing{background:var(--accent-soft); border-radius:8px; margin-inline:-8px; padding-inline:8px}
+.ayah.playing button.num{background:var(--accent); color:var(--surface); box-shadow:0 0 0 3px var(--accent-soft), 0 0 0 4px var(--accent)}
+.ayah.playing .txt{color:var(--accent)}
+.clip-chip{
+  font:600 11px var(--font-mono); color:var(--accent); background:var(--surface); cursor:pointer;
+  border:1px solid var(--accent); border-radius:999px; padding:1px 8px; margin:0 2px; white-space:nowrap;
+}
+.clip-chip.playing{background:var(--accent); color:var(--surface)}
+[data-say].speaking:not(.playable){color:var(--accent)}
+.reciter{font-size:12px; color:var(--muted); margin:-8px 0 18px}
 
 /* Comparison */
 .compare{display:grid; grid-template-columns:1fr 1fr; gap:14px}
@@ -203,7 +226,7 @@ footer a{color:var(--accent)}
       <div class="hk-card"><button class="playable" data-say="با بو بي" type="button" aria-label="Play madd letter sounds">با بو بي<svg class="spk" width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M2 6h2.5L8 3v10L4.5 10H2z"/><path d="M10.5 5.2a3.2 3.2 0 0 1 0 5.6" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg></button><h3>Madd letters — long vowels</h3><p>Alif, waw and ya after a matching short vowel stretch it: aa, uu, ii.</p></div>
       <div class="hk-card"><button class="playable" data-say="هَٰذَا" type="button" aria-label="Play haadhaa">هٰذَا<svg class="spk" width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M2 6h2.5L8 3v10L4.5 10H2z"/><path d="M10.5 5.2a3.2 3.2 0 0 1 0 5.6" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg></button><h3>Dagger alif — a hidden "aa"</h3><p>A small vertical stroke stands in for a full alif. You'll see this often in both scripts — e.g. in <span class="ar">هَٰذَا</span> (haadhaa) and <span class="ar">ٱلرَّحْمَٰن</span> (ar-Rahmaan).</p></div>
     </div>
-    <div class="callout"><b>From your Hum 4142 Tajweed slides:</b> this is covered as <b>"Alif Maqsura (painted Alif)"</b> — and your own course material makes the key point directly: the hidden alif sound sometimes gets a dagger alif mark (<span class="ar">خَشِيَ</span>, 20:3) and sometimes gets no mark at all, just a plain <span class="ar">ى</span> (<span class="ar">عَلَى</span>, 20:4) — you read it as "aa" from memorization either way, not from what's drawn on the page. It also flags a related rule: tanween fathatain is read as a plain alif sound when you stop on the word (<span class="ar">هُدًى</span> → <span class="ar">هُدَى</span>, 20:10).</div>
+    <div class="callout"><b>From your Hum 4142 Tajweed slides:</b> this is covered as <b>"Alif Maqsura (painted Alif)"</b> — and your own course material makes the key point directly: the hidden alif sound sometimes gets a dagger alif mark (<span class="ar">خَشِيَ</span>, <button type="button" class="clip-chip" data-clip="audio/020003.mp3" aria-label="Play Surah Ta-Ha ayah 3">▶ 20:3</button>) and sometimes gets no mark at all, just a plain <span class="ar">ى</span> (<span class="ar">عَلَى</span>, <button type="button" class="clip-chip" data-clip="audio/020004.mp3" aria-label="Play Surah Ta-Ha ayah 4">▶ 20:4</button>) — you read it as "aa" from memorization either way, not from what's drawn on the page. It also flags a related rule: tanween fathatain is read as a plain alif sound when you stop on the word (<span class="ar">هُدًى</span> → <span class="ar">هُدَى</span>, <button type="button" class="clip-chip" data-clip="audio/020010.mp3" aria-label="Play Surah Ta-Ha ayah 10">▶ 20:10</button>). Press a chip to hear the whole ayah recited and listen for the long "aa" at the stop.</div>
   </section>
 
   <section>
@@ -241,12 +264,12 @@ footer a{color:var(--accent)}
       <table class="practice-table">
         <thead><tr><th>Word</th><th>Reads as</th><th>What to notice</th></tr></thead>
         <tbody>
-          <tr><td class="word">ٱلرَّحْمَٰن</td><td>ar-Rahmaan</td><td class="note">Dagger alif after the lam — no full alif letter, but a long "aa" sound</td></tr>
-          <tr><td class="word">هَٰذَا</td><td>haadhaa</td><td class="note">Same dagger alif pattern, very common demonstrative word</td></tr>
-          <tr><td class="word">ذَٰلِكَ</td><td>dhaalika</td><td class="note">Dagger alif again — "that"</td></tr>
-          <tr><td class="word">ٱبْنُ</td><td>ibnu / -bnu</td><td class="note">Hamzat-ul-wasl marked on the alif — pronounce only if starting a sentence with it</td></tr>
-          <tr><td class="word">ٱسْتَغْفِرُ</td><td>astaghfiru / -staghfiru</td><td class="note">Same hamzat-ul-wasl marking, common in dua</td></tr>
-          <tr><td class="word">لَّـٰكِنَّ</td><td>laakinna</td><td class="note">Dagger alif plus shaddah — "but, indeed"</td></tr>
+          <tr><td class="word" data-say="ٱلرَّحْمَٰن" title="Click to hear">ٱلرَّحْمَٰن</td><td>ar-Rahmaan</td><td class="note">Dagger alif after the lam — no full alif letter, but a long "aa" sound</td></tr>
+          <tr><td class="word" data-say="هَٰذَا" title="Click to hear">هَٰذَا</td><td>haadhaa</td><td class="note">Same dagger alif pattern, very common demonstrative word</td></tr>
+          <tr><td class="word" data-say="ذَٰلِكَ" title="Click to hear">ذَٰلِكَ</td><td>dhaalika</td><td class="note">Dagger alif again — "that"</td></tr>
+          <tr><td class="word" data-say="ٱبْنُ" title="Click to hear">ٱبْنُ</td><td>ibnu / -bnu</td><td class="note">Hamzat-ul-wasl marked on the alif — pronounce only if starting a sentence with it</td></tr>
+          <tr><td class="word" data-say="ٱسْتَغْفِرُ" title="Click to hear">ٱسْتَغْفِرُ</td><td>astaghfiru / -staghfiru</td><td class="note">Same hamzat-ul-wasl marking, common in dua</td></tr>
+          <tr><td class="word" data-say="لَّـٰكِنَّ" title="Click to hear">لَّـٰكِنَّ</td><td>laakinna</td><td class="note">Dagger alif plus shaddah — "but, indeed"</td></tr>
         </tbody>
       </table>
     </div>
@@ -254,7 +277,8 @@ footer a{color:var(--accent)}
 
   <section>
     <h2>Read it in context — famous Surahs</h2>
-    <p class="section-note">Seven Surahs you almost certainly learned in Ampara, shown in Uthmani script with Bangla <span class="bn">উচ্চারণ</span> under each ayah. Al-Fatiha and Al-Ikhlas also point out exactly where each Uthmani feature appears. Use the <b>Listen</b> link on each Surah to hear a real Qari recite it on Quran.com — learn the sound from a Qari, not from a computer voice.</p>
+    <p class="section-note">Seven Surahs you almost certainly learned in Ampara, shown in Uthmani script with Bangla <span class="bn">উচ্চারণ</span> under each ayah. Al-Fatiha and Al-Ikhlas also point out exactly where each Uthmani feature appears. Press an ayah's number (or the Arabic line itself) to hear a real Qari recite that ayah, or <b>Play Surah</b> to hear the whole Surah ayah by ayah while the current line is highlighted. This works in any browser and needs no Arabic voice on your device.</p>
+    <p class="reciter">Recitation: Shaykh Mahmoud Khalil al-Husary, murattal (slow, clear, often used for teaching tajweed), via everyayah.com. <span class="bn">ধীরে ও স্পষ্ট তিলাওয়াত — শুনে শুনে মিলিয়ে পড়ুন।</span></p>
     <div class="callout" style="margin:0 0 18px"><b class="bn">সতর্কতা:</b> <span class="bn">বাংলা উচ্চারণ শুধু সহায়ক — বাংলা হরফে আরবির অনেক আলাদা শব্দ এক হয়ে যায় (যেমন ث س ص তিনটাই "স", ذ ز ظ তিনটাই "য")। সঠিক মাখরাজের জন্য আরবি লেখাটাই পড়ুন আর ক্বারীর তিলাওয়াত শুনে মিলিয়ে নিন।</span></div>
 
     <div class="surah-block">
@@ -325,7 +349,7 @@ footer a{color:var(--accent)}
     <p class="section-note">One important distinction: Rasm Uthmani is a Quran-only convention. Hadith collections are printed in ordinary modern Arabic spelling (imla'i), not Uthmani script — so this isn't "another script to learn," it's just plain Arabic reading practice using the same letters and harakat you just revised.</p>
     <div class="hadith-block">
       <p class="isnad">The opening of the Hadith of Intentions — the first hadith in Imam Nawawi's Al-Arba'in, and in Sahih al-Bukhari and Sahih Muslim.</p>
-      <p class="matn">عَنْ عُمَرَ بْنِ ٱلْخَطَّابِ رَضِيَ ٱللَّهُ عَنْهُ قَالَ: سَمِعْتُ رَسُولَ ٱللَّهِ ﷺ يَقُولُ: «إِنَّمَا ٱلْأَعْمَالُ بِٱلنِّيَّاتِ، وَإِنَّمَا لِكُلِّ ٱمْرِئٍ مَا نَوَى»</p>
+      <p class="matn" data-say="عَنْ عُمَرَ بْنِ ٱلْخَطَّابِ رَضِيَ ٱللَّهُ عَنْهُ قَالَ: سَمِعْتُ رَسُولَ ٱللَّهِ صَلَّى ٱللَّهُ عَلَيْهِ وَسَلَّمَ يَقُولُ: إِنَّمَا ٱلْأَعْمَالُ بِٱلنِّيَّاتِ، وَإِنَّمَا لِكُلِّ ٱمْرِئٍ مَا نَوَى" title="Click to hear">عَنْ عُمَرَ بْنِ ٱلْخَطَّابِ رَضِيَ ٱللَّهُ عَنْهُ قَالَ: سَمِعْتُ رَسُولَ ٱللَّهِ ﷺ يَقُولُ: «إِنَّمَا ٱلْأَعْمَالُ بِٱلنِّيَّاتِ، وَإِنَّمَا لِكُلِّ ٱمْرِئٍ مَا نَوَى»</p>
       <p class="translit">'An 'Umara bni-l-Khattaab radiyallahu 'anhu qaal: sami'tu Rasulallahi sallallahu 'alayhi wasallam yaquul: "Innamal a'maalu bin-niyyaat, wa innamaa likulli-mri'in maa nawaa."</p>
       <p class="meaning">"Actions are judged by intentions, and every person will get what they intended."</p>
       <p class="src">Bukhari 1, Muslim 1907</p>
@@ -463,9 +487,100 @@ footer a{color:var(--accent)}
       }, 1200);
     }, 60);
   }
+  // ---- Recorded audio: Qari recitation per ayah + pre-made clips for letters/words ----
+  // CLIPS maps a data-say text to a recorded file, so those play in every browser
+  // without needing an Arabic voice installed. Anything not listed falls back to speech.
+  var CLIPS = {};
+  var player = new Audio();
+  player.preload = 'none';
+  var current = null;      // {el, row, queue}
+  function clearPlaying(){
+    document.querySelectorAll('.playing').forEach(function(n){ n.classList.remove('playing'); });
+    document.querySelectorAll('.speaking').forEach(function(n){ n.classList.remove('speaking'); });
+    document.querySelectorAll('.play-surah[aria-pressed="true"]').forEach(function(b){
+      b.setAttribute('aria-pressed','false'); b.innerHTML = '▶ Play Surah';
+    });
+  }
+  function stopAll(){
+    player.pause(); current = null; clearPlaying();
+    try{ if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }catch(e){}
+  }
+  function playClip(src, el, queue, surahBtn){
+    stopAll();
+    current = {el:el, queue:queue || null, surahBtn:surahBtn || null};
+    if (surahBtn){ surahBtn.setAttribute('aria-pressed','true'); surahBtn.innerHTML = '■ Stop'; }
+    var row = el && el.closest('.ayah');
+    (row || el) && (row || el).classList.add('playing');
+    if (row && queue) row.scrollIntoView({block:'nearest', behavior:'smooth'});
+    player.src = src;
+    var p = player.play();
+    if (p && p.catch) p.catch(function(err){
+      clearPlaying();
+      setHint("অডিও চালু হয়নি (" + (err && err.name || 'error') + ")। আবার ক্লিক করুন, অথবা ডিভাইসের volume চেক করুন।");
+    });
+  }
+  player.addEventListener('ended', function(){
+    var c = current;
+    clearPlaying();
+    if (c && c.queue && c.queue.length){
+      var next = c.queue.shift();
+      playClip(next.getAttribute('data-clip'), next, c.queue, c.surahBtn);
+    } else { current = null; }
+  });
+  player.addEventListener('error', function(){
+    clearPlaying(); current = null;
+    setHint("অডিও ফাইলটা লোড হয়নি। ইন্টারনেট সংযোগ চেক করুন, তারপর আবার চেষ্টা করুন।");
+  });
+
+  // Wire every ayah of every Surah to its recitation file (audio/SSSAAA.mp3).
+  function pad3(n){ n = String(n); while (n.length < 3) n = '0' + n; return n; }
+  document.querySelectorAll('.surah-block').forEach(function(block){
+    var link = block.querySelector('.listen');
+    var m = link && /quran\.com\/(\d+)/.exec(link.getAttribute('href'));
+    if (!m) return;
+    var sura = +m[1], name = (block.querySelector('h3').textContent.split('—')[1] || '').trim();
+    var buttons = [];
+    block.querySelectorAll('.ayah').forEach(function(row, i){
+      var src = 'audio/' + pad3(sura) + pad3(i + 1) + '.mp3';
+      var num = row.querySelector('.num');
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'num'; btn.textContent = num.textContent;
+      btn.setAttribute('data-clip', src);
+      btn.setAttribute('aria-label', 'Play ' + name + ' ayah ' + (i + 1));
+      btn.title = 'Play this ayah';
+      num.replaceWith(btn);
+      var txt = row.querySelector('.txt');
+      txt.setAttribute('data-clip', src); txt.title = 'Click to hear this ayah';
+      buttons.push(btn);
+    });
+    var all = document.createElement('button');
+    all.type = 'button'; all.className = 'play-surah'; all.innerHTML = '▶ Play Surah';
+    all.setAttribute('aria-pressed','false');
+    all.setAttribute('aria-label', 'Play all of ' + name);
+    block.querySelector('.sb-meta').prepend(all);
+    all.addEventListener('click', function(){
+      if (all.getAttribute('aria-pressed') === 'true'){ stopAll(); return; }
+      var q = buttons.slice();
+      var first = q.shift();
+      playClip(first.getAttribute('data-clip'), first, q, all);
+    });
+  });
+
   document.addEventListener('click', function(e){
+    if (e.target.closest('.play-surah')) return;
+    var clipEl = e.target.closest('[data-clip]');
+    if (clipEl){
+      var row = clipEl.closest('.ayah');
+      var isSame = current && !current.queue && (current.el === clipEl || (row && current.el && current.el.closest('.ayah') === row));
+      if (isSame && !player.paused){ stopAll(); return; }
+      playClip(clipEl.getAttribute('data-clip'), clipEl);
+      return;
+    }
     var el = e.target.closest('[data-say]');
-    if (el){ warmUp(); speakArabic(el.getAttribute('data-say'), el); }
+    if (!el) return;
+    var text = el.getAttribute('data-say');
+    if (CLIPS[text]){ playClip(CLIPS[text], el); el.classList.add('speaking'); return; }
+    stopAll(); warmUp(); speakArabic(text, el);
   });
 })();
 </script>
