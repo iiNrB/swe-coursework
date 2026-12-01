@@ -56,6 +56,15 @@ svg text { font-family: "Times New Roman", Times, serif; }
 .book .bsrc { float: right; font-size: 8.5pt; font-style: italic; color: #8a6d62; }
 .book table { margin: 3pt 0 2pt; font-size: 9.5pt; }
 .book ul { margin: 2pt 0 2pt; }
+
+.card { break-inside: auto !important; }
+.card h3 { break-after: avoid; }
+.pb { break-before: auto !important; }
+.part { margin-top: 10pt; }
+.book { break-inside: auto; }
+.book table, .book li { break-inside: avoid; }
+.mnsheet { break-inside: avoid; }
+.part { break-inside: avoid; }
 </style></head>
 <body>
 
@@ -637,7 +646,7 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <div class="mn"><span class="lbl">Mnemonic</span>Human causes = <b class="big">F-D-A-I-L-P-B</b> "<b>F</b>at <b>D</b>ogs <b>A</b>te <b>I</b>ce <b>L</b>ollies at the <b>P</b>ark <b>B</b>ench" — Fossil fuels, Deforestation, Agriculture, Industry, Landfills, Population, Black carbon</div>
 
 <!-- ======================= REVISION ======================= -->
-<div class="part p3 pb">One-Page Revision: Mnemonic Sheet<small>Read this the night before the exam</small></div>
+<div class="part p3" style="break-before: page">One-Page Revision: Mnemonic Sheet<small>Read this the night before the exam</small></div>
 <div class="mnsheet">
 <div><b class="big">P-L-H</b> — 3 worlds<br>"Please Love Humans": Physical, Living, Human. Not isolated: inhale air, eat food.</div>
 <div><b class="big">A-H-L-B</b> — 4 zones<br>"All Happy Little Birds": Atmosphere (N₂ 78, O₂ 21), Hydrosphere (97% oceans), Lithosphere, Biosphere. Pedosphere in the middle.</div>
