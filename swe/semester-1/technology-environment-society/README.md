@@ -20,8 +20,10 @@ Course Code: Hum 4147 · Credit: 3.00 · Color: 🟤 `#6D4C41` (see [colors.md](
   - [Industrial Hazards and Safety](slides/Industrial-Hazards-and-Safety.pdf) ([P1](slides/handouts/Industrial-Hazards-and-Safety-handout-part1.pdf)/[P2](slides/handouts/Industrial-Hazards-and-Safety-handout-part2.pdf))
   - [Biodiversity](slides/Biodiversity.pdf) ([P1](slides/handouts/Biodiversity-handout-part1.pdf)/[P2](slides/handouts/Biodiversity-handout-part2.pdf)) — from the current Google Classroom
   - [Acid Rain](slides/Acid-Rain.pdf) ([P1](slides/handouts/Acid-Rain-handout-part1.pdf)/[P2](slides/handouts/Acid-Rain-handout-part2.pdf)) — from the current Google Classroom
+  - [HUM4147-1: Technology, Environment, Society and Development](slides/HUM4147-1.pdf) — lecture note by Dr. Mir M. Mozammal Hoque (MBSTU), 38 pages; matches weeks 1–5 of this semester's outline
 - [Books](books/) — Principles of Environmental Science and Technology (Saravanan/Ramachandran/Baskar) · Principles of Environmental Sciences (Bertels/Bezemer)
 - [Readings](readings/) — supplementary articles: society & environment, ecosystem structure/restoration, carrying capacity, green technology, seven theories of climate change, greenhouse gas emissions, ecological footprint of cities
 - [Exam Questions](exam-questions/) — [Mid-term](exam-questions/mid-term.pdf) · [Final](exam-questions/final.pdf)
 - [Syllabus, Routine & Notices](syllabus-routine-notice.md)
 - [Notes](notes/) — formatted per [note-format.md](../../templates/note-format.md)
+  - [Exam analysis: past papers vs Topic 1, Topic 2 and HUM4147-1](notes/2026-12-01-exam-analysis-topic1-2.md)
