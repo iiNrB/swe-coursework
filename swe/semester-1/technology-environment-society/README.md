@@ -27,3 +27,4 @@ Course Code: Hum 4147 · Credit: 3.00 · Color: 🟤 `#6D4C41` (see [colors.md](
 - [Syllabus, Routine & Notices](syllabus-routine-notice.md)
 - [Notes](notes/) — formatted per [note-format.md](../../templates/note-format.md)
   - [Exam analysis: past papers vs Topic 1, Topic 2 and HUM4147-1](notes/2026-12-01-exam-analysis-topic1-2.md)
+  - [Topic 1 & 2 notes with past-paper answers](notes/2026-12-01-topic1-2-notes-past-answers.pdf) ([HTML source](notes/2026-12-01-topic1-2-notes-past-answers.html))
