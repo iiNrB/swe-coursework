@@ -2,123 +2,117 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Hum 4147 Topic 1 and 2 Notes</title>
 <style>
-@page { size: A4; margin: 14mm 13mm 16mm 13mm; }
-:root { --br:#6D4C41; --brd:#4E342E; --g:#2E7D32; --gl:#E8F5E9; --b:#1565C0; --bl:#E3F2FD; --o:#E65100; --ol:#FFF3E0; --p:#6A1B9A; --pl:#F3E5F5; --r:#C62828; --rl:#FFEBEE; }
+@page { size: A4; margin: 15mm 14mm 16mm 14mm; }
+:root { --a:#6D4C41; --ad:#4E342E; --line:#DDD3CD; --soft:#F6F2EF; --ink:#1d1a17; --mut:#6b625c; }
 * { box-sizing: border-box; }
-body { font-family: "Times New Roman", Times, "Nirmala UI", serif; font-size: 11pt; line-height: 1.4; color:#1d1a17; margin:0; }
+body { font-family: "Times New Roman", Times, "Nirmala UI", serif; font-size: 11pt; line-height: 1.42; color: var(--ink); margin: 0; }
 .bn { font-family: "Nirmala UI", "Vrinda", sans-serif; font-size: 10pt; line-height: 1.55; }
-.emo { font-family: "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-style: normal; }
-.banner { background: linear-gradient(120deg, #4E342E, #6D4C41 55%, #8D6E63); color:#fff; border-radius: 10pt; padding: 16pt 18pt 14pt; margin-bottom: 10pt; }
-.banner h1 { margin:0; font-size: 22pt; line-height:1.15; }
-.banner .sub { font-size: 11pt; opacity:.92; margin-top: 5pt; }
-.banner .chips span { display:inline-block; background: rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35); border-radius: 20pt; padding: 1.5pt 8pt; margin: 6pt 4pt 0 0; font-size: 9.5pt; }
-.legend { display:flex; gap:6pt; flex-wrap: wrap; margin: 4pt 0 8pt; font-size: 9.5pt; }
-.legend div { border-radius: 6pt; padding: 3pt 7pt; }
-.part { color:#fff; border-radius: 8pt; padding: 7pt 12pt; margin: 4pt 0 9pt; font-size: 16pt; font-weight: bold; break-after: avoid; }
-.part small { display:block; font-size: 10pt; font-weight: normal; opacity: .9; }
-.p1 { background: linear-gradient(90deg, #1B5E20, #43A047); }
-.p2 { background: linear-gradient(90deg, #0D47A1, #1E88E5); }
-.p3 { background: linear-gradient(90deg, #4E342E, #8D6E63); }
-.card { border-radius: 8pt; padding: 7pt 10pt 6pt; margin: 0 0 9pt; break-inside: avoid; }
-.c1 { background: var(--gl); border-left: 5pt solid var(--g); }
-.c2 { background: var(--bl); border-left: 5pt solid var(--b); }
-.c3 { background: #FAF6F4; border-left: 5pt solid var(--br); }
-.card h3 { margin: 0 0 4pt; font-size: 13pt; color: var(--brd); }
-.c1 h3 { color: #1B5E20; } .c2 h3 { color: #0D47A1; }
-.card h3 .src { float:right; }
-.src { color:#8a6d62; font-size: 8.5pt; font-style: italic; font-weight: normal; }
+.banner { border-bottom: 2.5pt solid var(--a); padding: 0 0 7pt; margin-bottom: 8pt; }
+.banner h1 { margin: 0; font-size: 20pt; line-height: 1.15; color: var(--ad); }
+.banner .sub { font-size: 10.5pt; color: var(--mut); margin-top: 3pt; }
+.banner .chips { display: none; }
+.legend { display: flex; gap: 6pt; flex-wrap: wrap; margin: 4pt 0 6pt; font-size: 9.5pt; }
+.legend div { padding: 2pt 6pt; }
+.part { color: #fff; background: var(--ad); padding: 5pt 10pt; margin: 4pt 0 9pt; font-size: 14.5pt; font-weight: bold; break-after: avoid; }
+.part small { display: block; font-size: 9.5pt; font-weight: normal; opacity: .85; }
+.card { border-left: 2.5pt solid var(--a); padding: 2pt 0 2pt 9pt; margin: 0 0 11pt; break-inside: avoid; }
+.card h3 { margin: 0 0 4pt; font-size: 12.5pt; color: var(--ad); border-bottom: 0.75pt solid var(--line); padding-bottom: 2pt; }
+.card h3 .src { float: right; }
+.src { color: #8a6d62; font-size: 8.5pt; font-style: italic; font-weight: normal; }
 p { margin: 2pt 0 5pt; text-align: justify; }
 ul, ol { margin: 2pt 0 5pt; padding-left: 16pt; } li { margin: 1.2pt 0; }
-.tip, .mn, .bnx, .err { border-radius: 6pt; padding: 4pt 8pt; margin: 5pt 0; break-inside: avoid; }
-.tip { background: var(--ol); border: 1px dashed var(--o); }
-.mn { background: var(--pl); border: 1px solid #CE93D8; }
-.mn b.big { color: var(--p); font-size: 12pt; letter-spacing: .5pt; }
-.bnx { background: #FFFDE7; border: 1px solid #FBC02D; }
-.err { background: var(--rl); border-left: 4pt solid var(--r); }
-.lbl { font-weight: bold; font-size: 9.5pt; margin-right: 3pt; }
-.tip .lbl { color: var(--o); } .mn .lbl { color: var(--p); } .bnx .lbl { color: #8D6E00; } .err .lbl { color: var(--r); }
-table { border-collapse: collapse; width: 100%; margin: 4pt 0 6pt; font-size: 10pt; break-inside: avoid; background:#fff; }
-th { text-align:left; color:#fff; } td, th { border: 0.75pt solid #D7CCC8; padding: 3pt 5pt; vertical-align: top; }
-.t1 th { background: var(--g); } .t2 th { background: var(--b); } .t3 th { background: var(--br); }
-tr:nth-child(even) td { background: rgba(0,0,0,.025); }
-.grid { display:grid; gap: 6pt; margin: 4pt 0 6pt; }
+.tip, .mn, .bnx, .err { padding: 3pt 8pt; margin: 5pt 0; break-inside: avoid; background: var(--soft); border-left: 2.5pt solid #A1887F; font-size: 10.5pt; }
+.err { border-left-color: #9E2A2B; background: #FAF3F3; }
+.bnx { border-left-color: #9E9E9E; background: #F7F7F7; }
+.lbl { font-weight: bold; font-size: 9.5pt; margin-right: 4pt; color: var(--ad); text-transform: uppercase; letter-spacing: .4pt; }
+.err .lbl { color: #9E2A2B; } .bnx .lbl { color: #555; text-transform: none; }
+.mn b.big { color: var(--ad); font-size: 11pt; letter-spacing: .5pt; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 6pt; font-size: 10pt; break-inside: avoid; }
+th { text-align: left; background: var(--soft); color: var(--ad); } td, th { border: 0.75pt solid var(--line); padding: 3pt 5pt; vertical-align: top; }
+.grid { display: grid; gap: 6pt; margin: 4pt 0 6pt; }
 .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: 1fr 1fr 1fr; } .g4 { grid-template-columns: repeat(4, 1fr); }
-.tile { border-radius: 7pt; padding: 5pt 7pt; color:#1d1a17; break-inside: avoid; }
-.tile .n { font-size: 17pt; font-weight: bold; line-height: 1.1; }
-.tile .t { font-size: 9pt; }
+.tile { border: 0.75pt solid var(--line); background: #fff; padding: 4pt 7pt; break-inside: avoid; }
+.tile b { color: var(--ad); }
+.tile .n { font-size: 15pt; font-weight: bold; line-height: 1.1; color: var(--ad); }
+.tile .t { font-size: 9.5pt; }
 figure { margin: 4pt 0 8pt; text-align: center; break-inside: avoid; }
-figcaption { font-size: 9.3pt; font-weight: bold; color: var(--brd); margin-top: 1pt; }
+figcaption { font-size: 9.3pt; font-weight: bold; color: var(--ad); margin-top: 1pt; }
 svg text { font-family: "Times New Roman", Times, serif; }
-.q { border-radius: 7pt; background: linear-gradient(90deg, #EFE8E4, #FAF6F4); border: 1pt solid var(--br); padding: 5pt 9pt; margin: 11pt 0 5pt; font-weight: bold; break-after: avoid; break-inside: avoid; }
-.q .mk { float: right; background: var(--br); color:#fff; border-radius: 10pt; padding: 0 7pt; font-size: 9.5pt; }
-.q .tag { display:inline-block; background:#fff; border:1px solid var(--br); color: var(--br); border-radius: 10pt; padding: 0 6pt; font-size: 8.5pt; margin-right: 4pt; }
+.q { background: var(--soft); border: 0.75pt solid var(--a); padding: 4pt 8pt; margin: 11pt 0 5pt; font-weight: bold; break-after: avoid; break-inside: avoid; }
+.q .mk { float: right; color: var(--ad); font-weight: normal; }
+.q .mk::before { content: "["; } .q .mk::after { content: "]"; }
+.q .tag { color: var(--mut); font-weight: normal; font-size: 9pt; margin-right: 4pt; }
+.q .tag::after { content: " ·"; }
 .pb { break-before: page; }
-.def { font-weight: bold; color: var(--brd); }
-.mnsheet { display:grid; grid-template-columns: 1fr 1fr; gap: 6pt; }
-.mnsheet div { border-radius: 7pt; padding: 5pt 8pt; background: var(--pl); border: 1px solid #CE93D8; break-inside: avoid; font-size: 10pt; }
-.mnsheet b.big { color: var(--p); font-size: 11.5pt; }
-</style></head><body>
+.def { font-weight: bold; color: var(--ad); }
+.mnsheet { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 0.75pt solid var(--line); }
+.mnsheet div { padding: 4pt 8pt; border-bottom: 0.75pt solid var(--line); break-inside: avoid; font-size: 10pt; }
+.mnsheet div:nth-child(odd) { border-right: 0.75pt solid var(--line); }
+.mnsheet b.big { color: var(--ad); font-size: 11pt; }
+
+</style></head>
+<body>
 
 <div class="banner">
-<h1><span class="emo">🌍</span> Topic 1 &amp; Topic 2 — Visual Notes + Past-Paper Answers</h1>
+<h1>Topic 1 &amp; Topic 2 — Visual Notes + Past-Paper Answers</h1>
 <div class="sub">Hum 4147 · Technology, Environment and Society · 2026-12-01</div>
 <div class="chips"><span>Topic 1: Environment &amp; Ecology</span><span>Topic 2: Global Environmental Picture</span><span>Mid + Final 2023-24 answers</span><span>Mnemonics</span><span>বাংলা ব্যাখ্যা</span></div>
 </div>
 
 <div class="legend">
-<div class="tip"><span class="lbl"><span class="emo">📌</span> Exam tip</span>what to write for marks</div>
-<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span>trick to remember a list</div>
-<div class="bnx bn"><span class="lbl"><span class="emo">💬</span> সহজ বাংলায়</span>বোঝার জন্য, খাতায় লিখবে ইংরেজিতে</div>
-<div class="err"><span class="lbl"><span class="emo">⚠️</span> Common mistake</span>slide error or easy slip</div>
+<div class="tip"><span class="lbl">Exam tip</span>what to write for marks</div>
+<div class="mn"><span class="lbl">Mnemonic</span>trick to remember a list</div>
+<div class="bnx bn"><span class="lbl">সহজ বাংলায়</span>বোঝার জন্য, খাতায় লিখবে ইংরেজিতে</div>
+<div class="err"><span class="lbl">Common mistake</span>slide error or easy slip</div>
 </div>
 <p class="src">Sources: T1 = Topic 1 slides, L1 = Lecture 1 (2024 version of Topic 1), T2 = Topic 2 slides, H1 = HUM4147-1 lecture note. Example: (T1 s.25) = Topic 1, slide 25.</p>
 
 <!-- ======================= PART A ======================= -->
-<div class="part p1"><span class="emo">🌿</span> Part A — Topic 1: Environment and Ecology<small>Society–technology–environment · 3 worlds &amp; 4 zones · ecology · biomes · ecosystem · energy flow · carrying capacity</small></div>
+<div class="part p1">Part A — Topic 1: Environment and Ecology<small>Society–technology–environment · 3 worlds &amp; 4 zones · ecology · biomes · ecosystem · energy flow · carrying capacity</small></div>
 
 <figure>
 <svg width="520" height="250" viewBox="0 0 520 250">
-<g stroke="#43A047" stroke-width="2" fill="none">
+<g stroke="#6D4C41" stroke-width="2" fill="none">
 <path d="M260,125 L95,35"/><path d="M260,125 L260,25"/><path d="M260,125 L425,35"/><path d="M260,125 L80,125"/><path d="M260,125 L440,125"/><path d="M260,125 L110,215"/><path d="M260,125 L410,215"/>
 </g>
-<ellipse cx="260" cy="125" rx="78" ry="30" fill="#1B5E20"/><text x="260" y="122" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">TOPIC 1</text><text x="260" y="137" text-anchor="middle" fill="#fff" font-size="10">Environment &amp; Ecology</text>
+<ellipse cx="260" cy="125" rx="78" ry="30" fill="#4E342E"/><text x="260" y="122" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">TOPIC 1</text><text x="260" y="137" text-anchor="middle" fill="#fff" font-size="10">Environment &amp; Ecology</text>
 <g font-size="10" text-anchor="middle">
-<rect x="20" y="15" width="150" height="34" rx="8" fill="#FFE0B2" stroke="#E65100"/><text x="95" y="30" font-weight="bold">Env–Society–Tech</text><text x="95" y="43">sustainable triangle</text>
-<rect x="190" y="5" width="140" height="34" rx="8" fill="#B3E5FC" stroke="#0277BD"/><text x="260" y="20" font-weight="bold">3 worlds → 4 zones</text><text x="260" y="33">physical, living, human</text>
-<rect x="350" y="15" width="150" height="34" rx="8" fill="#F3E5F5" stroke="#6A1B9A"/><text x="425" y="30" font-weight="bold">Ecology &amp; terms</text><text x="425" y="43">Hackel &amp; Tansley, succession</text>
-<rect x="5" y="108" width="150" height="34" rx="8" fill="#FFF9C4" stroke="#F9A825"/><text x="80" y="123" font-weight="bold">6 Biomes</text><text x="80" y="136">tundra … desert, therms</text>
-<rect x="365" y="108" width="150" height="34" rx="8" fill="#C8E6C9" stroke="#2E7D32"/><text x="440" y="123" font-weight="bold">Ecosystem</text><text x="440" y="136">types, components, soil</text>
-<rect x="30" y="198" width="160" height="34" rx="8" fill="#FFCDD2" stroke="#C62828"/><text x="110" y="213" font-weight="bold">Functions &amp; energy flow</text><text x="110" y="226">productivity, 10% law</text>
-<rect x="330" y="198" width="160" height="34" rx="8" fill="#D7CCC8" stroke="#5D4037"/><text x="410" y="213" font-weight="bold">Carrying capacity</text><text x="410" y="226">Catton 1986</text>
+<rect x="20" y="15" width="150" height="34" rx="8" fill="#F1E9DF" stroke="#6D4C41"/><text x="95" y="30" font-weight="bold">Env–Society–Tech</text><text x="95" y="43">sustainable triangle</text>
+<rect x="190" y="5" width="140" height="34" rx="8" fill="#E4E9EE" stroke="#6D4C41"/><text x="260" y="20" font-weight="bold">3 worlds → 4 zones</text><text x="260" y="33">physical, living, human</text>
+<rect x="350" y="15" width="150" height="34" rx="8" fill="#EEE6E9" stroke="#6D4C41"/><text x="425" y="30" font-weight="bold">Ecology &amp; terms</text><text x="425" y="43">Hackel &amp; Tansley, succession</text>
+<rect x="5" y="108" width="150" height="34" rx="8" fill="#F1E9DF" stroke="#B8902E"/><text x="80" y="123" font-weight="bold">6 Biomes</text><text x="80" y="136">tundra … desert, therms</text>
+<rect x="365" y="108" width="150" height="34" rx="8" fill="#E6ECE4" stroke="#6D4C41"/><text x="440" y="123" font-weight="bold">Ecosystem</text><text x="440" y="136">types, components, soil</text>
+<rect x="30" y="198" width="160" height="34" rx="8" fill="#EEE6E9" stroke="#9E2A2B"/><text x="110" y="213" font-weight="bold">Functions &amp; energy flow</text><text x="110" y="226">productivity, 10% law</text>
+<rect x="330" y="198" width="160" height="34" rx="8" fill="#EAE4E0" stroke="#6D4C41"/><text x="410" y="213" font-weight="bold">Carrying capacity</text><text x="410" y="226">Catton 1986</text>
 </g>
 </svg>
 <figcaption>Figure 1. Topic 1 at a glance</figcaption>
 </figure>
 
 <div class="card c1">
-<h3><span class="emo">🔤</span> A1. Four key terms <span class="src">(L1 s.4–8, H1 p.2–3)</span></h3>
+<h3>A1. Four key terms <span class="src">(L1 s.4–8, H1 p.2–3)</span></h3>
 <div class="grid g2">
-<div class="tile" style="background:#BBDEFB"><b>Technology</b><div class="t">Greek <i>techne</i> (art, craft) + <i>logos</i> (word). Application of scientific knowledge to the practical aims of human life; both a product and a process.</div></div>
-<div class="tile" style="background:#C8E6C9"><b>Environment</b><div class="t">The surroundings or conditions in which a person, animal or plant lives; the natural world, especially as affected by human activity.</div></div>
-<div class="tile" style="background:#FFE0B2"><b>Society</b><div class="t">A large group of people living together in an organized way, making decisions and sharing the work that needs to be done.</div></div>
-<div class="tile" style="background:#F3E5F5"><b>Development</b><div class="t">Growth and positive change that raises the level and quality of life without damaging the resources of the environment.</div></div>
+<div class="tile"><b>Technology</b><div class="t">Greek <i>techne</i> (art, craft) + <i>logos</i> (word). Application of scientific knowledge to the practical aims of human life; both a product and a process.</div></div>
+<div class="tile"><b>Environment</b><div class="t">The surroundings or conditions in which a person, animal or plant lives; the natural world, especially as affected by human activity.</div></div>
+<div class="tile"><b>Society</b><div class="t">A large group of people living together in an organized way, making decisions and sharing the work that needs to be done.</div></div>
+<div class="tile"><b>Development</b><div class="t">Growth and positive change that raises the level and quality of life without damaging the resources of the environment.</div></div>
 </div>
-<div class="bnx bn"><span class="lbl"><span class="emo">💬</span> সহজ বাংলায়</span>Technology মানে বিজ্ঞানের জ্ঞানকে কাজে লাগানো। Environment মানে আমাদের চারপাশ। Society মানে একসাথে সংগঠিতভাবে বাস করা মানুষ। আর development মানে পরিবেশ নষ্ট না করে জীবনের মান বাড়ানো।</div>
+<div class="bnx bn"><span class="lbl">সহজ বাংলায়</span>Technology মানে বিজ্ঞানের জ্ঞানকে কাজে লাগানো। Environment মানে আমাদের চারপাশ। Society মানে একসাথে সংগঠিতভাবে বাস করা মানুষ। আর development মানে পরিবেশ নষ্ট না করে জীবনের মান বাড়ানো।</div>
 </div>
 
 <div class="card c1">
-<h3><span class="emo">🔺</span> A2. Environment – Society – Technology <span class="src">(T1 s.3–7, L1 s.10–12, H1 p.4)</span></h3>
+<h3>A2. Environment – Society – Technology <span class="src">(T1 s.3–7, L1 s.10–12, H1 p.4)</span></h3>
 <p>A human is at once an <b>individual</b>, a <b>member of society</b>, a <b>professional</b> and a <b>part of the environment</b>. Environment, society and technology, with the economy at the centre, form the <b>sustainable triangle</b>; a change in one changes the others. The full answer with the diagram is in <b>Mid Q1(a)</b>, Part C.</p>
-<div class="bnx bn"><span class="lbl"><span class="emo">💬</span> সহজ বাংলায়</span>পরিবেশ কাঁচামাল দেয়, সমাজ সেই কাঁচামাল দিয়ে technology বানায়, আর technology আবার পরিবেশের ক্ষতি করে বা রক্ষা করে। তিনটা একটা চক্রে বাঁধা, মাঝখানে অর্থনীতি।</div>
+<div class="bnx bn"><span class="lbl">সহজ বাংলায়</span>পরিবেশ কাঁচামাল দেয়, সমাজ সেই কাঁচামাল দিয়ে technology বানায়, আর technology আবার পরিবেশের ক্ষতি করে বা রক্ষা করে। তিনটা একটা চক্রে বাঁধা, মাঝখানে অর্থনীতি।</div>
 </div>
 
 <div class="card c1">
-<h3><span class="emo">🌐</span> A3. Three worlds → four zones <span class="src">(T1 s.8–14, L1 s.13–16)</span></h3>
+<h3>A3. Three worlds → four zones <span class="src">(T1 s.8–14, L1 s.13–16)</span></h3>
 <p><span class="def">Environment:</span> the aggregate of all external factors or conditions that influence the activities and existence of all living beings including humans.</p>
 <div class="grid g3">
-<div class="tile" style="background:#B3E5FC"><b><span class="emo">🪨</span> Physical world</b><div class="t">Abiotic: rocks, soil, cloud, air; evaporation, season, weather, climate. Split into atmosphere (gas), hydrosphere (liquid), lithosphere (solid).</div></div>
-<div class="tile" style="background:#C8E6C9"><b><span class="emo">🌱</span> Living world</b><div class="t">Biotic: plants, animals, fungi, bacteria; feeding, reproduction, respiration, photosynthesis.</div></div>
-<div class="tile" style="background:#FFE0B2"><b><span class="emo">🏛️</span> Human world</b><div class="t">Social: everything humans make, do and believe — science, arts, religion, literature.</div></div>
+<div class="tile"><b>Physical world</b><div class="t">Abiotic: rocks, soil, cloud, air; evaporation, season, weather, climate. Split into atmosphere (gas), hydrosphere (liquid), lithosphere (solid).</div></div>
+<div class="tile"><b>Living world</b><div class="t">Biotic: plants, animals, fungi, bacteria; feeding, reproduction, respiration, photosynthesis.</div></div>
+<div class="tile"><b>Human world</b><div class="t">Social: everything humans make, do and believe — science, arts, religion, literature.</div></div>
 </div>
 <div class="grid g2" style="grid-template-columns: 1.35fr 1fr">
 <div>
@@ -128,24 +122,24 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <li><b>Lithosphere:</b> solid crust — mountains, valleys, plains; soil supports plants. Below it: molten <b>centrosphere</b> (lava via volcanoes and faults).</li>
 <li><b>Biosphere / biota:</b> all living things (flora and fauna). <b>Pedosphere</b> (soil) sits where all zones meet.</li>
 </ul>
-<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span>3 worlds = <b class="big">P-L-H</b> "<b>P</b>lease <b>L</b>ove <b>H</b>umans" · 4 zones = <b class="big">A-H-L-B</b> "<b>A</b>ll <b>H</b>appy <b>L</b>ittle <b>B</b>irds" · Air layers from ground up = <b class="big">T-S-M-T</b> "<b>T</b>he <b>S</b>trong <b>M</b>an <b>T</b>hinks"</div>
+<div class="mn"><span class="lbl">Mnemonic</span>3 worlds = <b class="big">P-L-H</b> · 4 zones = <b class="big">A-H-L-B</b> · Air layers from ground up = <b class="big">T-S-M-T</b></div>
 </div>
 <figure>
 <svg width="200" height="175" viewBox="0 0 200 175">
-<rect x="10" y="10" width="180" height="30" fill="#7E57C2"/><text x="100" y="30" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Thermosphere</text>
-<rect x="10" y="42" width="180" height="30" fill="#5C6BC0"/><text x="100" y="62" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Mesosphere</text>
-<rect x="10" y="74" width="180" height="30" fill="#42A5F5"/><text x="100" y="94" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Stratosphere</text>
-<rect x="10" y="106" width="180" height="30" fill="#81D4FA"/><text x="100" y="126" text-anchor="middle" font-size="11" font-weight="bold">Troposphere</text>
+<rect x="10" y="10" width="180" height="30" fill="#5F5550"/><text x="100" y="30" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Thermosphere</text>
+<rect x="10" y="42" width="180" height="30" fill="#7A6F69"/><text x="100" y="62" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Mesosphere</text>
+<rect x="10" y="74" width="180" height="30" fill="#978C85"/><text x="100" y="94" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Stratosphere</text>
+<rect x="10" y="106" width="180" height="30" fill="#E4E9EE"/><text x="100" y="126" text-anchor="middle" font-size="11" font-weight="bold">Troposphere</text>
 <rect x="10" y="138" width="180" height="16" fill="#8D6E63"/><text x="100" y="150" text-anchor="middle" fill="#fff" font-size="9">Earth's surface</text>
 </svg>
 <figcaption>Figure 2. Layers of the atmosphere</figcaption>
 </figure>
 </div>
-<div class="bnx bn"><span class="lbl"><span class="emo">💬</span> সহজ বাংলায়</span>পরিবেশের তিনটা "জগৎ": জড় জগৎ, জীব জগৎ আর মানুষের তৈরি সামাজিক জগৎ। এরা আলাদা না। আমরা বাতাস টানি (জড় জগৎ) আর খাবার খাই (জীব জগৎ)। জড় জগৎ ভাগ হয়ে বায়ু, পানি আর মাটির স্তর তৈরি করে, সাথে জীবমণ্ডল মিলে হয় চারটা zone।</div>
+<div class="bnx bn"><span class="lbl">সহজ বাংলায়</span>পরিবেশের তিনটা "জগৎ": জড় জগৎ, জীব জগৎ আর মানুষের তৈরি সামাজিক জগৎ। এরা আলাদা না। আমরা বাতাস টানি (জড় জগৎ) আর খাবার খাই (জীব জগৎ)। জড় জগৎ ভাগ হয়ে বায়ু, পানি আর মাটির স্তর তৈরি করে, সাথে জীবমণ্ডল মিলে হয় চারটা zone।</div>
 </div>
 
 <div class="card c1">
-<h3><span class="emo">🔬</span> A4. Ecology and its terms <span class="src">(T1 s.15–16)</span></h3>
+<h3>A4. Ecology and its terms <span class="src">(T1 s.15–16)</span></h3>
 <p><span class="def">Ecology</span> (Hackel and Tansley): <i>the relationship between organism and environment</i> — how organisms interact with one another and with the non-living environment.</p>
 <table class="t1">
 <tr><th style="width:24%">Term</th><th>Meaning</th><th style="width:28%">Example</th></tr>
@@ -158,38 +152,38 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <figure><svg width="470" height="120" viewBox="0 0 470 120">
 <defs><marker id="sx" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4E342E"/></marker></defs>
 <g font-size="9.5" text-anchor="middle">
-<rect x="2" y="15" width="70" height="44" fill="#E0E0E0" stroke="#757575"/><text x="37" y="35">Bare rock</text>
-<rect x="80" y="15" width="70" height="44" fill="#F0F4C3" stroke="#827717"/><text x="115" y="35">Lichens</text>
-<rect x="158" y="15" width="70" height="44" fill="#DCEDC8" stroke="#558B2F"/><text x="193" y="31">Small annual</text><text x="193" y="43">plants</text>
-<rect x="236" y="15" width="70" height="44" fill="#C5E1A5" stroke="#33691E"/><text x="271" y="31">Perennial</text><text x="271" y="43">herbs, grasses</text>
-<rect x="314" y="15" width="74" height="44" fill="#AED581" stroke="#33691E"/><text x="351" y="31">Shrubs, shade-</text><text x="351" y="43">intolerant trees</text>
-<rect x="396" y="15" width="72" height="44" fill="#7CB342" stroke="#1B5E20"/><text x="432" y="31">Shade-tolerant</text><text x="432" y="43">trees</text>
+<rect x="2" y="15" width="70" height="44" fill="#EAE4E0" stroke="#6D4C41"/><text x="37" y="35">Bare rock</text>
+<rect x="80" y="15" width="70" height="44" fill="#E6ECE4" stroke="#6D4C41"/><text x="115" y="35">Lichens</text>
+<rect x="158" y="15" width="70" height="44" fill="#E6ECE4" stroke="#6D4C41"/><text x="193" y="31">Small annual</text><text x="193" y="43">plants</text>
+<rect x="236" y="15" width="70" height="44" fill="#E6ECE4" stroke="#6D4C41"/><text x="271" y="31">Perennial</text><text x="271" y="43">herbs, grasses</text>
+<rect x="314" y="15" width="74" height="44" fill="#B3A898" stroke="#6D4C41"/><text x="351" y="31">Shrubs, shade-</text><text x="351" y="43">intolerant trees</text>
+<rect x="396" y="15" width="72" height="44" fill="#9C907E" stroke="#4E342E"/><text x="432" y="31">Shade-tolerant</text><text x="432" y="43">trees</text>
 </g>
 <line x1="10" y1="80" x2="460" y2="80" stroke="#4E342E" stroke-width="1.6" marker-end="url(#sx)"/>
 <g font-size="10" font-weight="bold" text-anchor="middle" fill="#4E342E"><text x="115" y="97">Pioneer stages</text><text x="271" y="97">Intermediate stages</text><text x="420" y="97">Climax community</text></g>
 <text x="235" y="114" text-anchor="middle" font-size="9" fill="#666">Hundreds of years</text>
 </svg><figcaption>Figure 3. Ecological succession (redrawn from T1 s.16)</figcaption></figure>
-<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span><b class="big">Aut</b>ecology = <b>aut</b>o = একা (one species) · <b class="big">Syn</b>ecology = <b>syn</b> = সবাই একসাথে (community)</div>
-<div class="err"><span class="lbl"><span class="emo">⚠️</span> Spelling</span>The slides write "Hackel"; the scientist is Ernst <b>Haeckel</b>. Use the slide spelling if the question uses it.</div>
+<div class="mn"><span class="lbl">Mnemonic</span><b class="big">Aut</b>ecology = <b>aut</b>o = একা (one species) · <b class="big">Syn</b>ecology = <b>syn</b> = সবাই একসাথে (community)</div>
+<div class="err"><span class="lbl">Spelling</span>The slides write "Hackel"; the scientist is Ernst <b>Haeckel</b>. Use the slide spelling if the question uses it.</div>
 </div>
 
 <div class="card c1">
-<h3><span class="emo">🏔️</span> A5. Biomes <span class="src">(T1 s.17–20)</span></h3>
+<h3>A5. Biomes <span class="src">(T1 s.17–20)</span></h3>
 <p><span class="def">Biome:</span> a very large ecological area with its own climate, vegetation and soil, decided mainly by <b>temperature and rainfall</b>. The earth's land has <b>6 major biomes</b> (details in Mid Q3, Part C).</p>
 <div class="grid g3">
-<div class="tile" style="background:#E3F2FD"><b><span class="emo">❄️</span> Tundra</b><div class="t">bitter cold, permafrost, mosses and grasses</div></div>
-<div class="tile" style="background:#C8E6C9"><b><span class="emo">🌲</span> Coniferous (taiga)</b><div class="t">cold, dense cone-bearing trees</div></div>
-<div class="tile" style="background:#DCEDC8"><b><span class="emo">🍂</span> Deciduous forest</b><div class="t">moderate, hot summer, cold winter</div></div>
-<div class="tile" style="background:#A5D6A7"><b><span class="emo">🌴</span> Tropical rain forest</b><div class="t">near equator, most species</div></div>
-<div class="tile" style="background:#FFF9C4"><b><span class="emo">🌾</span> Grassland</b><div class="t">rain enough for grass, not trees</div></div>
-<div class="tile" style="background:#FFE0B2"><b><span class="emo">🏜️</span> Desert</b><div class="t">very dry, hot day, cold night</div></div>
+<div class="tile"><b>Tundra</b><div class="t">bitter cold, permafrost, mosses and grasses</div></div>
+<div class="tile"><b>Coniferous (taiga)</b><div class="t">cold, dense cone-bearing trees</div></div>
+<div class="tile"><b>Deciduous forest</b><div class="t">moderate, hot summer, cold winter</div></div>
+<div class="tile"><b>Tropical rain forest</b><div class="t">near equator, most species</div></div>
+<div class="tile"><b>Grassland</b><div class="t">rain enough for grass, not trees</div></div>
+<div class="tile"><b>Desert</b><div class="t">very dry, hot day, cold night</div></div>
 </div>
 <p><b>Therms</b> (plants by temperature): <b>mega</b>therm — high (tropical rain forest) · <b>meso</b>therm — high + low (temperate deciduous) · <b>micro</b>therm — low (mixed coniferous) · <b>hekisto</b>therm — extremely low (alpine).</p>
-<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span>6 biomes = <b class="big">T-C-D-T-G-D</b> "<b>T</b>iny <b>C</b>ats <b>D</b>on't <b>T</b>ake <b>G</b>reen <b>D</b>rinks" · Therms hot → cold = <b class="big">Mega → Meso → Micro → Hekisto</b> (big → small, just like unit prefixes)</div>
+<div class="mn"><span class="lbl">Mnemonic</span>6 biomes = <b class="big">T-C-D-T-G-D</b> · Therms hot → cold = <b class="big">Mega → Meso → Micro → Hekisto</b> (big → small, just like unit prefixes)</div>
 </div>
 
 <div class="card c1">
-<h3><span class="emo">🐦</span> A6. Species, population, biodiversity, habitat <span class="src">(T1 s.21–24)</span></h3>
+<h3>A6. Species, population, biodiversity, habitat <span class="src">(T1 s.21–24)</span></h3>
 <table class="t1">
 <tr><th style="width:20%">Term</th><th>Definition</th></tr>
 <tr><td>Species</td><td>A group of organisms that can breed to produce fully fertile offspring</td></tr>
@@ -197,32 +191,32 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <tr><td>Biodiversity</td><td>Total number of different species in an ecosystem and their relative abundance</td></tr>
 <tr><td>Habitat</td><td>Characteristics of the type of environment where an organism normally lives (e.g. a stony stream)</td></tr>
 </table>
-<div class="bnx bn"><span class="lbl"><span class="emo">💬</span> সহজ বাংলায়</span>Species হলো এক জাত, population হলো একই জায়গায় একই সময়ে থাকা ওই জাতের দল। Biodiversity মানে কত রকম প্রজাতি আছে আর কোনটা কতগুলো। Habitat হলো জীবটার "ঠিকানা"।</div>
+<div class="bnx bn"><span class="lbl">সহজ বাংলায়</span>Species হলো এক জাত, population হলো একই জায়গায় একই সময়ে থাকা ওই জাতের দল। Biodiversity মানে কত রকম প্রজাতি আছে আর কোনটা কতগুলো। Habitat হলো জীবটার "ঠিকানা"।</div>
 </div>
 
 <div class="card c1">
-<h3><span class="emo">🏞️</span> A7. Ecosystem <span class="src">(T1 s.25–29)</span></h3>
+<h3>A7. Ecosystem <span class="src">(T1 s.25–29)</span></h3>
 <p><span class="def">Ecosystem:</span> all living organisms of an area functioning together and interacting with the physical environment, so that energy flow leads to defined biotic structures and cycling of materials. Term coined by <b>Tansley</b>; the <b>smallest structural and functional unit of nature</b>; biotic community + abiotic environment linked by energy flow and nutrient cycling. The whole biosphere is a global ecosystem. Boundaries are indistinct and overlapping; size can be a drop of water or the whole earth.</p>
 <figure>
 <svg width="510" height="165" viewBox="0 0 510 165">
-<g stroke="#2E7D32" stroke-width="1.5" fill="none">
+<g stroke="#6D4C41" stroke-width="1.5" fill="none">
 <path d="M255,32 L130,62"/><path d="M255,32 L385,62"/>
 <path d="M130,82 L70,108"/><path d="M130,82 L200,108"/>
 <path d="M70,128 L35,145"/><path d="M70,128 L110,145"/>
 <path d="M385,82 L310,108"/><path d="M385,82 L360,108"/><path d="M385,82 L415,108"/><path d="M385,82 L470,108"/>
 </g>
 <g font-size="10" text-anchor="middle">
-<rect x="195" y="8" width="120" height="24" rx="6" fill="#1B5E20"/><text x="255" y="24" fill="#fff" font-weight="bold" font-size="11">ECOSYSTEM</text>
-<rect x="75" y="62" width="110" height="20" rx="5" fill="#A5D6A7"/><text x="130" y="76" font-weight="bold">By origin</text>
-<rect x="330" y="62" width="110" height="20" rx="5" fill="#A5D6A7"/><text x="385" y="76" font-weight="bold">By size</text>
-<rect x="20" y="108" width="100" height="20" rx="5" fill="#E8F5E9" stroke="#2E7D32"/><text x="70" y="122">Natural</text>
-<rect x="145" y="108" width="110" height="20" rx="5" fill="#E8F5E9" stroke="#2E7D32"/><text x="200" y="122">Man-made</text>
+<rect x="195" y="8" width="120" height="24" rx="6" fill="#4E342E"/><text x="255" y="24" fill="#fff" font-weight="bold" font-size="11">ECOSYSTEM</text>
+<rect x="75" y="62" width="110" height="20" rx="5" fill="#E6ECE4"/><text x="130" y="76" font-weight="bold">By origin</text>
+<rect x="330" y="62" width="110" height="20" rx="5" fill="#E6ECE4"/><text x="385" y="76" font-weight="bold">By size</text>
+<rect x="20" y="108" width="100" height="20" rx="5" fill="#E6ECE4" stroke="#6D4C41"/><text x="70" y="122">Natural</text>
+<rect x="145" y="108" width="110" height="20" rx="5" fill="#E6ECE4" stroke="#6D4C41"/><text x="200" y="122">Man-made</text>
 <text x="200" y="143" font-size="9">crop field, aquarium</text>
 <text x="35" y="157" font-size="9">Terrestrial</text><text x="110" y="157" font-size="9">Aquatic</text>
-<rect x="280" y="108" width="58" height="20" rx="5" fill="#E8F5E9" stroke="#2E7D32"/><text x="309" y="122">Mega</text>
-<rect x="342" y="108" width="40" height="20" rx="5" fill="#E8F5E9" stroke="#2E7D32"/><text x="362" y="122">Macro</text>
-<rect x="390" y="108" width="50" height="20" rx="5" fill="#E8F5E9" stroke="#2E7D32"/><text x="415" y="122">Micro</text>
-<rect x="445" y="108" width="50" height="20" rx="5" fill="#E8F5E9" stroke="#2E7D32"/><text x="470" y="122">Nano</text>
+<rect x="280" y="108" width="58" height="20" rx="5" fill="#E6ECE4" stroke="#6D4C41"/><text x="309" y="122">Mega</text>
+<rect x="342" y="108" width="40" height="20" rx="5" fill="#E6ECE4" stroke="#6D4C41"/><text x="362" y="122">Macro</text>
+<rect x="390" y="108" width="50" height="20" rx="5" fill="#E6ECE4" stroke="#6D4C41"/><text x="415" y="122">Micro</text>
+<rect x="445" y="108" width="50" height="20" rx="5" fill="#E6ECE4" stroke="#6D4C41"/><text x="470" y="122">Nano</text>
 <text x="309" y="142" font-size="8.5">biosphere</text><text x="362" y="142" font-size="8.5">biome</text><text x="415" y="142" font-size="8.5">pond</text><text x="470" y="142" font-size="8.5">water drop</text>
 </g>
 </svg>
@@ -234,12 +228,12 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <li><b>Key abiotic factors:</b> temperature (species fall from equator to poles), water (life began in water ~3.5 billion years ago), light (photosynthesis), soil (edaphic factor).</li>
 <li><b>Soil:</b> <b>residual</b> (formed where the rock weathered) or <b>transported</b> — colluvial (gravity), alluvial (water), glacial (ice), eolian (wind).</li>
 </ul>
-<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span><b class="big">Lo</b>tic = <b>lo</b>comotion = moving water · Transported soil = <b class="big">CAGE</b>: <b>C</b>olluvial-gravity, <b>A</b>lluvial-water, <b>G</b>lacial-ice, <b>E</b>olian-wind (Eolus = wind god)</div>
-<div class="err"><span class="lbl"><span class="emo">⚠️</span> Slide typo</span>The slide writes "LANTIC"; the correct word is <b>lentic</b>.</div>
+<div class="mn"><span class="lbl">Mnemonic</span><b class="big">Lo</b>tic = <b>lo</b>comotion = moving water · Transported soil = <b class="big">CAGE</b>: <b>C</b>olluvial-gravity, <b>A</b>lluvial-water, <b>G</b>lacial-ice, <b>E</b>olian-wind (Eolus = wind god)</div>
+<div class="err"><span class="lbl">Slide typo</span>The slide writes "LANTIC"; the correct word is <b>lentic</b>.</div>
 </div>
 
 <div class="card c1">
-<h3><span class="emo">⚡</span> A8. Structure, functions and energy flow <span class="src">(T1 s.30–35)</span></h3>
+<h3>A8. Structure, functions and energy flow <span class="src">(T1 s.30–35)</span></h3>
 <ul>
 <li><b>Stratification:</b> species in vertical layers — tree canopy on top, grasses at the bottom.</li>
 <li><b>4 functions:</b> productivity, decomposition, energy flow, nutrient cycle.</li>
@@ -252,49 +246,49 @@ svg text { font-family: "Times New Roman", Times, serif; }
 </ul>
 <figure><svg width="430" height="175" viewBox="0 0 430 175">
 <g text-anchor="middle" font-size="10.5">
-<rect x="135" y="5" width="160" height="30" fill="#FFCDD2" stroke="#C62828"/><text x="215" y="19" font-weight="bold">T4 Top consumer</text><text x="215" y="31" font-size="9">10 kcal</text>
-<rect x="105" y="42" width="220" height="30" fill="#FFE0B2" stroke="#E65100"/><text x="215" y="56" font-weight="bold">T3 Secondary consumer</text><text x="215" y="68" font-size="9">100 kcal</text>
-<rect x="70" y="79" width="290" height="30" fill="#FFF9C4" stroke="#F9A825"/><text x="215" y="93" font-weight="bold">T2 Primary consumer</text><text x="215" y="105" font-size="9">1,000 kcal</text>
-<rect x="30" y="116" width="370" height="30" fill="#C8E6C9" stroke="#2E7D32"/><text x="215" y="130" font-weight="bold">T1 Producer</text><text x="215" y="142" font-size="9">10,000 kcal</text>
+<rect x="135" y="5" width="160" height="30" fill="#EEE6E9" stroke="#9E2A2B"/><text x="215" y="19" font-weight="bold">T4 Top consumer</text><text x="215" y="31" font-size="9">10 kcal</text>
+<rect x="105" y="42" width="220" height="30" fill="#F1E9DF" stroke="#6D4C41"/><text x="215" y="56" font-weight="bold">T3 Secondary consumer</text><text x="215" y="68" font-size="9">100 kcal</text>
+<rect x="70" y="79" width="290" height="30" fill="#F1E9DF" stroke="#B8902E"/><text x="215" y="93" font-weight="bold">T2 Primary consumer</text><text x="215" y="105" font-size="9">1,000 kcal</text>
+<rect x="30" y="116" width="370" height="30" fill="#E6ECE4" stroke="#6D4C41"/><text x="215" y="130" font-weight="bold">T1 Producer</text><text x="215" y="142" font-size="9">10,000 kcal</text>
 </g>
 <text x="215" y="166" text-anchor="middle" font-size="9.5" fill="#555">About 10% passes up each level; about 90% is lost in respiration and other losses (widths not to scale)</text>
 </svg><figcaption>Figure 5. Lindeman's 10% law as a pyramid of energy</figcaption></figure>
-<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span>4 functions = <b class="big">P-D-E-N</b> "<b>P</b>lease <b>D</b>on't <b>E</b>at <b>N</b>oodles" · 10% law = <b class="big">প্রতি ধাপে একটা শূন্য কাটো</b>: 10,000 → 1,000 → 100 → 10</div>
-<div class="err"><span class="lbl"><span class="emo">⚠️</span> Slide error</span>Slide 34 says energy is "reduced <i>by</i> 10%". Correct: only about 10% is <b>passed on</b> (reduced <i>to</i> 10%).</div>
-<div class="bnx bn"><span class="lbl"><span class="emo">💬</span> সহজ বাংলায়</span>সূর্যের আলোর খুব সামান্য অংশ গাছ ধরতে পারে। তারপর প্রতি ধাপে মাত্র ১০% শক্তি পরের ধাপে যায়, বাকি ৯০% শ্বাসক্রিয়ায় তাপ হয়ে হারিয়ে যায়। তাই খাদ্য শৃঙ্খল ৪–৫ ধাপের বেশি লম্বা হয় না।</div>
+<div class="mn"><span class="lbl">Mnemonic</span>4 functions = <b class="big">P-D-E-N</b> · 10% law = <b class="big">প্রতি ধাপে একটা শূন্য কাটো</b>: 10,000 → 1,000 → 100 → 10</div>
+<div class="err"><span class="lbl">Slide error</span>Slide 34 says energy is "reduced <i>by</i> 10%". Correct: only about 10% is <b>passed on</b> (reduced <i>to</i> 10%).</div>
+<div class="bnx bn"><span class="lbl">সহজ বাংলায়</span>সূর্যের আলোর খুব সামান্য অংশ গাছ ধরতে পারে। তারপর প্রতি ধাপে মাত্র ১০% শক্তি পরের ধাপে যায়, বাকি ৯০% শ্বাসক্রিয়ায় তাপ হয়ে হারিয়ে যায়। তাই খাদ্য শৃঙ্খল ৪–৫ ধাপের বেশি লম্বা হয় না।</div>
 </div>
 
 <div class="card c1">
-<h3><span class="emo">🐟</span> A9. Carrying capacity <span class="src">(T1 s.36–38)</span></h3>
+<h3>A9. Carrying capacity <span class="src">(T1 s.36–38)</span></h3>
 <p>The threshold limit of use of a system without damaging it. Ecosystems can regenerate lost resources over time if the damage is temporary and below the threshold. <b>Catton (1986):</b> "maximum persistently supportable load". Ecological carrying capacity (K) = number of organisms the renewable resources can support; depends on species and environment; changes only in evolutionary time (Daily and Ehrlich, 1992).</p>
-<div class="bnx bn"><span class="lbl"><span class="emo">💬</span> সহজ বাংলায়</span>Slide-এর ছবির মতো ভাবো: একটা মাছের বাটিতে কয়টা মাছ আরামে থাকতে পারবে, সেটাই তার carrying capacity। সীমা পার হলে বাটি উপচে পড়ে।</div>
+<div class="bnx bn"><span class="lbl">সহজ বাংলায়</span>Slide-এর ছবির মতো ভাবো: একটা মাছের বাটিতে কয়টা মাছ আরামে থাকতে পারবে, সেটাই তার carrying capacity। সীমা পার হলে বাটি উপচে পড়ে।</div>
 </div>
 
 <!-- ======================= PART B ======================= -->
-<div class="part p2 pb"><span class="emo">🌏</span> Part B — Topic 2: Global Environmental Picture<small>Population growth · soil degradation · atmospheric change · biodiversity loss</small></div>
+<div class="part p2 pb">Part B — Topic 2: Global Environmental Picture<small>Population growth · soil degradation · atmospheric change · biodiversity loss</small></div>
 
 <figure>
 <svg width="520" height="200" viewBox="0 0 520 200">
-<g stroke="#1E88E5" stroke-width="2" fill="none"><path d="M260,100 L120,45"/><path d="M260,100 L400,45"/><path d="M260,100 L120,158"/><path d="M260,100 L400,158"/></g>
-<ellipse cx="260" cy="100" rx="88" ry="30" fill="#0D47A1"/><text x="260" y="96" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="bold">TOPIC 2</text><text x="260" y="111" text-anchor="middle" fill="#fff" font-size="9.5">4 global environmental concerns</text>
+<g stroke="#6D4C41" stroke-width="2" fill="none"><path d="M260,100 L120,45"/><path d="M260,100 L400,45"/><path d="M260,100 L120,158"/><path d="M260,100 L400,158"/></g>
+<ellipse cx="260" cy="100" rx="88" ry="30" fill="#4E342E"/><text x="260" y="96" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="bold">TOPIC 2</text><text x="260" y="111" text-anchor="middle" fill="#fff" font-size="9.5">4 global environmental concerns</text>
 <g font-size="9.5" text-anchor="middle">
-<rect x="15" y="10" width="200" height="50" rx="9" fill="#FFE0B2" stroke="#E65100"/><text x="115" y="27" font-weight="bold" font-size="11">1. Population growth</text><text x="115" y="41">2.5 people/second, 83 million/year</text><text x="115" y="53">pressure on land, water, energy</text>
-<rect x="305" y="10" width="200" height="50" rx="9" fill="#D7CCC8" stroke="#5D4037"/><text x="405" y="27" font-weight="bold" font-size="11">2. Soil degradation</text><text x="405" y="41">water 44%, wind 37%</text><text x="405" y="53">chemical 13%, physical 6%</text>
-<rect x="15" y="135" width="200" height="50" rx="9" fill="#B3E5FC" stroke="#0277BD"/><text x="115" y="152" font-weight="bold" font-size="11">3. Atmospheric change</text><text x="115" y="166">extra-terrestrial, terrestrial, human</text><text x="115" y="178">IPCC: +1.8–4.0 °C by 2100</text>
-<rect x="305" y="135" width="200" height="50" rx="9" fill="#C8E6C9" stroke="#2E7D32"/><text x="405" y="152" font-weight="bold" font-size="11">4. Biodiversity loss</text><text x="405" y="166">95% of all species already extinct</text><text x="405" y="178">4 ecosystem services (MEA 2005)</text>
+<rect x="15" y="10" width="200" height="50" rx="9" fill="#F1E9DF" stroke="#6D4C41"/><text x="115" y="27" font-weight="bold" font-size="11">1. Population growth</text><text x="115" y="41">2.5 people/second, 83 million/year</text><text x="115" y="53">pressure on land, water, energy</text>
+<rect x="305" y="10" width="200" height="50" rx="9" fill="#EAE4E0" stroke="#6D4C41"/><text x="405" y="27" font-weight="bold" font-size="11">2. Soil degradation</text><text x="405" y="41">water 44%, wind 37%</text><text x="405" y="53">chemical 13%, physical 6%</text>
+<rect x="15" y="135" width="200" height="50" rx="9" fill="#E4E9EE" stroke="#6D4C41"/><text x="115" y="152" font-weight="bold" font-size="11">3. Atmospheric change</text><text x="115" y="166">extra-terrestrial, terrestrial, human</text><text x="115" y="178">IPCC: +1.8–4.0 °C by 2100</text>
+<rect x="305" y="135" width="200" height="50" rx="9" fill="#E6ECE4" stroke="#6D4C41"/><text x="405" y="152" font-weight="bold" font-size="11">4. Biodiversity loss</text><text x="405" y="166">95% of all species already extinct</text><text x="405" y="178">4 ecosystem services (MEA 2005)</text>
 </g>
 </svg>
 <figcaption>Figure 6. Topic 2 at a glance</figcaption>
 </figure>
-<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span>4 concerns = <b class="big">P-S-A-B</b> "<b>P</b>lease <b>S</b>ave <b>A</b>ll <b>B</b>irds" — Population, Soil, Atmosphere, Biodiversity</div>
+<div class="mn"><span class="lbl">Mnemonic</span>4 concerns = <b class="big">P-S-A-B</b> — Population, Soil, Atmosphere, Biodiversity</div>
 
 <div class="card c2">
-<h3><span class="emo">👨‍👩‍👧‍👦</span> B1. Population growth <span class="src">(T2 s.3–18)</span></h3>
+<h3>B1. Population growth <span class="src">(T2 s.3–18)</span></h3>
 <div class="grid g4">
-<div class="tile" style="background:#FFE0B2"><div class="n">1820</div><div class="t">world reached 1 billion after 10,000+ years</div></div>
-<div class="tile" style="background:#FFCCBC"><div class="n">12–15 yrs</div><div class="t">to add each new billion later</div></div>
-<div class="tile" style="background:#FFF9C4"><div class="n">2.5 / sec</div><div class="t">4–5 born, 2 die every second</div></div>
-<div class="tile" style="background:#F8BBD0"><div class="n">83 million</div><div class="t">people added per year</div></div>
+<div class="tile"><div class="n">1820</div><div class="t">world reached 1 billion after 10,000+ years</div></div>
+<div class="tile"><div class="n">12–15 yrs</div><div class="t">to add each new billion later</div></div>
+<div class="tile"><div class="n">2.5 / sec</div><div class="t">4–5 born, 2 die every second</div></div>
+<div class="tile"><div class="n">83 million</div><div class="t">people added per year</div></div>
 </div>
 <ul>
 <li><b>Population:</b> total human inhabitants of an area at a given time; studied as <b>demography</b> (size, composition, distribution, births, deaths, migration). Needed for planning health, education, housing, jobs and environment, and for population policy.</li>
@@ -306,7 +300,7 @@ svg text { font-family: "Times New Roman", Times, serif; }
 </div>
 
 <div class="card c2">
-<h3><span class="emo">🟫</span> B2. Soil degradation <span class="src">(T2 s.19–31)</span></h3>
+<h3>B2. Soil degradation <span class="src">(T2 s.19–31)</span></h3>
 <div class="grid g2" style="grid-template-columns: 1.3fr 1fr">
 <div>
 <p><b>Soil</b> = weathered minerals + partly decayed organic matter + living organisms; an ecosystem by itself. <b>Degradation</b> = fall in soil productivity and quality (eroded soil, more runoff, less vegetation, less biomass, less wildlife). Impacts: lower crop yields, fewer livestock per area, lower biodiversity.</p>
@@ -329,36 +323,36 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <text x="135" y="145" text-anchor="middle" font-size="9" fill="#666">Values from the slide's pie chart (T2 s.22)</text>
 </svg><figcaption>Figure 7. Causes of soil degradation</figcaption></figure>
 </div>
-<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span>Order of causes = <b class="big">Water &gt; Wind &gt; Chemical &gt; Physical</b> "<b>W</b>et <b>W</b>indy <b>C</b>hemistry <b>P</b>eriod" = 44 · 37 · 13 · 6</div>
+<div class="mn"><span class="lbl">Mnemonic</span>Order of causes = <b class="big">Water &gt; Wind &gt; Chemical &gt; Physical</b> = 44 · 37 · 13 · 6</div>
 </div>
 
 <div class="card c2">
-<h3><span class="emo">🌡️</span> B3. Atmospheric change <span class="src">(T2 s.32–41)</span></h3>
+<h3>B3. Atmospheric change <span class="src">(T2 s.32–41)</span></h3>
 <table class="t2">
 <tr><th style="width:20%">Group</th><th>Factors</th></tr>
-<tr><td><span class="emo">☀️</span> Extra-terrestrial</td><td>Solar output · sun–earth geometry (seasons) · interstellar dust (scatters radiation, affects rain and monsoon)</td></tr>
-<tr><td><span class="emo">🌋</span> Terrestrial</td><td>Atmospheric chemistry (water vapour, methane, ozone) · albedo ≈ 30% reflected, 70% absorbed · surface reflectivity (snow, clouds reflect; ocean, forest, soil absorb) · continental drift · ocean–air heat exchange · mountain building · volcanic gases (SO₂ cools, CO₂ warms)</td></tr>
-<tr><td><span class="emo">🏭</span> Human-induced</td><td>Greenhouse gases (Figure 13) · black-carbon particles from burning</td></tr>
+<tr><td>Extra-terrestrial</td><td>Solar output · sun–earth geometry (seasons) · interstellar dust (scatters radiation, affects rain and monsoon)</td></tr>
+<tr><td>Terrestrial</td><td>Atmospheric chemistry (water vapour, methane, ozone) · albedo ≈ 30% reflected, 70% absorbed · surface reflectivity (snow, clouds reflect; ocean, forest, soil absorb) · continental drift · ocean–air heat exchange · mountain building · volcanic gases (SO₂ cools, CO₂ warms)</td></tr>
+<tr><td>Human-induced</td><td>Greenhouse gases (Figure 13) · black-carbon particles from burning</td></tr>
 </table>
 <p><b>Impacts:</b> +1.8–4.0 °C by 2100 (IPCC 2007); GHGs alter food webs <b>bottom-up</b> (plant anatomy and physiology) and <b>top-down</b> (prey population dynamics).</p>
-<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span>Causes = <b class="big">E-T-H</b> (outer space → earth → humans). Albedo: <b class="big">30 bounces, 70 stays</b>.</div>
-<div class="bnx bn"><span class="lbl"><span class="emo">💬</span> সহজ বাংলায়</span>জলবায়ু বদলের কারণ তিন জায়গা থেকে আসে: মহাকাশ (সূর্য, ধুলা), পৃথিবী নিজে (আগ্নেয়গিরি, মহাদেশ সরে যাওয়া, সমুদ্র) আর মানুষ (গ্রিনহাউস গ্যাস)। পৃথিবী সূর্যের আলোর ৩০% ফিরিয়ে দেয়, ৭০% শোষণ করে।</div>
+<div class="mn"><span class="lbl">Mnemonic</span>Causes = <b class="big">E-T-H</b> (outer space → earth → humans). Albedo: <b class="big">30% reflected, 70% absorbed</b>.</div>
+<div class="bnx bn"><span class="lbl">সহজ বাংলায়</span>জলবায়ু বদলের কারণ তিন জায়গা থেকে আসে: মহাকাশ (সূর্য, ধুলা), পৃথিবী নিজে (আগ্নেয়গিরি, মহাদেশ সরে যাওয়া, সমুদ্র) আর মানুষ (গ্রিনহাউস গ্যাস)। পৃথিবী সূর্যের আলোর ৩০% ফিরিয়ে দেয়, ৭০% শোষণ করে।</div>
 </div>
 
 <div class="card c2">
-<h3><span class="emo">🦋</span> B4. Biodiversity loss <span class="src">(T2 s.42–52)</span></h3>
+<h3>B4. Biodiversity loss <span class="src">(T2 s.42–52)</span></h3>
 <p><span class="def">Definition:</span> "the long-term or permanent quantitative or qualitative reduction in components of biodiversity and their potential to provide goods and services". Forms: loss of diversity · loss of a service (e.g. unsustainable harvest) · homogenization (e.g. monoculture). Life is over 3.5 billion years old and over 95% of species are extinct, but today's loss threatens the services behind human well-being (basic material, health, security, social relations, freedom of choice).</p>
 <div class="grid g4">
-<div class="tile" style="background:#FFE0B2"><b><span class="emo">🍎</span> Provisioning</b><div class="t">food, fibre, fuel, genetic resources, biochemicals, fresh water<br><i>e.g. variety of food, frog medicine</i></div></div>
-<div class="tile" style="background:#C8E6C9"><b><span class="emo">🐝</span> Regulating</b><div class="t">pollination, seed dispersal, climate, disease, pest, erosion, water purification, hazard protection<br><i>e.g. bees, ladybird</i></div></div>
-<div class="tile" style="background:#F3E5F5"><b><span class="emo">🎭</span> Cultural</b><div class="t">spiritual, knowledge, education, recreation, aesthetic, sense of place<br><i>e.g. hiking in the Alps</i></div></div>
-<div class="tile" style="background:#B3E5FC"><b><span class="emo">🌱</span> Supporting</b><div class="t">primary production, habitat, nutrient cycling, soil formation, oxygen, water cycle<br><i>e.g. photosynthesis</i></div></div>
+<div class="tile"><b>Provisioning</b><div class="t">food, fibre, fuel, genetic resources, biochemicals, fresh water<br><i>e.g. variety of food, frog medicine</i></div></div>
+<div class="tile"><b>Regulating</b><div class="t">pollination, seed dispersal, climate, disease, pest, erosion, water purification, hazard protection<br><i>e.g. bees, ladybird</i></div></div>
+<div class="tile"><b>Cultural</b><div class="t">spiritual, knowledge, education, recreation, aesthetic, sense of place<br><i>e.g. hiking in the Alps</i></div></div>
+<div class="tile"><b>Supporting</b><div class="t">primary production, habitat, nutrient cycling, soil formation, oxygen, water cycle<br><i>e.g. photosynthesis</i></div></div>
 </div>
-<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span>4 services (MEA 2005) = <b class="big">P-R-C-S</b> "<b>P</b>lease <b>R</b>espect <b>C</b>ultural <b>S</b>ites"</div>
+<div class="mn"><span class="lbl">Mnemonic</span>4 services (MEA 2005) = <b class="big">P-R-C-S</b></div>
 </div>
 
 <!-- ======================= PART C ======================= -->
-<div class="part p3 pb"><span class="emo">📝</span> Part C — Past-Paper Answers (write these in English)<small>Mid 2023-24 Q1–Q3 · Final 2023-24 Q4. Not covered: Mid Q4 (sustainable development) and Final Q1–Q3 (hazards, ozone) — not from Topic 1/2.</small></div>
+<div class="part p3 pb">Part C — Past-Paper Answers (write these in English)<small>Mid 2023-24 Q1–Q3 · Final 2023-24 Q4. Not covered: Mid Q4 (sustainable development) and Final Q1–Q3 (hazards, ozone) — not from Topic 1/2.</small></div>
 
 <div class="q"><span class="tag">Mid 23-24</span>1(a) Explain how society (people) is dependent on technology and environment, with a schematic diagram of their interdependency. <span class="mk">10</span></div>
 <p>Society, technology and environment are interdependent; together with the economy they form the <b>sustainable triangle</b> (Figure 8). A human is at once an individual, a member of society, a professional and a part of the environment.</p>
@@ -371,17 +365,17 @@ svg text { font-family: "Times New Roman", Times, serif; }
 </ol>
 <figure><svg width="480" height="260" viewBox="0 0 480 260">
 <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4E342E"/></marker></defs>
-<polygon points="240,40 70,215 410,215" fill="#FAF6F4" stroke="#CDBFB8" stroke-width="1"/>
+<polygon points="240,40 70,215 410,215" fill="#EAE4E0" stroke="#CDBFB8" stroke-width="1"/>
 <g stroke="#4E342E" stroke-width="1.4" fill="none" marker-end="url(#ar)">
 <path d="M200,40 L80,195"/><path d="M100,200 L215,52"/>
 <path d="M130,226 L345,226"/><path d="M345,212 L130,212"/>
 <path d="M265,52 L380,200"/><path d="M400,195 L280,40"/>
 </g>
 <g font-size="12" font-weight="bold" text-anchor="middle">
-<rect x="180" y="10" width="120" height="30" rx="6" fill="#C8E6C9" stroke="#2E7D32"/><text x="240" y="30">ENVIRONMENT</text>
-<rect x="15" y="200" width="110" height="30" rx="6" fill="#FFE0B2" stroke="#E65100"/><text x="70" y="220">SOCIETY</text>
-<rect x="355" y="200" width="110" height="30" rx="6" fill="#BBDEFB" stroke="#1565C0"/><text x="410" y="220">TECHNOLOGY</text>
-<circle cx="240" cy="150" r="32" fill="#EFE8E4" stroke="#6D4C41"/><text x="240" y="154">Economy</text>
+<rect x="180" y="10" width="120" height="30" rx="6" fill="#E6ECE4" stroke="#6D4C41"/><text x="240" y="30">ENVIRONMENT</text>
+<rect x="15" y="200" width="110" height="30" rx="6" fill="#F1E9DF" stroke="#6D4C41"/><text x="70" y="220">SOCIETY</text>
+<rect x="355" y="200" width="110" height="30" rx="6" fill="#E4E9EE" stroke="#6D4C41"/><text x="410" y="220">TECHNOLOGY</text>
+<circle cx="240" cy="150" r="32" fill="#EAE4E0" stroke="#6D4C41"/><text x="240" y="154">Economy</text>
 </g>
 <g font-size="9.5" fill="#1d1a17">
 <text x="118" y="100" text-anchor="end">resources:</text><text x="118" y="111" text-anchor="end">air, water, food</text>
@@ -392,7 +386,7 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <text x="365" y="100">raw materials</text>
 </g>
 </svg><figcaption>Figure 8. Interdependency of environment, society and technology (sustainable triangle)</figcaption></figure>
-<div class="tip"><span class="lbl"><span class="emo">📌</span> Exam tip</span>The diagram carries marks — draw the triangle with arrows labelled in both directions and "Economy" in the middle.</div>
+<div class="tip"><span class="lbl">Exam tip</span>The diagram carries marks — draw the triangle with arrows labelled in both directions and "Economy" in the middle.</div>
 
 <div class="q"><span class="tag">Mid 23-24</span>1(b) Illustrate the important creations/innovations of technology (history of technology timeline) from ancient times till today. <span class="mk">10</span></div>
 <figure>
@@ -401,18 +395,18 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <line x1="10" y1="95" x2="510" y2="95" stroke="#4E342E" stroke-width="3" marker-end="url(#tl)"/>
 <g font-size="9" text-anchor="middle">
 <circle cx="25" cy="95" r="5" fill="#8D6E63"/><text x="25" y="70" font-weight="bold">3.3 Mya</text><text x="25" y="82">First tools</text>
-<circle cx="63" cy="95" r="5" fill="#E65100"/><text x="63" y="118" font-weight="bold">1 Mya</text><text x="63" y="130">Fire</text>
-<circle cx="101" cy="95" r="5" fill="#2E7D32"/><text x="101" y="45" font-weight="bold">6000 BCE</text><text x="101" y="57">Irrigation</text><line x1="101" y1="60" x2="101" y2="90" stroke="#bbb"/>
-<circle cx="139" cy="95" r="5" fill="#0277BD"/><text x="139" y="150" font-weight="bold">4000 BCE</text><text x="139" y="162">Sailing</text><line x1="139" y1="100" x2="139" y2="140" stroke="#bbb"/>
-<circle cx="177" cy="95" r="5" fill="#616161"/><text x="177" y="70" font-weight="bold">1200 BCE</text><text x="177" y="82">Iron</text>
-<circle cx="215" cy="95" r="5" fill="#C62828"/><text x="215" y="118" font-weight="bold">850 CE</text><text x="215" y="130">Gunpowder</text>
-<circle cx="253" cy="95" r="5" fill="#00897B"/><text x="253" y="45" font-weight="bold">950</text><text x="253" y="57">Windmill</text><line x1="253" y1="60" x2="253" y2="90" stroke="#bbb"/>
-<circle cx="291" cy="95" r="5" fill="#5E35B1"/><text x="291" y="150" font-weight="bold">1044</text><text x="291" y="162">Compass</text><line x1="291" y1="100" x2="291" y2="140" stroke="#bbb"/>
+<circle cx="63" cy="95" r="5" fill="#6D4C41"/><text x="63" y="118" font-weight="bold">1 Mya</text><text x="63" y="130">Fire</text>
+<circle cx="101" cy="95" r="5" fill="#6D4C41"/><text x="101" y="45" font-weight="bold">6000 BCE</text><text x="101" y="57">Irrigation</text><line x1="101" y1="60" x2="101" y2="90" stroke="#bbb"/>
+<circle cx="139" cy="95" r="5" fill="#6D4C41"/><text x="139" y="150" font-weight="bold">4000 BCE</text><text x="139" y="162">Sailing</text><line x1="139" y1="100" x2="139" y2="140" stroke="#bbb"/>
+<circle cx="177" cy="95" r="5" fill="#6D4C41"/><text x="177" y="70" font-weight="bold">1200 BCE</text><text x="177" y="82">Iron</text>
+<circle cx="215" cy="95" r="5" fill="#9E2A2B"/><text x="215" y="118" font-weight="bold">850 CE</text><text x="215" y="130">Gunpowder</text>
+<circle cx="253" cy="95" r="5" fill="#6D4C41"/><text x="253" y="45" font-weight="bold">950</text><text x="253" y="57">Windmill</text><line x1="253" y1="60" x2="253" y2="90" stroke="#bbb"/>
+<circle cx="291" cy="95" r="5" fill="#6D4C41"/><text x="291" y="150" font-weight="bold">1044</text><text x="291" y="162">Compass</text><line x1="291" y1="100" x2="291" y2="140" stroke="#bbb"/>
 <circle cx="329" cy="95" r="5" fill="#6D4C41"/><text x="329" y="70" font-weight="bold">1250–1300</text><text x="329" y="82">Mech. clock</text>
-<circle cx="367" cy="95" r="5" fill="#AD1457"/><text x="367" y="118" font-weight="bold">1455</text><text x="367" y="130">Printing</text>
-<circle cx="405" cy="95" r="5" fill="#37474F"/><text x="405" y="45" font-weight="bold">1765</text><text x="405" y="57">Steam engine</text><line x1="405" y1="60" x2="405" y2="90" stroke="#bbb"/>
+<circle cx="367" cy="95" r="5" fill="#6D4C41"/><text x="367" y="118" font-weight="bold">1455</text><text x="367" y="130">Printing</text>
+<circle cx="405" cy="95" r="5" fill="#6D4C41"/><text x="405" y="45" font-weight="bold">1765</text><text x="405" y="57">Steam engine</text><line x1="405" y1="60" x2="405" y2="90" stroke="#bbb"/>
 <circle cx="443" cy="95" r="5" fill="#4E342E"/><text x="443" y="150" font-weight="bold">1804</text><text x="443" y="162">Railways</text><line x1="443" y1="100" x2="443" y2="140" stroke="#bbb"/>
-<circle cx="485" cy="95" r="6" fill="#1565C0"/><text x="485" y="70" font-weight="bold">Today</text><text x="485" y="82">Internet, AI,</text><text x="485" y="118">satellites,</text><text x="485" y="130">renewables</text>
+<circle cx="485" cy="95" r="6" fill="#6D4C41"/><text x="485" y="70" font-weight="bold">Today</text><text x="485" y="82">Internet, AI,</text><text x="485" y="118">satellites,</text><text x="485" y="130">renewables</text>
 </g>
 </svg>
 <figcaption>Figure 9. History of technology timeline (dates up to 1804 from L1 s.9; "today" from H1 p.5–8)</figcaption>
@@ -426,16 +420,16 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <tr><td>Steam engine (1765), railways (1804)</td><td>Industrial Revolution, factories, fast transport</td></tr>
 <tr><td>Today</td><td>Computers, internet, AI, satellites, renewable energy — telemedicine, e-learning, remote work, mobile banking, space exploration</td></tr>
 </table>
-<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span>Ancient order = <b class="big">Tools → Fire → Irrigation → Sailing → Iron</b> "<b>T</b>he <b>F</b>armer <b>I</b>s <b>S</b>trong as <b>I</b>ron" · Then <b class="big">G-W-C-C-P</b> "<b>G</b>ood <b>W</b>riters <b>C</b>an <b>C</b>reate <b>P</b>oems" (Gunpowder, Windmill, Compass, Clock, Printing) · then Steam → Rail.</div>
+<div class="mn"><span class="lbl">Mnemonic</span>Ancient order = <b class="big">Tools → Fire → Irrigation → Sailing → Iron</b> · Then <b class="big">G-W-C-C-P</b> (Gunpowder, Windmill, Compass, Clock, Printing) · then Steam → Rail.</div>
 
 <div class="q"><span class="tag">Mid 23-24</span>1(c) Mention two notable technologies with their contributions to society/human and/or economic development, and any negative impact. <span class="mk">10</span></div>
 <div class="grid g2">
-<div class="tile" style="background:#ECEFF1"><b><span class="emo">🚂</span> 1. Steam engine (1765)</b>
+<div class="tile"><b>1. Steam engine (1765)</b>
 <div class="t"><b>Contributions:</b> powered the Industrial Revolution and railways (1804); food supply grew and became reliable, death rate fell, life expectancy rose; start of modern economic growth; expanded the earth's population carrying capacity (T2 s.5).<br><b>Negative:</b> runs on coal, so carbon emissions grew exponentially ("hockey stick" since 1600) and are linked to global warming (T2 s.8–10); industrial air pollution causes smog and respiratory disease (H1 p.19).</div></div>
-<div class="tile" style="background:#E3F2FD"><b><span class="emo">🌐</span> 2. Internet and digital technology</b>
+<div class="tile"><b>2. Internet and digital technology</b>
 <div class="t"><b>Contributions:</b> e-learning and digital libraries; telemedicine; remote work, gig economy and mobile banking create jobs and financial inclusion; social media helps disaster response and activism (H1 p.5–8).<br><b>Negative:</b> toxic e-waste and unsafe recycling (H1 p.20); the digital divide widens inequality (H1 p.10); debate: "Is Internet technology making us stupid?" (L1 s.5).</div></div>
 </div>
-<div class="tip"><span class="lbl"><span class="emo">📌</span> Exam tip</span>Use the same 3-part frame for any technology: <b>what it is → contributions (health, economy, society) → negative impact</b>.</div>
+<div class="tip"><span class="lbl">Exam tip</span>Use the same 3-part frame for any technology: <b>what it is → contributions (health, economy, society) → negative impact</b>.</div>
 
 <div class="q"><span class="tag">Mid 23-24</span>2(a) The environment has three important constituents (worlds). Briefly describe them. Do these three 'worlds' exist in total isolation? <span class="mk">15</span></div>
 <ol>
@@ -446,9 +440,9 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <p><b>No, they are not isolated.</b> They interact all the time (Figure 10): humans <i>inhale air</i> (physical world) and <i>eat food</i> (living world); plants need light, water and soil from the physical world; and the human world changes the physical world (air pollution) and the living world (deforestation) through technology. The environment is the interaction within and among these three worlds.</p>
 <figure><svg width="360" height="200" viewBox="0 0 360 200">
 <g fill-opacity="0.45" stroke-width="1.5">
-<circle cx="135" cy="78" r="62" fill="#90CAF9" stroke="#1565C0"/>
-<circle cx="225" cy="78" r="62" fill="#A5D6A7" stroke="#2E7D32"/>
-<circle cx="180" cy="135" r="62" fill="#FFCC80" stroke="#E65100"/>
+<circle cx="135" cy="78" r="62" fill="#E4E9EE" stroke="#6D4C41"/>
+<circle cx="225" cy="78" r="62" fill="#E6ECE4" stroke="#6D4C41"/>
+<circle cx="180" cy="135" r="62" fill="#F1E9DF" stroke="#6D4C41"/>
 </g>
 <g font-size="11" font-weight="bold" text-anchor="middle">
 <text x="105" y="62">Physical</text><text x="105" y="76">world</text>
@@ -477,11 +471,11 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <path d="M220,52 L220,108" stroke-dasharray="3,3"/><path d="M220,162 L220,218" stroke-dasharray="3,3"/><path d="M128,135 L168,135" stroke-dasharray="3,3"/><path d="M312,135 L272,135" stroke-dasharray="3,3"/>
 </g>
 <g font-size="12" font-weight="bold" text-anchor="middle">
-<rect x="160" y="15" width="120" height="36" rx="8" fill="#B3E5FC" stroke="#0277BD"/><text x="220" y="31">Atmosphere</text><text x="220" y="44" font-size="8.5" font-weight="normal">gases: N₂ 78%, O₂ 21%</text>
-<rect x="10" y="115" width="118" height="40" rx="8" fill="#C5E1A5" stroke="#558B2F"/><text x="69" y="132">Biosphere</text><text x="69" y="146" font-size="8.5" font-weight="normal">all living things</text>
-<rect x="312" y="115" width="118" height="40" rx="8" fill="#81D4FA" stroke="#01579B"/><text x="371" y="132">Hydrosphere</text><text x="371" y="146" font-size="8.5" font-weight="normal">97% water in oceans</text>
-<rect x="160" y="219" width="120" height="36" rx="8" fill="#D7CCC8" stroke="#5D4037"/><text x="220" y="235">Lithosphere</text><text x="220" y="248" font-size="8.5" font-weight="normal">solid crust, rocks</text>
-<rect x="170" y="110" width="100" height="50" rx="25" fill="#EFE8E4" stroke="#6D4C41"/><text x="220" y="132" font-size="11">Pedosphere</text><text x="220" y="146" font-size="9" font-weight="normal">(soil, where all meet)</text>
+<rect x="160" y="15" width="120" height="36" rx="8" fill="#E4E9EE" stroke="#6D4C41"/><text x="220" y="31">Atmosphere</text><text x="220" y="44" font-size="8.5" font-weight="normal">gases: N₂ 78%, O₂ 21%</text>
+<rect x="10" y="115" width="118" height="40" rx="8" fill="#E6ECE4" stroke="#6D4C41"/><text x="69" y="132">Biosphere</text><text x="69" y="146" font-size="8.5" font-weight="normal">all living things</text>
+<rect x="312" y="115" width="118" height="40" rx="8" fill="#E4E9EE" stroke="#6D4C41"/><text x="371" y="132">Hydrosphere</text><text x="371" y="146" font-size="8.5" font-weight="normal">97% water in oceans</text>
+<rect x="160" y="219" width="120" height="36" rx="8" fill="#EAE4E0" stroke="#6D4C41"/><text x="220" y="235">Lithosphere</text><text x="220" y="248" font-size="8.5" font-weight="normal">solid crust, rocks</text>
+<rect x="170" y="110" width="100" height="50" rx="25" fill="#EAE4E0" stroke="#6D4C41"/><text x="220" y="132" font-size="11">Pedosphere</text><text x="220" y="146" font-size="9" font-weight="normal">(soil, where all meet)</text>
 </g>
 <g font-size="9" fill="#1d1a17">
 <text x="120" y="68" text-anchor="end">respiration,</text><text x="120" y="79" text-anchor="end">photosynthesis</text>
@@ -498,12 +492,12 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <p>A <b>biome</b> is a very large ecological area characterised by its climate, vegetation and soil, determined mainly by temperature and rainfall. The earth's land is divided into <b>6 major biomes</b>:</p>
 <table class="t3">
 <tr><th style="width:23%">Biome</th><th>Climate</th><th>Plants and animals</th></tr>
-<tr><td><span class="emo">❄️</span> 1. Tundra</td><td>Bitterly cold, snow and ice, permafrost</td><td>Only small plants: mosses, grasses</td></tr>
-<tr><td><span class="emo">🌲</span> 2. Coniferous forest (taiga)</td><td>Cold</td><td>Dense cone-bearing trees (pine, fir) block sunlight; shrubs, ferns, mosses; squirrels, moose, birds, insects</td></tr>
-<tr><td><span class="emo">🍂</span> 3. Deciduous (temperate) forest</td><td>Moderate; hot summers, cold winters</td><td>Dense forest; habitats for many animals</td></tr>
-<tr><td><span class="emo">🌴</span> 4. Tropical rain forest</td><td>Near the equator; excellent for plant growth and soil</td><td>Thick, tall plants; more species than any other biome</td></tr>
-<tr><td><span class="emo">🌾</span> 5. Grassland</td><td>Like deciduous forest; rain for grass but not trees</td><td>Mostly grasses</td></tr>
-<tr><td><span class="emo">🏜️</span> 6. Desert</td><td>Very dry; hot days, cold nights; poor dry soil</td><td>Few plants, very few animals</td></tr>
+<tr><td>1. Tundra</td><td>Bitterly cold, snow and ice, permafrost</td><td>Only small plants: mosses, grasses</td></tr>
+<tr><td>2. Coniferous forest (taiga)</td><td>Cold</td><td>Dense cone-bearing trees (pine, fir) block sunlight; shrubs, ferns, mosses; squirrels, moose, birds, insects</td></tr>
+<tr><td>3. Deciduous (temperate) forest</td><td>Moderate; hot summers, cold winters</td><td>Dense forest; habitats for many animals</td></tr>
+<tr><td>4. Tropical rain forest</td><td>Near the equator; excellent for plant growth and soil</td><td>Thick, tall plants; more species than any other biome</td></tr>
+<tr><td>5. Grassland</td><td>Like deciduous forest; rain for grass but not trees</td><td>Mostly grasses</td></tr>
+<tr><td>6. Desert</td><td>Very dry; hot days, cold nights; poor dry soil</td><td>Few plants, very few animals</td></tr>
 </table>
 
 <div class="q"><span class="tag">Mid 23-24</span>3(c) Illustrate the biomes of the earth. <span class="mk">15</span></div>
@@ -515,15 +509,15 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <text x="240" y="262" text-anchor="middle" font-size="11">Rainfall (low → high)</text>
 <text x="20" y="130" text-anchor="middle" font-size="11" transform="rotate(-90 20 130)">Temperature (cold → hot)</text>
 <g font-size="11" font-weight="bold" text-anchor="middle">
-<rect x="70" y="190" width="120" height="40" rx="8" fill="#E3F2FD" stroke="#1565C0"/><text x="130" y="208">Tundra</text><text x="130" y="221" font-size="9" font-weight="normal">cold, permafrost</text>
-<rect x="200" y="175" width="130" height="45" rx="8" fill="#C8E6C9" stroke="#1B5E20"/><text x="265" y="194">Coniferous (taiga)</text><text x="265" y="208" font-size="9" font-weight="normal">cold, dense conifers</text>
-<rect x="110" y="110" width="110" height="45" rx="8" fill="#FFF9C4" stroke="#F9A825"/><text x="165" y="129">Grassland</text><text x="165" y="143" font-size="9" font-weight="normal">rain for grass only</text>
-<rect x="235" y="105" width="140" height="45" rx="8" fill="#DCEDC8" stroke="#558B2F"/><text x="305" y="124">Deciduous forest</text><text x="305" y="138" font-size="9" font-weight="normal">moderate climate</text>
-<rect x="70" y="25" width="110" height="45" rx="8" fill="#FFE0B2" stroke="#E65100"/><text x="125" y="44">Desert</text><text x="125" y="58" font-size="9" font-weight="normal">very dry, hot days</text>
-<rect x="265" y="25" width="150" height="45" rx="8" fill="#A5D6A7" stroke="#2E7D32"/><text x="340" y="44">Tropical rain forest</text><text x="340" y="58" font-size="9" font-weight="normal">hot, wet, most species</text>
+<rect x="70" y="190" width="120" height="40" rx="8" fill="#E4E9EE" stroke="#6D4C41"/><text x="130" y="208">Tundra</text><text x="130" y="221" font-size="9" font-weight="normal">cold, permafrost</text>
+<rect x="200" y="175" width="130" height="45" rx="8" fill="#E6ECE4" stroke="#4E342E"/><text x="265" y="194">Coniferous (taiga)</text><text x="265" y="208" font-size="9" font-weight="normal">cold, dense conifers</text>
+<rect x="110" y="110" width="110" height="45" rx="8" fill="#F1E9DF" stroke="#B8902E"/><text x="165" y="129">Grassland</text><text x="165" y="143" font-size="9" font-weight="normal">rain for grass only</text>
+<rect x="235" y="105" width="140" height="45" rx="8" fill="#E6ECE4" stroke="#6D4C41"/><text x="305" y="124">Deciduous forest</text><text x="305" y="138" font-size="9" font-weight="normal">moderate climate</text>
+<rect x="70" y="25" width="110" height="45" rx="8" fill="#F1E9DF" stroke="#6D4C41"/><text x="125" y="44">Desert</text><text x="125" y="58" font-size="9" font-weight="normal">very dry, hot days</text>
+<rect x="265" y="25" width="150" height="45" rx="8" fill="#E6ECE4" stroke="#6D4C41"/><text x="340" y="44">Tropical rain forest</text><text x="340" y="58" font-size="9" font-weight="normal">hot, wet, most species</text>
 </g>
 </svg><figcaption>Figure 12. The six major biomes by temperature and rainfall (positions approximate)</figcaption></figure>
-<div class="tip"><span class="lbl"><span class="emo">📌</span> Exam tip</span>15 marks: draw Figure 12, then write 2–3 key features beside each biome from the table in 3(b).</div>
+<div class="tip"><span class="lbl">Exam tip</span>15 marks: draw Figure 12, then write 2–3 key features beside each biome from the table in 3(b).</div>
 
 <div class="q"><span class="tag">Final 23-24</span>4(a) What are greenhouse gases? How are they responsible for trapping heat in the earth's atmosphere? Explain with diagrams. <span class="mk">12</span></div>
 <p><b>Greenhouse gases (GHGs)</b> trap heat in the atmosphere: CO₂ (fossil fuels, deforestation), CH₄ (livestock, landfills, natural gas), N₂O (fertilizers, industry), water vapour, and O₃ in the lower atmosphere (H1 p.25).</p>
@@ -534,16 +528,16 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <li>More GHGs → more heat trapped → average global temperature rises (global warming).</li>
 </ol>
 <figure><svg width="440" height="220" viewBox="0 0 440 220">
-<defs><marker id="g1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#F9A825"/></marker>
-<marker id="g2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#C62828"/></marker></defs>
+<defs><marker id="g1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#B8902E"/></marker>
+<marker id="g2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9E2A2B"/></marker></defs>
 <rect x="0" y="185" width="440" height="35" fill="#A1887F"/><text x="220" y="207" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">Earth's surface (absorbs ~70%, warms up)</text>
-<rect x="0" y="85" width="440" height="40" fill="#B0BEC5" fill-opacity="0.5"/><text x="380" y="108" text-anchor="middle" font-size="10.5" font-weight="bold">GHG layer</text><text x="380" y="120" text-anchor="middle" font-size="9">CO₂, CH₄, N₂O, H₂O, O₃</text>
-<circle cx="45" cy="38" r="24" fill="#FFEB3B" stroke="#F9A825"/><text x="45" y="42" text-anchor="middle" font-size="11" font-weight="bold">Sun</text>
-<path d="M70,50 L150,182" stroke="#F9A825" stroke-width="3" fill="none" marker-end="url(#g1)"/><text x="62" y="120" font-size="9.5">short-wave</text><text x="62" y="131" font-size="9.5">sunlight in</text>
-<path d="M155,182 L215,40" stroke="#F9A825" stroke-width="2" stroke-dasharray="5,3" fill="none" marker-end="url(#g1)"/><text x="120" y="70" font-size="9.5">~30% reflected</text>
-<path d="M260,182 L285,98" stroke="#C62828" stroke-width="2.5" fill="none" marker-end="url(#g2)"/>
-<path d="M290,100 L315,180" stroke="#C62828" stroke-width="2.5" fill="none" marker-end="url(#g2)"/>
-<path d="M250,182 L250,20" stroke="#C62828" stroke-width="1.5" stroke-dasharray="4,3" fill="none" marker-end="url(#g2)"/>
+<rect x="0" y="85" width="440" height="40" fill="#E4E9EE" fill-opacity="0.5"/><text x="380" y="108" text-anchor="middle" font-size="10.5" font-weight="bold">GHG layer</text><text x="380" y="120" text-anchor="middle" font-size="9">CO₂, CH₄, N₂O, H₂O, O₃</text>
+<circle cx="45" cy="38" r="24" fill="#E8C766" stroke="#B8902E"/><text x="45" y="42" text-anchor="middle" font-size="11" font-weight="bold">Sun</text>
+<path d="M70,50 L150,182" stroke="#B8902E" stroke-width="3" fill="none" marker-end="url(#g1)"/><text x="62" y="120" font-size="9.5">short-wave</text><text x="62" y="131" font-size="9.5">sunlight in</text>
+<path d="M155,182 L215,40" stroke="#B8902E" stroke-width="2" stroke-dasharray="5,3" fill="none" marker-end="url(#g1)"/><text x="120" y="70" font-size="9.5">~30% reflected</text>
+<path d="M260,182 L285,98" stroke="#9E2A2B" stroke-width="2.5" fill="none" marker-end="url(#g2)"/>
+<path d="M290,100 L315,180" stroke="#9E2A2B" stroke-width="2.5" fill="none" marker-end="url(#g2)"/>
+<path d="M250,182 L250,20" stroke="#9E2A2B" stroke-width="1.5" stroke-dasharray="4,3" fill="none" marker-end="url(#g2)"/>
 <text x="232" y="155" font-size="9.5" text-anchor="end">infrared</text><text x="232" y="166" font-size="9.5" text-anchor="end">(long-wave) out</text>
 <text x="322" y="160" font-size="9.5">trapped and</text><text x="322" y="171" font-size="9.5">re-emitted down</text>
 <text x="256" y="20" font-size="9.5">some escapes to space</text>
@@ -575,31 +569,31 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <li><b>Population growth and consumption</b> raise energy demand; total emissions fit population growth (T2 s.9, s.17).</li>
 <li><b>Biomass burning / black carbon</b> warms the atmosphere at height (T2 s.39).</li>
 </ol>
-<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span>Human causes = <b class="big">F-D-A-I-L-P-B</b> "<b>F</b>at <b>D</b>ogs <b>A</b>te <b>I</b>ce <b>L</b>ollies at the <b>P</b>ark <b>B</b>ench" — Fossil fuels, Deforestation, Agriculture, Industry, Landfills, Population, Black carbon</div>
+<div class="mn"><span class="lbl">Mnemonic</span>Human causes = <b class="big">F-D-A-I-L-P-B</b> — Fossil fuels, Deforestation, Agriculture, Industry, Landfills, Population, Black carbon</div>
 
 <!-- ======================= REVISION ======================= -->
-<div class="part p3 pb"><span class="emo">⚡</span> One-Page Revision: Mnemonic Sheet<small>Read this the night before the exam</small></div>
+<div class="part p3 pb">One-Page Revision: Mnemonic Sheet<small>Read this the night before the exam</small></div>
 <div class="mnsheet">
-<div><b class="big">P-L-H</b> — 3 worlds<br>"Please Love Humans": Physical, Living, Human. Not isolated: inhale air, eat food.</div>
-<div><b class="big">A-H-L-B</b> — 4 zones<br>"All Happy Little Birds": Atmosphere (N₂ 78, O₂ 21), Hydrosphere (97% oceans), Lithosphere, Biosphere. Pedosphere in the middle.</div>
-<div><b class="big">T-S-M-T</b> — air layers, ground up<br>"The Strong Man Thinks": Troposphere, Stratosphere, Mesosphere, Thermosphere.</div>
+<div><b class="big">P-L-H</b> — 3 worlds<br>Physical, Living, Human. Not isolated: inhale air, eat food.</div>
+<div><b class="big">A-H-L-B</b> — 4 zones<br>Atmosphere (N₂ 78, O₂ 21), Hydrosphere (97% oceans), Lithosphere, Biosphere. Pedosphere in the middle.</div>
+<div><b class="big">T-S-M-T</b> — air layers, ground up<br>Troposphere, Stratosphere, Mesosphere, Thermosphere.</div>
 <div><b class="big">Aut / Syn</b> — ecology<br>Auto = one species, Syn = community. Ecology = relationship between organism and environment (Hackel and Tansley).</div>
-<div><b class="big">T-C-D-T-G-D</b> — 6 biomes<br>"Tiny Cats Don't Take Green Drinks": Tundra, Coniferous, Deciduous, Tropical, Grassland, Desert.</div>
+<div><b class="big">T-C-D-T-G-D</b> — 6 biomes<br>Tundra, Coniferous, Deciduous, Tropical, Grassland, Desert.</div>
 <div><b class="big">Mega → Hekisto</b> — therms<br>Mega (hot), Meso, Micro, Hekisto (extremely cold), like unit prefixes big → small.</div>
 <div><b class="big">CAGE</b> — transported soil<br>Colluvial-gravity, Alluvial-water, Glacial-ice, Eolian-wind. <b>Lo</b>tic = <b>lo</b>comotion (moving water).</div>
-<div><b class="big">P-D-E-N</b> — ecosystem functions<br>"Please Don't Eat Noodles": Productivity, Decomposition, Energy flow, Nutrient cycle.</div>
+<div><b class="big">P-D-E-N</b> — ecosystem functions<br>Productivity, Decomposition, Energy flow, Nutrient cycle.</div>
 <div><b class="big">Cut a zero</b> — 10% law<br>10,000 → 1,000 → 100 → 10. Passes 10% (2–20%), loses 90%. PAR 50%, fixed 2–10%.</div>
 <div><b class="big">Catton 1986</b> — carrying capacity<br>"Maximum persistently supportable load". K changes only in evolutionary time (Daily and Ehrlich 1992).</div>
-<div><b class="big">P-S-A-B</b> — Topic 2 concerns<br>"Please Save All Birds": Population, Soil, Atmospheric change, Biodiversity loss.</div>
+<div><b class="big">P-S-A-B</b> — Topic 2 concerns<br>Population, Soil, Atmospheric change, Biodiversity loss.</div>
 <div><b class="big">2.5 · 83 · 1820</b> — population<br>2.5 people/second, 83 million/year, 1 billion in 1820, a billion every 12–15 years.</div>
-<div><b class="big">44 · 37 · 13 · 6</b> — soil degradation<br>Water, Wind, Chemical, Physical — "Wet Windy Chemistry Period".</div>
-<div><b class="big">E-T-H · 30/70</b> — atmospheric change<br>Extra-terrestrial, Terrestrial, Human. Albedo: 30 bounces, 70 stays. IPCC: +1.8–4.0 °C.</div>
-<div><b class="big">P-R-C-S</b> — ecosystem services<br>"Please Respect Cultural Sites": Provisioning, Regulating, Cultural, Supporting (MEA 2005).</div>
+<div><b class="big">44 · 37 · 13 · 6</b> — soil degradation<br>Water, Wind, Chemical, Physical.</div>
+<div><b class="big">E-T-H · 30/70</b> — atmospheric change<br>Extra-terrestrial, Terrestrial, Human. Albedo: 30% reflected, 70% absorbed. IPCC: +1.8–4.0 °C.</div>
+<div><b class="big">P-R-C-S</b> — ecosystem services<br>Provisioning, Regulating, Cultural, Supporting (MEA 2005).</div>
 <div><b class="big">Timeline</b><br>Tools 3.3 Mya · Fire 1 Mya · Irrigation 6000 BCE · Sailing 4000 BCE · Iron 1200 BCE · Gunpowder 850 · Windmill 950 · Compass 1044 · Clock 1250–1300 · Printing 1455 · Steam 1765 · Rail 1804.</div>
 </div>
 
 <div class="card c3" style="margin-top:10pt">
-<h3><span class="emo">📚</span> References</h3>
+<h3>References</h3>
 <ul style="font-size:10pt">
 <li>Department of TVE, IUT. <i>Topic 1: Environment and Ecology</i> [Lecture slides], Hum 4147.</li>
 <li>Haolader, F. A. (2024). <i>Lecture 1: Technology, Environment, Society and Development</i> [Lecture slides], Hum 4147, IUT.</li>
