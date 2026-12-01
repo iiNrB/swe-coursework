@@ -20,8 +20,8 @@ Programming in ANSI C (E. Balagurusamy).
   - Other batches' slide sets, also reference-only community archive material: [cse19](slides/cse19/) · [swe22](slides/swe22/) · [swe24](slides/swe24/) (swe24 also has [editable .pptx](slides/swe24/pptx/))
 - [Books](books/) — C Programming: A Modern Approach (K.N. King) · [Teach Yourself C](books/Teach-Yourself-C-Schildt.pdf) (Herbert Schildt)
 - [Lab Tasks (CSE 4108)](lab-tasks/) — Lab 1 through Lab 14 ([Lab 1](lab-tasks/Lab-01.pdf) and [Lab 2](lab-tasks/Lab-02-group-b.pdf) are this semester's own Group B sheets; the plain Lab 2–14 are from the community archive — Lab 2's own sheet is kept separately as `Lab-02-group-b.pdf` since the archive already uses that number)
-- [Quizzes](quizzes/) — cse22 and swe24 quiz papers
-- [Exam Questions](exam-questions/) — this semester's [Mid-term](exam-questions/mid-term.pdf) · [Final](exam-questions/final.pdf)
+- [Quizzes](quizzes/) — cse22 and swe24 quiz papers, plus this semester's own [Quiz 1](quizzes/CSE%204107%20-%20Quiz%201.pdf)/[2](quizzes/CSE%204107%20-%20Quiz%202.pdf)/[3](quizzes/CSE%204107%20-%20Quiz%203.pdf)/[4](quizzes/CSE%204107%20-%20Quiz%204.pdf)
+- [Exam Questions](exam-questions/) — this semester's [Mid-term](exam-questions/mid-term.pdf) · [Final](exam-questions/final.pdf), plus [CSE_4107_Mid](exam-questions/CSE_4107_Mid.pdf)/[Final](exam-questions/CSE_4107_Final.pdf) and the CSE 4108 Lab [Mid Group A](exam-questions/CSE_4108_Lab_Mid_Group_A.pdf)/[Group B](exam-questions/CSE_4108_Lab_Mid_Group_B.pdf) · [Lab Final Group B](exam-questions/CSE_4108_Lab_Final_Group_B.docx)
 - [Past Exams Archive](past-exams/) — older [mid-term](past-exams/mid/) and [final](past-exams/final/) papers from cse16–23 and swe17–24, for practice
 - [Shared Notes](shared-notes/) — [swe22](shared-notes/swe22/) (practice problems, file handling guide) · [swe24-REYNEP](shared-notes/swe24-reynep/) (chapter-by-chapter notes)
 - [Syllabus, Routine & Notices](syllabus-routine-notice.md)

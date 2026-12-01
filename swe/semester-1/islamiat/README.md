@@ -6,7 +6,7 @@ Course Code: Hum 4145 · Credit: 2.00 · Color: 🟢 `#2E7D32` (see [colors.md](
 - [Lecture Slides](slides/) — Lesson 1: Islam as Din and Tawheed · Lesson 2: Nullifiers of Iman
   - [Lesson 1 Print Handout — Part 1](slides/handouts/Lesson-1-handout-part1.pdf) · [Part 2](slides/handouts/Lesson-1-handout-part2.pdf) — 3 slides/page with note space, split for double-sided printing
   - [Lesson 2 Print Handout — Part 1](slides/handouts/Lesson-2-handout-part1.pdf) · [Part 2](slides/handouts/Lesson-2-handout-part2.pdf) — 3 slides/page with note space, split for double-sided printing
-- [Exam Questions](exam-questions/) — [Mid-term](exam-questions/mid-term.pdf) · [Final](exam-questions/final.pdf)
+- [Exam Questions](exam-questions/) — [Mid-term](exam-questions/mid-term.pdf) · [Final](exam-questions/final.pdf) · [swe24 batch's Final](exam-questions/HUM_4145_Islamiat_Final.pdf)
 - [Syllabus, Routine & Notices](syllabus-routine-notice.md)
 - [Notes](notes/) — formatted per [note-format.md](../../templates/note-format.md)
   - [Lesson 1 Exam Prep Q/A (Bangla + English)](notes/2026-11-28-lesson-1-exam-prep-qa.md) — [PDF](notes/2026-11-28-lesson-1-exam-prep-qa.pdf), print Part 1 ([odd pages](notes/2026-11-28-lesson-1-exam-prep-qa-part1.pdf)) / Part 2 ([even pages](notes/2026-11-28-lesson-1-exam-prep-qa-part2.pdf)) for double-sided printing

@@ -13,5 +13,6 @@ Teacher: Prof. Abu Raihan Mostofa Kamal (CSE Dept.)
     [Arabic Pt2](slides/Arabic-Part-2-handout-part1.pdf)/[P2](slides/Arabic-Part-2-handout-part2.pdf) ·
     [Arabic Pt3](slides/Arabic-Part-3-handout-part1.pdf)/[P2](slides/Arabic-Part-3-handout-part2.pdf) ·
     [Arabic Pt4](slides/Arabic-Part-4-handout-part1.pdf)/[P2](slides/Arabic-Part-4-handout-part2.pdf)
+- [Exam Questions](exam-questions/) — [Final Exam Guidelines](exam-questions/Final_Exam_Guidelines.txt) — no mid-term exam for this course
 - [Syllabus, Routine & Notices](syllabus-routine-notice.md)
 - [Notes](notes/) — formatted per [note-format.md](../../templates/note-format.md)

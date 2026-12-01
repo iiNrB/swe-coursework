@@ -16,3 +16,9 @@ set up — don't change an existing course's color without asking.
 | Introduction to Software Engineering | SWE 4101 | 🔷 Teal | `#00838F` |
 | Engineering Drawing Lab | - | 🔴 Red | `#C62828` |
 | Arabic I | Hum 4142 | 🟡 Amber | `#F9A825` |
+
+## Semester 2
+
+| Course | Code | Color | Hex |
+|---|---|---|---|
+| Object-Oriented Programming | SWE 4202 | 🟣 Indigo | `#3F51B5` |
