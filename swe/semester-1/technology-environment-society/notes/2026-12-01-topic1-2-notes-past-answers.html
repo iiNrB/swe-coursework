@@ -2,98 +2,160 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Hum 4147 Topic 1 and 2 Notes</title>
 <style>
-@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
-:root { --c:#6D4C41; --cd:#4E342E; --soft:#EFE8E4; --line:#CDBFB8; }
+@page { size: A4; margin: 14mm 13mm 16mm 13mm; }
+:root { --br:#6D4C41; --brd:#4E342E; --g:#2E7D32; --gl:#E8F5E9; --b:#1565C0; --bl:#E3F2FD; --o:#E65100; --ol:#FFF3E0; --p:#6A1B9A; --pl:#F3E5F5; --r:#C62828; --rl:#FFEBEE; }
 * { box-sizing: border-box; }
-body { font-family: "Times New Roman", Times, serif; font-size: 11pt; line-height: 1.42; color:#1d1a17; margin:0; }
-h1 { font-size: 19pt; color: var(--cd); margin: 0 0 4pt; line-height:1.2; }
-.meta { color:#555; font-size:10.5pt; border-bottom: 2.5pt solid var(--c); padding-bottom:6pt; margin-bottom:10pt; }
-h2 { font-size: 14.5pt; color:#fff; background: var(--c); padding: 4pt 8pt; margin: 16pt 0 8pt; break-after: avoid; }
-h3 { font-size: 12.5pt; color: var(--cd); border-bottom: 1pt solid var(--line); padding-bottom:2pt; margin: 13pt 0 5pt; break-after: avoid; }
-h4 { font-size: 11.5pt; color: var(--cd); margin: 9pt 0 3pt; break-after: avoid; }
-p { margin: 3pt 0 6pt; text-align: justify; }
-ul, ol { margin: 2pt 0 6pt; padding-left: 18pt; }
-li { margin: 1.5pt 0; }
-.src { color:#8a6d62; font-size: 9pt; font-style: italic; }
-table { border-collapse: collapse; width: 100%; margin: 5pt 0 9pt; font-size: 10pt; break-inside: avoid; }
-th { background: var(--soft); color: var(--cd); text-align:left; }
-th, td { border: 0.75pt solid var(--line); padding: 3pt 5pt; vertical-align: top; }
-.box { border: 1pt solid var(--c); background: #FAF6F4; padding: 6pt 9pt; margin: 7pt 0 9pt; break-inside: avoid; }
-.warn { border-left: 3pt solid #B23B2E; background:#FBEFED; padding: 5pt 8pt; margin: 6pt 0; font-size:10.5pt; break-inside: avoid; }
-.q { border: 1pt solid var(--cd); background: var(--soft); padding: 5pt 8pt; margin: 14pt 0 6pt; font-weight: bold; break-after: avoid; break-inside: avoid; }
-.q .mk { float: right; font-weight: normal; color: var(--cd); }
-figure { margin: 6pt 0 10pt; text-align: center; break-inside: avoid; }
-figcaption { font-size: 9.5pt; font-weight: bold; color: var(--cd); margin-top: 2pt; }
+body { font-family: "Times New Roman", Times, "Nirmala UI", serif; font-size: 11pt; line-height: 1.4; color:#1d1a17; margin:0; }
+.bn { font-family: "Nirmala UI", "Vrinda", sans-serif; font-size: 10pt; line-height: 1.55; }
+.emo { font-family: "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-style: normal; }
+.banner { background: linear-gradient(120deg, #4E342E, #6D4C41 55%, #8D6E63); color:#fff; border-radius: 10pt; padding: 16pt 18pt 14pt; margin-bottom: 10pt; }
+.banner h1 { margin:0; font-size: 22pt; line-height:1.15; }
+.banner .sub { font-size: 11pt; opacity:.92; margin-top: 5pt; }
+.banner .chips span { display:inline-block; background: rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35); border-radius: 20pt; padding: 1.5pt 8pt; margin: 6pt 4pt 0 0; font-size: 9.5pt; }
+.legend { display:flex; gap:6pt; flex-wrap: wrap; margin: 4pt 0 8pt; font-size: 9.5pt; }
+.legend div { border-radius: 6pt; padding: 3pt 7pt; }
+.part { color:#fff; border-radius: 8pt; padding: 7pt 12pt; margin: 4pt 0 9pt; font-size: 16pt; font-weight: bold; break-after: avoid; }
+.part small { display:block; font-size: 10pt; font-weight: normal; opacity: .9; }
+.p1 { background: linear-gradient(90deg, #1B5E20, #43A047); }
+.p2 { background: linear-gradient(90deg, #0D47A1, #1E88E5); }
+.p3 { background: linear-gradient(90deg, #4E342E, #8D6E63); }
+.card { border-radius: 8pt; padding: 7pt 10pt 6pt; margin: 0 0 9pt; break-inside: avoid; }
+.c1 { background: var(--gl); border-left: 5pt solid var(--g); }
+.c2 { background: var(--bl); border-left: 5pt solid var(--b); }
+.c3 { background: #FAF6F4; border-left: 5pt solid var(--br); }
+.card h3 { margin: 0 0 4pt; font-size: 13pt; color: var(--brd); }
+.c1 h3 { color: #1B5E20; } .c2 h3 { color: #0D47A1; }
+.card h3 .src { float:right; }
+.src { color:#8a6d62; font-size: 8.5pt; font-style: italic; font-weight: normal; }
+p { margin: 2pt 0 5pt; text-align: justify; }
+ul, ol { margin: 2pt 0 5pt; padding-left: 16pt; } li { margin: 1.2pt 0; }
+.tip, .mn, .bnx, .err { border-radius: 6pt; padding: 4pt 8pt; margin: 5pt 0; break-inside: avoid; }
+.tip { background: var(--ol); border: 1px dashed var(--o); }
+.mn { background: var(--pl); border: 1px solid #CE93D8; }
+.mn b.big { color: var(--p); font-size: 12pt; letter-spacing: .5pt; }
+.bnx { background: #FFFDE7; border: 1px solid #FBC02D; }
+.err { background: var(--rl); border-left: 4pt solid var(--r); }
+.lbl { font-weight: bold; font-size: 9.5pt; margin-right: 3pt; }
+.tip .lbl { color: var(--o); } .mn .lbl { color: var(--p); } .bnx .lbl { color: #8D6E00; } .err .lbl { color: var(--r); }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 6pt; font-size: 10pt; break-inside: avoid; background:#fff; }
+th { text-align:left; color:#fff; } td, th { border: 0.75pt solid #D7CCC8; padding: 3pt 5pt; vertical-align: top; }
+.t1 th { background: var(--g); } .t2 th { background: var(--b); } .t3 th { background: var(--br); }
+tr:nth-child(even) td { background: rgba(0,0,0,.025); }
+.grid { display:grid; gap: 6pt; margin: 4pt 0 6pt; }
+.g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: 1fr 1fr 1fr; } .g4 { grid-template-columns: repeat(4, 1fr); }
+.tile { border-radius: 7pt; padding: 5pt 7pt; color:#1d1a17; break-inside: avoid; }
+.tile .n { font-size: 17pt; font-weight: bold; line-height: 1.1; }
+.tile .t { font-size: 9pt; }
+figure { margin: 4pt 0 8pt; text-align: center; break-inside: avoid; }
+figcaption { font-size: 9.3pt; font-weight: bold; color: var(--brd); margin-top: 1pt; }
 svg text { font-family: "Times New Roman", Times, serif; }
-.two { display: flex; gap: 10pt; } .two > div { flex: 1; }
+.q { border-radius: 7pt; background: linear-gradient(90deg, #EFE8E4, #FAF6F4); border: 1pt solid var(--br); padding: 5pt 9pt; margin: 11pt 0 5pt; font-weight: bold; break-after: avoid; break-inside: avoid; }
+.q .mk { float: right; background: var(--br); color:#fff; border-radius: 10pt; padding: 0 7pt; font-size: 9.5pt; }
+.q .tag { display:inline-block; background:#fff; border:1px solid var(--br); color: var(--br); border-radius: 10pt; padding: 0 6pt; font-size: 8.5pt; margin-right: 4pt; }
 .pb { break-before: page; }
-.def { font-weight: bold; color: var(--cd); }
+.def { font-weight: bold; color: var(--brd); }
+.mnsheet { display:grid; grid-template-columns: 1fr 1fr; gap: 6pt; }
+.mnsheet div { border-radius: 7pt; padding: 5pt 8pt; background: var(--pl); border: 1px solid #CE93D8; break-inside: avoid; font-size: 10pt; }
+.mnsheet b.big { color: var(--p); font-size: 11.5pt; }
 </style></head><body>
 
-<h1>Technology, Environment and Society — Topic 1 &amp; Topic 2 Notes with Past-Paper Answers</h1>
-<div class="meta">Course Code: Hum 4147 &nbsp;&nbsp; Date: 2026-12-01 &nbsp;&nbsp; Sources: Topic 1 (Environment and Ecology), Lecture 1 (2024 version of Topic 1), Topic 2 (Global Environmental Picture), HUM4147-1 lecture note. Slide numbers are shown as <span class="src">(T1 s.25)</span>, <span class="src">(L1 s.9)</span>, <span class="src">(T2 s.22)</span>, <span class="src">(H1 p.25)</span>.</div>
+<div class="banner">
+<h1><span class="emo">🌍</span> Topic 1 &amp; Topic 2 — Visual Notes + Past-Paper Answers</h1>
+<div class="sub">Hum 4147 · Technology, Environment and Society · 2026-12-01</div>
+<div class="chips"><span>Topic 1: Environment &amp; Ecology</span><span>Topic 2: Global Environmental Picture</span><span>Mid + Final 2023-24 answers</span><span>Mnemonics</span><span>বাংলা ব্যাখ্যা</span></div>
+</div>
 
-<h2>Key Points</h2>
-<ul>
-<li>Environment = aggregate of all external factors that influence living beings; it has <b>three worlds</b> (physical, living, human) that give rise to <b>four zones</b> (atmosphere, hydrosphere, lithosphere, biosphere).</li>
-<li>Ecology (Hackel and Tansley) = relationship between organism and environment. Ecosystem (term by Tansley) = smallest structural and functional unit of nature.</li>
-<li>The earth's land is divided into <b>6 major biomes</b>: tundra, coniferous forest (taiga), deciduous forest, tropical rain forest, grassland, desert.</li>
-<li>Ecosystem functions: productivity, decomposition, energy flow, nutrient cycle. Energy flow is one-way; only about 10% (2–20%) passes to the next trophic level.</li>
-<li>Carrying capacity = maximum persistently supportable load of an environment (Catton, 1986).</li>
-<li>Topic 2: four global environmental concerns — population growth, soil degradation, atmospheric change, biodiversity loss.</li>
-<li>Past papers ask almost the exact slide lines and often want a <b>diagram</b>: practise Figures 4, 5, 6, 7 and 8.</li>
-</ul>
+<div class="legend">
+<div class="tip"><span class="lbl"><span class="emo">📌</span> Exam tip</span>what to write for marks</div>
+<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span>trick to remember a list</div>
+<div class="bnx bn"><span class="lbl"><span class="emo">💬</span> সহজ বাংলায়</span>বোঝার জন্য, খাতায় লিখবে ইংরেজিতে</div>
+<div class="err"><span class="lbl"><span class="emo">⚠️</span> Common mistake</span>slide error or easy slip</div>
+</div>
+<p class="src">Sources: T1 = Topic 1 slides, L1 = Lecture 1 (2024 version of Topic 1), T2 = Topic 2 slides, H1 = HUM4147-1 lecture note. Example: (T1 s.25) = Topic 1, slide 25.</p>
 
-<!-- ============================ TOPIC 1 ============================ -->
-<h2>Part A — Topic 1: Environment and Ecology</h2>
-
-<h3>A1. Basic terms <span class="src">(L1 s.4–8, H1 p.2–3)</span></h3>
-<ul>
-<li><span class="def">Technology:</span> from Greek <i>techne</i> ("art, craft") + <i>logos</i> ("word, speech"). It is the application of scientific knowledge to the practical aims of human life, or to the change and manipulation of the human environment. It includes tools and machines used to convert natural resources into needed items; it is both a product and a process.</li>
-<li><span class="def">Environment:</span> the surroundings or conditions in which a person, animal or plant lives or operates; the natural world as a whole, especially as affected by human activity.</li>
-<li><span class="def">Society:</span> a large group of people who live together in an organized way, making decisions about how to do things and sharing the work that needs to be done.</li>
-<li><span class="def">Development:</span> a process that creates growth, progress and positive change in physical, economic, environmental, social and demographic components, raising the level and quality of life without damaging the resources of the environment.</li>
-</ul>
-
-<h3>A2. Relationship among environment, society and technology <span class="src">(T1 s.3–7, L1 s.10–12, H1 p.4)</span></h3>
-<p>A human being is at the same time an individual, a part of society, a professional and a part of the environment. Environment, society and technology, together with the economy, form the <b>sustainable triangle</b>: a change in one affects the others.</p>
-<ul>
-<li>The environment supplies the natural resources that society needs to survive and that technology needs to be built.</li>
-<li>Society funds, develops and innovates technology according to its needs (survival, protection, progress, convenience).</li>
-<li>Technology improves quality of life, but it can either harm the environment (pollution, resource depletion) or protect it (renewable energy, monitoring).</li>
-<li>Destruction of the environment would mean retrogression of society and a halt to technological development.</li>
-</ul>
-
-<h3>A3. Environment and the earth system <span class="src">(T1 s.8–14, L1 s.13–16)</span></h3>
-<p><span class="def">Environment:</span> the aggregate of all external factors or conditions that influence the activities and existence of all living beings including humans; or the interaction within and among the physical, living and human world in our surroundings.</p>
-<table>
-<tr><th style="width:22%">World</th><th>Consists of</th><th style="width:30%">Examples</th></tr>
-<tr><td>1. Physical world (abiotic)</td><td>Non-living objects and processes. Divided into atmosphere (gas), hydrosphere (liquid) and lithosphere (solid).</td><td>Rocks, soil, cloud, air; evaporation, season, weather, climate</td></tr>
-<tr><td>2. Living world (biotic)</td><td>Living things and life processes</td><td>Plants, animals, fungi, bacteria; feeding, reproduction, respiration, photosynthesis</td></tr>
-<tr><td>3. Human world (social)</td><td>All things that humans make, do and believe</td><td>Science, arts, religion, literature</td></tr>
-</table>
-<p>The three worlds are <b>not isolated</b>: we inhale air (physical world) and eat food (living world).</p>
-<p><b>Four zones:</b> the three components give rise to the atmosphere, hydrosphere, lithosphere and biosphere, with continuous interaction among them.</p>
-<ul>
-<li><b>Centrosphere:</b> the molten interior of the earth; it reaches the surface as lava through volcanic eruptions or faults.</li>
-<li><b>Lithosphere:</b> the solid crust carrying the continents (mountains, valleys, plains); humans and land animals live here; its soil supports plant life.</li>
-<li><b>Hydrosphere:</b> oceans, seas and inland water bodies; 97% of all water is in the oceans and seas, the rest is fresh water. Life is impossible without water.</li>
-<li><b>Atmosphere:</b> gaseous mantle around the earth; nitrogen 78%, oxygen 21%, the remaining 1% mostly argon, carbon dioxide and trace gases. Layers: troposphere, stratosphere, mesosphere, thermosphere.</li>
-<li><b>Biota / biosphere:</b> all living organisms (flora and fauna). The slide diagram also shows the <b>pedosphere</b> (soil) at the centre where all zones meet.</li>
-</ul>
-
-<h3>A4. Ecology and its terms <span class="src">(T1 s.15–16)</span></h3>
-<p><span class="def">Ecology:</span> the study of living organisms in the natural environment — how they interact with one another and with their non-living environment. According to Hackel (Ernst Haeckel) and Tansley, ecology is <i>the relationship between organism and environment</i>.</p>
-<ul>
-<li><b>Autecology:</b> ecology of an individual species (e.g. study of the Royal Bengal Tiger population).</li>
-<li><b>Synecology:</b> ecology of a group or community (e.g. study of a forest ecosystem).</li>
-<li><b>Ecological succession:</b> the process of change in species structure over time (Figure 1).</li>
-<li><b>Ecological niche:</b> the physical + functional role of a species in a community.</li>
-<li><b>Ecological equivalent:</b> species with similar niches in different geographical regions.</li>
-</ul>
+<!-- ======================= PART A ======================= -->
+<div class="part p1"><span class="emo">🌿</span> Part A — Topic 1: Environment and Ecology<small>Society–technology–environment · 3 worlds &amp; 4 zones · ecology · biomes · ecosystem · energy flow · carrying capacity</small></div>
 
 <figure>
-<svg width="470" height="120" viewBox="0 0 470 120">
+<svg width="520" height="250" viewBox="0 0 520 250">
+<g stroke="#43A047" stroke-width="2" fill="none">
+<path d="M260,125 L95,35"/><path d="M260,125 L260,25"/><path d="M260,125 L425,35"/><path d="M260,125 L80,125"/><path d="M260,125 L440,125"/><path d="M260,125 L110,215"/><path d="M260,125 L410,215"/>
+</g>
+<ellipse cx="260" cy="125" rx="78" ry="30" fill="#1B5E20"/><text x="260" y="122" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">TOPIC 1</text><text x="260" y="137" text-anchor="middle" fill="#fff" font-size="10">Environment &amp; Ecology</text>
+<g font-size="10" text-anchor="middle">
+<rect x="20" y="15" width="150" height="34" rx="8" fill="#FFE0B2" stroke="#E65100"/><text x="95" y="30" font-weight="bold">Env–Society–Tech</text><text x="95" y="43">sustainable triangle</text>
+<rect x="190" y="5" width="140" height="34" rx="8" fill="#B3E5FC" stroke="#0277BD"/><text x="260" y="20" font-weight="bold">3 worlds → 4 zones</text><text x="260" y="33">physical, living, human</text>
+<rect x="350" y="15" width="150" height="34" rx="8" fill="#F3E5F5" stroke="#6A1B9A"/><text x="425" y="30" font-weight="bold">Ecology &amp; terms</text><text x="425" y="43">Hackel &amp; Tansley, succession</text>
+<rect x="5" y="108" width="150" height="34" rx="8" fill="#FFF9C4" stroke="#F9A825"/><text x="80" y="123" font-weight="bold">6 Biomes</text><text x="80" y="136">tundra … desert, therms</text>
+<rect x="365" y="108" width="150" height="34" rx="8" fill="#C8E6C9" stroke="#2E7D32"/><text x="440" y="123" font-weight="bold">Ecosystem</text><text x="440" y="136">types, components, soil</text>
+<rect x="30" y="198" width="160" height="34" rx="8" fill="#FFCDD2" stroke="#C62828"/><text x="110" y="213" font-weight="bold">Functions &amp; energy flow</text><text x="110" y="226">productivity, 10% law</text>
+<rect x="330" y="198" width="160" height="34" rx="8" fill="#D7CCC8" stroke="#5D4037"/><text x="410" y="213" font-weight="bold">Carrying capacity</text><text x="410" y="226">Catton 1986</text>
+</g>
+</svg>
+<figcaption>Figure 1. Topic 1 at a glance</figcaption>
+</figure>
+
+<div class="card c1">
+<h3><span class="emo">🔤</span> A1. Four key terms <span class="src">(L1 s.4–8, H1 p.2–3)</span></h3>
+<div class="grid g2">
+<div class="tile" style="background:#BBDEFB"><b>Technology</b><div class="t">Greek <i>techne</i> (art, craft) + <i>logos</i> (word). Application of scientific knowledge to the practical aims of human life; both a product and a process.</div></div>
+<div class="tile" style="background:#C8E6C9"><b>Environment</b><div class="t">The surroundings or conditions in which a person, animal or plant lives; the natural world, especially as affected by human activity.</div></div>
+<div class="tile" style="background:#FFE0B2"><b>Society</b><div class="t">A large group of people living together in an organized way, making decisions and sharing the work that needs to be done.</div></div>
+<div class="tile" style="background:#F3E5F5"><b>Development</b><div class="t">Growth and positive change that raises the level and quality of life without damaging the resources of the environment.</div></div>
+</div>
+<div class="bnx bn"><span class="lbl"><span class="emo">💬</span> সহজ বাংলায়</span>Technology মানে বিজ্ঞানের জ্ঞানকে কাজে লাগানো। Environment মানে আমাদের চারপাশ। Society মানে একসাথে সংগঠিতভাবে বাস করা মানুষ। আর development মানে পরিবেশ নষ্ট না করে জীবনের মান বাড়ানো।</div>
+</div>
+
+<div class="card c1">
+<h3><span class="emo">🔺</span> A2. Environment – Society – Technology <span class="src">(T1 s.3–7, L1 s.10–12, H1 p.4)</span></h3>
+<p>A human is at once an <b>individual</b>, a <b>member of society</b>, a <b>professional</b> and a <b>part of the environment</b>. Environment, society and technology, with the economy at the centre, form the <b>sustainable triangle</b>; a change in one changes the others. The full answer with the diagram is in <b>Mid Q1(a)</b>, Part C.</p>
+<div class="bnx bn"><span class="lbl"><span class="emo">💬</span> সহজ বাংলায়</span>পরিবেশ কাঁচামাল দেয়, সমাজ সেই কাঁচামাল দিয়ে technology বানায়, আর technology আবার পরিবেশের ক্ষতি করে বা রক্ষা করে। তিনটা একটা চক্রে বাঁধা, মাঝখানে অর্থনীতি।</div>
+</div>
+
+<div class="card c1">
+<h3><span class="emo">🌐</span> A3. Three worlds → four zones <span class="src">(T1 s.8–14, L1 s.13–16)</span></h3>
+<p><span class="def">Environment:</span> the aggregate of all external factors or conditions that influence the activities and existence of all living beings including humans.</p>
+<div class="grid g3">
+<div class="tile" style="background:#B3E5FC"><b><span class="emo">🪨</span> Physical world</b><div class="t">Abiotic: rocks, soil, cloud, air; evaporation, season, weather, climate. Split into atmosphere (gas), hydrosphere (liquid), lithosphere (solid).</div></div>
+<div class="tile" style="background:#C8E6C9"><b><span class="emo">🌱</span> Living world</b><div class="t">Biotic: plants, animals, fungi, bacteria; feeding, reproduction, respiration, photosynthesis.</div></div>
+<div class="tile" style="background:#FFE0B2"><b><span class="emo">🏛️</span> Human world</b><div class="t">Social: everything humans make, do and believe — science, arts, religion, literature.</div></div>
+</div>
+<div class="grid g2" style="grid-template-columns: 1.35fr 1fr">
+<div>
+<ul>
+<li><b>Atmosphere:</b> N₂ 78%, O₂ 21%, 1% argon, CO₂, trace gases.</li>
+<li><b>Hydrosphere:</b> 97% of water in oceans and seas, rest fresh water.</li>
+<li><b>Lithosphere:</b> solid crust — mountains, valleys, plains; soil supports plants. Below it: molten <b>centrosphere</b> (lava via volcanoes and faults).</li>
+<li><b>Biosphere / biota:</b> all living things (flora and fauna). <b>Pedosphere</b> (soil) sits where all zones meet.</li>
+</ul>
+<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span>3 worlds = <b class="big">P-L-H</b> "<b>P</b>lease <b>L</b>ove <b>H</b>umans" · 4 zones = <b class="big">A-H-L-B</b> "<b>A</b>ll <b>H</b>appy <b>L</b>ittle <b>B</b>irds" · Air layers from ground up = <b class="big">T-S-M-T</b> "<b>T</b>he <b>S</b>trong <b>M</b>an <b>T</b>hinks"</div>
+</div>
+<figure>
+<svg width="200" height="175" viewBox="0 0 200 175">
+<rect x="10" y="10" width="180" height="30" fill="#7E57C2"/><text x="100" y="30" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Thermosphere</text>
+<rect x="10" y="42" width="180" height="30" fill="#5C6BC0"/><text x="100" y="62" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Mesosphere</text>
+<rect x="10" y="74" width="180" height="30" fill="#42A5F5"/><text x="100" y="94" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Stratosphere</text>
+<rect x="10" y="106" width="180" height="30" fill="#81D4FA"/><text x="100" y="126" text-anchor="middle" font-size="11" font-weight="bold">Troposphere</text>
+<rect x="10" y="138" width="180" height="16" fill="#8D6E63"/><text x="100" y="150" text-anchor="middle" fill="#fff" font-size="9">Earth's surface</text>
+</svg>
+<figcaption>Figure 2. Layers of the atmosphere</figcaption>
+</figure>
+</div>
+<div class="bnx bn"><span class="lbl"><span class="emo">💬</span> সহজ বাংলায়</span>পরিবেশের তিনটা "জগৎ": জড় জগৎ, জীব জগৎ আর মানুষের তৈরি সামাজিক জগৎ। এরা আলাদা না। আমরা বাতাস টানি (জড় জগৎ) আর খাবার খাই (জীব জগৎ)। জড় জগৎ ভাগ হয়ে বায়ু, পানি আর মাটির স্তর তৈরি করে, সাথে জীবমণ্ডল মিলে হয় চারটা zone।</div>
+</div>
+
+<div class="card c1">
+<h3><span class="emo">🔬</span> A4. Ecology and its terms <span class="src">(T1 s.15–16)</span></h3>
+<p><span class="def">Ecology</span> (Hackel and Tansley): <i>the relationship between organism and environment</i> — how organisms interact with one another and with the non-living environment.</p>
+<table class="t1">
+<tr><th style="width:24%">Term</th><th>Meaning</th><th style="width:28%">Example</th></tr>
+<tr><td>Autecology</td><td>Ecology of an individual species</td><td>Royal Bengal Tiger population</td></tr>
+<tr><td>Synecology</td><td>Ecology of a group / community</td><td>A forest ecosystem</td></tr>
+<tr><td>Ecological succession</td><td>Change in species structure over time</td><td>Bare rock → climax forest (Figure 3)</td></tr>
+<tr><td>Ecological niche</td><td>Physical + functional role of a species in a community</td><td>Bee: nectar eater, pollinator</td></tr>
+<tr><td>Ecological equivalent</td><td>Similar niche in different geographical regions</td><td>—</td></tr>
+</table>
+<figure><svg width="470" height="120" viewBox="0 0 470 120">
 <defs><marker id="sx" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4E342E"/></marker></defs>
 <g font-size="9.5" text-anchor="middle">
 <rect x="2" y="15" width="70" height="44" fill="#E0E0E0" stroke="#757575"/><text x="37" y="35">Bare rock</text>
@@ -106,43 +168,89 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <line x1="10" y1="80" x2="460" y2="80" stroke="#4E342E" stroke-width="1.6" marker-end="url(#sx)"/>
 <g font-size="10" font-weight="bold" text-anchor="middle" fill="#4E342E"><text x="115" y="97">Pioneer stages</text><text x="271" y="97">Intermediate stages</text><text x="420" y="97">Climax community</text></g>
 <text x="235" y="114" text-anchor="middle" font-size="9" fill="#666">Hundreds of years</text>
-</svg>
-<figcaption>Figure 1. Ecological succession (redrawn from T1 s.16)</figcaption>
-</figure>
-<h3>A5. Biomes <span class="src">(T1 s.17–20)</span></h3>
-<p><span class="def">Biome:</span> a very large ecological area defined by climate, vegetation and soil; mainly determined by climate (temperature and rainfall). Plants grouped by temperature ("therms"): <b>mega</b>therm — high temperature (tropical rain forest); <b>meso</b>therm — high + low (temperate deciduous forest); <b>micro</b>therm — low temperature (mixed coniferous); <b>hekisto</b>therm — extremely low (alpine). The six biomes are described in answer Q3(b)–(c) of Part C.</p>
+</svg><figcaption>Figure 3. Ecological succession (redrawn from T1 s.16)</figcaption></figure>
+<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span><b class="big">Aut</b>ecology = <b>aut</b>o = একা (one species) · <b class="big">Syn</b>ecology = <b>syn</b> = সবাই একসাথে (community)</div>
+<div class="err"><span class="lbl"><span class="emo">⚠️</span> Spelling</span>The slides write "Hackel"; the scientist is Ernst <b>Haeckel</b>. Use the slide spelling if the question uses it.</div>
+</div>
 
-<h3>A6. Species, population, biodiversity, habitat <span class="src">(T1 s.21–24)</span></h3>
-<ul>
-<li><b>Species:</b> a group of organisms that can breed to produce fully fertile offspring.</li>
-<li><b>Population:</b> organisms of the same species living in the same habitat at the same time that can freely interbreed.</li>
-<li><b>Biodiversity:</b> the total number of different species in an ecosystem and their relative abundance.</li>
-<li><b>Habitat:</b> the characteristics of the type of environment where an organism normally lives (e.g. a stony stream, a deciduous temperate woodland).</li>
-</ul>
+<div class="card c1">
+<h3><span class="emo">🏔️</span> A5. Biomes <span class="src">(T1 s.17–20)</span></h3>
+<p><span class="def">Biome:</span> a very large ecological area with its own climate, vegetation and soil, decided mainly by <b>temperature and rainfall</b>. The earth's land has <b>6 major biomes</b> (details in Mid Q3, Part C).</p>
+<div class="grid g3">
+<div class="tile" style="background:#E3F2FD"><b><span class="emo">❄️</span> Tundra</b><div class="t">bitter cold, permafrost, mosses and grasses</div></div>
+<div class="tile" style="background:#C8E6C9"><b><span class="emo">🌲</span> Coniferous (taiga)</b><div class="t">cold, dense cone-bearing trees</div></div>
+<div class="tile" style="background:#DCEDC8"><b><span class="emo">🍂</span> Deciduous forest</b><div class="t">moderate, hot summer, cold winter</div></div>
+<div class="tile" style="background:#A5D6A7"><b><span class="emo">🌴</span> Tropical rain forest</b><div class="t">near equator, most species</div></div>
+<div class="tile" style="background:#FFF9C4"><b><span class="emo">🌾</span> Grassland</b><div class="t">rain enough for grass, not trees</div></div>
+<div class="tile" style="background:#FFE0B2"><b><span class="emo">🏜️</span> Desert</b><div class="t">very dry, hot day, cold night</div></div>
+</div>
+<p><b>Therms</b> (plants by temperature): <b>mega</b>therm — high (tropical rain forest) · <b>meso</b>therm — high + low (temperate deciduous) · <b>micro</b>therm — low (mixed coniferous) · <b>hekisto</b>therm — extremely low (alpine).</p>
+<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span>6 biomes = <b class="big">T-C-D-T-G-D</b> "<b>T</b>iny <b>C</b>ats <b>D</b>on't <b>T</b>ake <b>G</b>reen <b>D</b>rinks" · Therms hot → cold = <b class="big">Mega → Meso → Micro → Hekisto</b> (big → small, just like unit prefixes)</div>
+</div>
 
-<h3>A7. Ecosystem <span class="src">(T1 s.25–29)</span></h3>
-<p><span class="def">Ecosystem:</span> a unit consisting of all living organisms functioning together in a given area and interacting with the physical environment so that a flow of energy leads to clearly defined biotic structures and cycling of materials between living and non-living parts. The term was coined by <b>Tansley</b>; it is the <b>smallest structural and functional unit of nature</b>; it consists of the biotic community + abiotic environment, linked by energy flow (solar energy) and nutrient cycling. The entire biosphere is a global ecosystem.</p>
-<ul>
-<li><b>Characteristics:</b> boundaries are indistinct and overlapping; may be temporary or permanent; may be as small as a drop of water or as large as the whole earth.</li>
-<li><b>Types by origin:</b> (1) natural — terrestrial (forest, grassland, desert) and aquatic (pond, lake, wetland, river, estuary); lotic (running fresh water: stream, river) has more biodiversity than lentic (still fresh water: lake, pond, swamp); (2) man-made — crop field, aquarium.</li>
-<li><b>Types by size:</b> mega (entire biosphere), macro (major biome, e.g. Amazon rain forest), micro (pond), nano (drop of water).</li>
-<li><b>Components:</b> biotic — from the smallest microbe and fungi to the largest animals and plants; abiotic — inorganic substances (C, N, CO<sub>2</sub>, H<sub>2</sub>O) in natural cycles, air, water and physical factors, and organic compounds (proteins, carbohydrates, humus).</li>
-<li><b>Important abiotic factors:</b> temperature (species decrease from the equator towards the poles and above/below mean sea level); water (life started in water about 3.5 billion years ago); light (photosynthesis); soil (edaphic factor). Soil by formation: <b>residual</b> (weathering and soil formation at the same place) and <b>transported</b> — colluvial (by gravity), alluvial (by water), glacial (by ice), eolian (by wind).</li>
-</ul>
+<div class="card c1">
+<h3><span class="emo">🐦</span> A6. Species, population, biodiversity, habitat <span class="src">(T1 s.21–24)</span></h3>
+<table class="t1">
+<tr><th style="width:20%">Term</th><th>Definition</th></tr>
+<tr><td>Species</td><td>A group of organisms that can breed to produce fully fertile offspring</td></tr>
+<tr><td>Population</td><td>Organisms of the same species in the same habitat at the same time that can freely interbreed</td></tr>
+<tr><td>Biodiversity</td><td>Total number of different species in an ecosystem and their relative abundance</td></tr>
+<tr><td>Habitat</td><td>Characteristics of the type of environment where an organism normally lives (e.g. a stony stream)</td></tr>
+</table>
+<div class="bnx bn"><span class="lbl"><span class="emo">💬</span> সহজ বাংলায়</span>Species হলো এক জাত, population হলো একই জায়গায় একই সময়ে থাকা ওই জাতের দল। Biodiversity মানে কত রকম প্রজাতি আছে আর কোনটা কতগুলো। Habitat হলো জীবটার "ঠিকানা"।</div>
+</div>
 
-<h3>A8. Structure and function of ecosystem <span class="src">(T1 s.30–35)</span></h3>
-<ul>
-<li><b>Stratification:</b> vertical distribution of species in layers (tree canopy at top, grasses at bottom).</li>
-<li><b>Four functions:</b> (a) productivity, (b) decomposition, (c) energy flow, (d) nutrient cycle.</li>
-<li><b>Biomass:</b> mass of living organisms in an area at a given time (species biomass, community biomass); measured as dry weight (60–80% water excluded) or organically bound carbon.</li>
-<li><b>Primary production:</b> total biomass produced per unit area (g m<sup>-2</sup> or kcal m<sup>-2</sup>). <b>Primary productivity:</b> biomass produced per unit area per unit time by photosynthesis (g m<sup>-2</sup> yr<sup>-1</sup>). <b>Secondary productivity:</b> rate of formation of new organic matter by consumers.</li>
-<li><b>Decomposition:</b> decomposers break complex organic matter into inorganic substances (CO<sub>2</sub>, water, nutrients).</li>
-<li><b>Energy flow:</b> the sun is the only (with negligible exceptions) energy source. Of incident radiation (100), about 50% is PAR (400–700 nm, the visible spectrum); only 2–10% of PAR is fixed into organic matter. Flow is one-way: sun → autotrophs → heterotrophs. It obeys the laws of thermodynamics: energy is neither created nor destroyed, only transformed; every transfer loses energy as heat (entropy law).</li>
-<li><b>Trophic levels:</b> T1 producers (phytoplankton, grass, trees); T2 primary consumers (zooplankton, rabbit); T3 secondary consumers (birds, fishes); T4 top consumers (man, lion).</li>
-<li><b>Lindeman's 10% law:</b> on average 10% (2–20%) of energy is passed to the next trophic level; 90% (80–98%) is lost in respiration and other losses. So trophic levels are usually limited to 4–5 (Figure 2).</li>
-</ul>
+<div class="card c1">
+<h3><span class="emo">🏞️</span> A7. Ecosystem <span class="src">(T1 s.25–29)</span></h3>
+<p><span class="def">Ecosystem:</span> all living organisms of an area functioning together and interacting with the physical environment, so that energy flow leads to defined biotic structures and cycling of materials. Term coined by <b>Tansley</b>; the <b>smallest structural and functional unit of nature</b>; biotic community + abiotic environment linked by energy flow and nutrient cycling. The whole biosphere is a global ecosystem. Boundaries are indistinct and overlapping; size can be a drop of water or the whole earth.</p>
 <figure>
-<svg width="430" height="175" viewBox="0 0 430 175">
+<svg width="510" height="165" viewBox="0 0 510 165">
+<g stroke="#2E7D32" stroke-width="1.5" fill="none">
+<path d="M255,32 L130,62"/><path d="M255,32 L385,62"/>
+<path d="M130,82 L70,108"/><path d="M130,82 L200,108"/>
+<path d="M70,128 L35,145"/><path d="M70,128 L110,145"/>
+<path d="M385,82 L310,108"/><path d="M385,82 L360,108"/><path d="M385,82 L415,108"/><path d="M385,82 L470,108"/>
+</g>
+<g font-size="10" text-anchor="middle">
+<rect x="195" y="8" width="120" height="24" rx="6" fill="#1B5E20"/><text x="255" y="24" fill="#fff" font-weight="bold" font-size="11">ECOSYSTEM</text>
+<rect x="75" y="62" width="110" height="20" rx="5" fill="#A5D6A7"/><text x="130" y="76" font-weight="bold">By origin</text>
+<rect x="330" y="62" width="110" height="20" rx="5" fill="#A5D6A7"/><text x="385" y="76" font-weight="bold">By size</text>
+<rect x="20" y="108" width="100" height="20" rx="5" fill="#E8F5E9" stroke="#2E7D32"/><text x="70" y="122">Natural</text>
+<rect x="145" y="108" width="110" height="20" rx="5" fill="#E8F5E9" stroke="#2E7D32"/><text x="200" y="122">Man-made</text>
+<text x="200" y="143" font-size="9">crop field, aquarium</text>
+<text x="35" y="157" font-size="9">Terrestrial</text><text x="110" y="157" font-size="9">Aquatic</text>
+<rect x="280" y="108" width="58" height="20" rx="5" fill="#E8F5E9" stroke="#2E7D32"/><text x="309" y="122">Mega</text>
+<rect x="342" y="108" width="40" height="20" rx="5" fill="#E8F5E9" stroke="#2E7D32"/><text x="362" y="122">Macro</text>
+<rect x="390" y="108" width="50" height="20" rx="5" fill="#E8F5E9" stroke="#2E7D32"/><text x="415" y="122">Micro</text>
+<rect x="445" y="108" width="50" height="20" rx="5" fill="#E8F5E9" stroke="#2E7D32"/><text x="470" y="122">Nano</text>
+<text x="309" y="142" font-size="8.5">biosphere</text><text x="362" y="142" font-size="8.5">biome</text><text x="415" y="142" font-size="8.5">pond</text><text x="470" y="142" font-size="8.5">water drop</text>
+</g>
+</svg>
+<figcaption>Figure 4. Types of ecosystem</figcaption>
+</figure>
+<ul>
+<li><b>Aquatic:</b> <b>lotic</b> = running fresh water (stream, river) — more biodiversity; <b>lentic</b> = still fresh water (lake, pond, swamp).</li>
+<li><b>Components:</b> biotic (microbes and fungi to the largest animals and plants) and abiotic (C, N, CO₂, H₂O; air, water, physical factors; proteins, carbohydrates, humus).</li>
+<li><b>Key abiotic factors:</b> temperature (species fall from equator to poles), water (life began in water ~3.5 billion years ago), light (photosynthesis), soil (edaphic factor).</li>
+<li><b>Soil:</b> <b>residual</b> (formed where the rock weathered) or <b>transported</b> — colluvial (gravity), alluvial (water), glacial (ice), eolian (wind).</li>
+</ul>
+<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span><b class="big">Lo</b>tic = <b>lo</b>comotion = moving water · Transported soil = <b class="big">CAGE</b>: <b>C</b>olluvial-gravity, <b>A</b>lluvial-water, <b>G</b>lacial-ice, <b>E</b>olian-wind (Eolus = wind god)</div>
+<div class="err"><span class="lbl"><span class="emo">⚠️</span> Slide typo</span>The slide writes "LANTIC"; the correct word is <b>lentic</b>.</div>
+</div>
+
+<div class="card c1">
+<h3><span class="emo">⚡</span> A8. Structure, functions and energy flow <span class="src">(T1 s.30–35)</span></h3>
+<ul>
+<li><b>Stratification:</b> species in vertical layers — tree canopy on top, grasses at the bottom.</li>
+<li><b>4 functions:</b> productivity, decomposition, energy flow, nutrient cycle.</li>
+<li><b>Biomass:</b> mass of living organisms in an area at one time; measured as dry weight (60–80% water removed) or organic carbon.</li>
+<li><b>Primary production</b> = biomass per unit area (g m⁻²). <b>Primary productivity</b> = biomass per unit area <i>per unit time</i> (g m⁻² yr⁻¹). <b>Secondary productivity</b> = rate of new organic matter formed by consumers.</li>
+<li><b>Decomposition:</b> complex organic matter → CO₂, water, nutrients.</li>
+<li><b>Energy flow:</b> sun = only source; of 100 units, ~50 is PAR (400–700 nm); only 2–10% of PAR is fixed. One-way: sun → autotrophs → heterotrophs. Obeys thermodynamics: energy is only transformed; every transfer loses heat (entropy).</li>
+<li><b>Trophic levels:</b> T1 producer (phytoplankton, grass, trees) · T2 primary consumer (zooplankton, rabbit) · T3 secondary consumer (birds, fishes) · T4 top consumer (man, lion).</li>
+<li><b>Lindeman's 10% law:</b> about 10% (2–20%) passes to the next level; about 90% (80–98%) is lost in respiration and other losses ⇒ usually only 4–5 trophic levels.</li>
+</ul>
+<figure><svg width="430" height="175" viewBox="0 0 430 175">
 <g text-anchor="middle" font-size="10.5">
 <rect x="135" y="5" width="160" height="30" fill="#FFCDD2" stroke="#C62828"/><text x="215" y="19" font-weight="bold">T4 Top consumer</text><text x="215" y="31" font-size="9">10 kcal</text>
 <rect x="105" y="42" width="220" height="30" fill="#FFE0B2" stroke="#E65100"/><text x="215" y="56" font-weight="bold">T3 Secondary consumer</text><text x="215" y="68" font-size="9">100 kcal</text>
@@ -150,43 +258,67 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <rect x="30" y="116" width="370" height="30" fill="#C8E6C9" stroke="#2E7D32"/><text x="215" y="130" font-weight="bold">T1 Producer</text><text x="215" y="142" font-size="9">10,000 kcal</text>
 </g>
 <text x="215" y="166" text-anchor="middle" font-size="9.5" fill="#555">About 10% passes up each level; about 90% is lost in respiration and other losses (widths not to scale)</text>
+</svg><figcaption>Figure 5. Lindeman's 10% law as a pyramid of energy</figcaption></figure>
+<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span>4 functions = <b class="big">P-D-E-N</b> "<b>P</b>lease <b>D</b>on't <b>E</b>at <b>N</b>oodles" · 10% law = <b class="big">প্রতি ধাপে একটা শূন্য কাটো</b>: 10,000 → 1,000 → 100 → 10</div>
+<div class="err"><span class="lbl"><span class="emo">⚠️</span> Slide error</span>Slide 34 says energy is "reduced <i>by</i> 10%". Correct: only about 10% is <b>passed on</b> (reduced <i>to</i> 10%).</div>
+<div class="bnx bn"><span class="lbl"><span class="emo">💬</span> সহজ বাংলায়</span>সূর্যের আলোর খুব সামান্য অংশ গাছ ধরতে পারে। তারপর প্রতি ধাপে মাত্র ১০% শক্তি পরের ধাপে যায়, বাকি ৯০% শ্বাসক্রিয়ায় তাপ হয়ে হারিয়ে যায়। তাই খাদ্য শৃঙ্খল ৪–৫ ধাপের বেশি লম্বা হয় না।</div>
+</div>
+
+<div class="card c1">
+<h3><span class="emo">🐟</span> A9. Carrying capacity <span class="src">(T1 s.36–38)</span></h3>
+<p>The threshold limit of use of a system without damaging it. Ecosystems can regenerate lost resources over time if the damage is temporary and below the threshold. <b>Catton (1986):</b> "maximum persistently supportable load". Ecological carrying capacity (K) = number of organisms the renewable resources can support; depends on species and environment; changes only in evolutionary time (Daily and Ehrlich, 1992).</p>
+<div class="bnx bn"><span class="lbl"><span class="emo">💬</span> সহজ বাংলায়</span>Slide-এর ছবির মতো ভাবো: একটা মাছের বাটিতে কয়টা মাছ আরামে থাকতে পারবে, সেটাই তার carrying capacity। সীমা পার হলে বাটি উপচে পড়ে।</div>
+</div>
+
+<!-- ======================= PART B ======================= -->
+<div class="part p2 pb"><span class="emo">🌏</span> Part B — Topic 2: Global Environmental Picture<small>Population growth · soil degradation · atmospheric change · biodiversity loss</small></div>
+
+<figure>
+<svg width="520" height="200" viewBox="0 0 520 200">
+<g stroke="#1E88E5" stroke-width="2" fill="none"><path d="M260,100 L120,45"/><path d="M260,100 L400,45"/><path d="M260,100 L120,158"/><path d="M260,100 L400,158"/></g>
+<ellipse cx="260" cy="100" rx="88" ry="30" fill="#0D47A1"/><text x="260" y="96" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="bold">TOPIC 2</text><text x="260" y="111" text-anchor="middle" fill="#fff" font-size="9.5">4 global environmental concerns</text>
+<g font-size="9.5" text-anchor="middle">
+<rect x="15" y="10" width="200" height="50" rx="9" fill="#FFE0B2" stroke="#E65100"/><text x="115" y="27" font-weight="bold" font-size="11">1. Population growth</text><text x="115" y="41">2.5 people/second, 83 million/year</text><text x="115" y="53">pressure on land, water, energy</text>
+<rect x="305" y="10" width="200" height="50" rx="9" fill="#D7CCC8" stroke="#5D4037"/><text x="405" y="27" font-weight="bold" font-size="11">2. Soil degradation</text><text x="405" y="41">water 44%, wind 37%</text><text x="405" y="53">chemical 13%, physical 6%</text>
+<rect x="15" y="135" width="200" height="50" rx="9" fill="#B3E5FC" stroke="#0277BD"/><text x="115" y="152" font-weight="bold" font-size="11">3. Atmospheric change</text><text x="115" y="166">extra-terrestrial, terrestrial, human</text><text x="115" y="178">IPCC: +1.8–4.0 °C by 2100</text>
+<rect x="305" y="135" width="200" height="50" rx="9" fill="#C8E6C9" stroke="#2E7D32"/><text x="405" y="152" font-weight="bold" font-size="11">4. Biodiversity loss</text><text x="405" y="166">95% of all species already extinct</text><text x="405" y="178">4 ecosystem services (MEA 2005)</text>
+</g>
 </svg>
-<figcaption>Figure 2. Lindeman's 10% law shown as a pyramid of energy</figcaption>
+<figcaption>Figure 6. Topic 2 at a glance</figcaption>
 </figure>
-<div class="warn"><b>Careful:</b> slide 34 says energy is "reduced <i>by</i> 10%". The correct idea is that only about 10% is <i>passed on</i> (energy is reduced <i>to</i> 10%). Write it the correct way in the exam.</div>
+<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span>4 concerns = <b class="big">P-S-A-B</b> "<b>P</b>lease <b>S</b>ave <b>A</b>ll <b>B</b>irds" — Population, Soil, Atmosphere, Biodiversity</div>
 
-<h3>A9. Carrying capacity <span class="src">(T1 s.36–38)</span></h3>
-<p>Carrying capacity of an environment or ecosystem is the threshold limit of use of that system without damaging it. Ecosystems can recover lost resources by regenerating them over time if the damage is temporary and does not exceed the threshold. <b>Catton (1986):</b> an environment's carrying capacity is its <i>maximum persistently supportable load</i>. Ecological carrying capacity (K) measures renewable resources in units of the number of organisms they can support; K depends on both the species and the environment and is expected to change only in evolutionary time (Daily and Ehrlich, 1992).</p>
-
-<!-- ============================ TOPIC 2 ============================ -->
-<h2 class="pb">Part B — Topic 2: Global Environmental Picture</h2>
-<p>Four major global environmental concerns: <b>population growth, soil degradation, atmospheric change, biodiversity loss</b> <span class="src">(T2 s.1–2)</span>.</p>
-
-<h3>B1. Population growth <span class="src">(T2 s.3–18)</span></h3>
+<div class="card c2">
+<h3><span class="emo">👨‍👩‍👧‍👦</span> B1. Population growth <span class="src">(T2 s.3–18)</span></h3>
+<div class="grid g4">
+<div class="tile" style="background:#FFE0B2"><div class="n">1820</div><div class="t">world reached 1 billion after 10,000+ years</div></div>
+<div class="tile" style="background:#FFCCBC"><div class="n">12–15 yrs</div><div class="t">to add each new billion later</div></div>
+<div class="tile" style="background:#FFF9C4"><div class="n">2.5 / sec</div><div class="t">4–5 born, 2 die every second</div></div>
+<div class="tile" style="background:#F8BBD0"><div class="n">83 million</div><div class="t">people added per year</div></div>
+</div>
 <ul>
-<li><b>Population:</b> total human inhabitants of a specified area at a given time. Its study is <b>demography</b> — size, composition, distribution, change through births, deaths and migration. Needed for planning health, education, housing, social security, employment and environmental preservation, and for population policy.</li>
-<li><b>History:</b> it took more than 10,000 years of settlement for world population to reach 1 billion (1820); later 1 billion was added every 12–15 years. The Industrial Revolution made food supply larger and more reliable, death rate fell, life expectancy rose and the earth's population carrying capacity expanded.</li>
-<li><b>Rate:</b> 4–5 children are born and 2 people die every second, so about 2.5 people are added per second — almost 83 million per year.</li>
-<li><b>Views:</b> Robert McNamara (1973) warned that rapid population growth would have "catastrophic consequences"; later World Bank president Robert Zoellick's six strategic themes did not mention population growth at all.</li>
-<li><b>Links shown in the charts:</b> population has grown exponentially since 1900; total carbon emissions show a "hockey stick" since 1600 and fit population growth; atmospheric CO<sub>2</sub> correlates with surface temperature; total emissions rose exponentially while per-capita emissions rose linearly; faster population growth means faster deforestation; growth rate is linked to income; Asia has grown most in absolute terms, Africa leads in growth rate.</li>
-<li><b>Impacts:</b> great pressure on arable land, water, energy and biological resources; overload of the earth's life-support systems; groundwater depleted, soils degraded, oceans overfished, oil drawn down, forests cut faster than they regrow; population may outstrip food supply (starvation, crime, misery). Another view: the root cause of degradation is unequal distribution of wealth and power, not population size.</li>
-</ul>
-
-<h3>B2. Soil degradation <span class="src">(T2 s.19–31)</span></h3>
-<p><b>Soil</b> is a living resource: a complex mixture of weathered mineral materials from rocks, partially decomposed organic molecules and many living organisms — an ecosystem by itself. <b>Soil degradation</b> is a decrease in the soil's productivity and quality: soil impoverished or eroded, water runs off or is contaminated more than normal, vegetation and biomass decrease, wildlife diversity falls. Impacts: lower crop yields on farmland, fewer livestock per unit area on ranchland, lower biodiversity in nature reserves.</p>
-<div class="two">
-<div>
-<ul>
-<li><b>Physical degradation:</b> compaction by heavy machinery or cattle trampling; waterlogging from excess irrigation and poor drainage; laterization (hardening of iron- and aluminium-rich tropical soil).</li>
-<li><b>Chemical degradation:</b> nutrient depletion, salt accumulation, acidification, pollution.</li>
-<li><b>Erosion:</b> the main and most widespread form; detachment and movement of soil by water and wind (e.g. water erosion in Bangladesh).</li>
-<li><b>Other causes:</b> deforestation (natural: fire, flood; human: logging, timber, conversion to farmland, urbanization), shifting cultivation (slash-and-burn), salinization (arid areas with irrigation but no drainage), acidification (Fitzpatrick, 2002), overgrazing, monocropping, agrochemicals, oil contamination, mining, poorly managed landfills.</li>
-<li><b>Assessment:</b> expert opinion (questionnaires), remote sensing (satellite images) or modelling.</li>
+<li><b>Population:</b> total human inhabitants of an area at a given time; studied as <b>demography</b> (size, composition, distribution, births, deaths, migration). Needed for planning health, education, housing, jobs and environment, and for population policy.</li>
+<li><b>Industrial Revolution:</b> food supply grew, death rate fell, life expectancy rose → population and carrying capacity expanded.</li>
+<li><b>Views:</b> McNamara (1973) warned of "catastrophic consequences"; Zoellick's six World Bank themes did not mention population at all.</li>
+<li><b>Charts show:</b> exponential growth since 1900; carbon emissions "hockey stick" since 1600 that fits population; CO₂ tracks temperature; total emissions exponential but per-capita linear; faster growth = faster deforestation; Asia biggest in number, Africa fastest in rate.</li>
+<li><b>Impacts:</b> pressure on land, water, energy, biological resources; groundwater depleted, soils degraded, oceans overfished, forests cut faster than they regrow; risk of starvation, crime, misery. Counter-view: the root cause is unequal wealth and power, not numbers.</li>
 </ul>
 </div>
-<div style="flex:0 0 210pt">
-<figure>
-<svg width="270" height="150" viewBox="0 0 270 150">
+
+<div class="card c2">
+<h3><span class="emo">🟫</span> B2. Soil degradation <span class="src">(T2 s.19–31)</span></h3>
+<div class="grid g2" style="grid-template-columns: 1.3fr 1fr">
+<div>
+<p><b>Soil</b> = weathered minerals + partly decayed organic matter + living organisms; an ecosystem by itself. <b>Degradation</b> = fall in soil productivity and quality (eroded soil, more runoff, less vegetation, less biomass, less wildlife). Impacts: lower crop yields, fewer livestock per area, lower biodiversity.</p>
+<ul>
+<li><b>Physical:</b> compaction, waterlogging, laterization.</li>
+<li><b>Chemical:</b> nutrient loss, salt build-up, acidification, pollution.</li>
+<li><b>Erosion</b> by water and wind = main form (e.g. Bangladesh).</li>
+<li><b>Causes:</b> deforestation, shifting cultivation, salinization, acidification, overgrazing, monocropping, agrochemicals, oil, mining, landfills.</li>
+<li><b>Assessment:</b> expert opinion, remote sensing, modelling.</li>
+</ul>
+</div>
+<figure><svg width="270" height="150" viewBox="0 0 270 150">
 <text x="135" y="13" text-anchor="middle" font-size="11" font-weight="bold" fill="#4E342E">Causes of global soil degradation</text>
 <g font-size="10.5" fill="#1d1a17">
 <text x="4" y="38">Water</text><rect x="58" y="27" width="176" height="15" fill="#6D4C41"/><text x="238" y="38">44%</text>
@@ -195,49 +327,49 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <text x="4" y="122">Physical</text><rect x="58" y="111" width="24" height="15" fill="#BCAAA4"/><text x="86" y="122">6%</text>
 </g>
 <text x="135" y="145" text-anchor="middle" font-size="9" fill="#666">Values from the slide's pie chart (T2 s.22)</text>
-</svg>
-<figcaption>Figure 3. Causes of global soil degradation</figcaption>
-</figure>
+</svg><figcaption>Figure 7. Causes of soil degradation</figcaption></figure>
 </div>
+<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span>Order of causes = <b class="big">Water &gt; Wind &gt; Chemical &gt; Physical</b> "<b>W</b>et <b>W</b>indy <b>C</b>hemistry <b>P</b>eriod" = 44 · 37 · 13 · 6</div>
 </div>
 
-<h3>B3. Atmospheric change <span class="src">(T2 s.32–41)</span></h3>
-<table>
-<tr><th style="width:24%">Group</th><th>Factors</th></tr>
-<tr><td>Extra-terrestrial</td><td><b>Solar output</b> (directly changes solar heating; indirectly changes cloud formation); <b>sun–earth geometry</b> (position during revolution causes seasons and heating differences); <b>interstellar dust</b> (scatters and absorbs radiation, affects rainfall, the hydrological cycle and monsoons).</td></tr>
-<tr><td>Terrestrial</td><td><b>Atmospheric chemistry</b> (water vapour, methane, ozone); <b>atmospheric reflectivity</b> — earth's albedo is about 30%, so 70% of sunlight is absorbed; <b>surface reflectivity</b> — snow and clouds reflect, oceans, forests and soil absorb; <b>continental drift / plate tectonics</b>; <b>atmosphere–ocean heat exchange</b>; <b>mountain building</b>; <b>volcanic gases</b> — SO<sub>2</sub> cools, CO<sub>2</sub> warms.</td></tr>
-<tr><td>Human-induced</td><td>Greenhouse gas emissions (greenhouse effect, Figure 8) and black-carbon particles from burning, which warm the air at height and dim the surface.</td></tr>
+<div class="card c2">
+<h3><span class="emo">🌡️</span> B3. Atmospheric change <span class="src">(T2 s.32–41)</span></h3>
+<table class="t2">
+<tr><th style="width:20%">Group</th><th>Factors</th></tr>
+<tr><td><span class="emo">☀️</span> Extra-terrestrial</td><td>Solar output · sun–earth geometry (seasons) · interstellar dust (scatters radiation, affects rain and monsoon)</td></tr>
+<tr><td><span class="emo">🌋</span> Terrestrial</td><td>Atmospheric chemistry (water vapour, methane, ozone) · albedo ≈ 30% reflected, 70% absorbed · surface reflectivity (snow, clouds reflect; ocean, forest, soil absorb) · continental drift · ocean–air heat exchange · mountain building · volcanic gases (SO₂ cools, CO₂ warms)</td></tr>
+<tr><td><span class="emo">🏭</span> Human-induced</td><td>Greenhouse gases (Figure 13) · black-carbon particles from burning</td></tr>
 </table>
-<p><b>Impacts:</b> global temperature may rise 1.8–4.0 °C by the end of this century (IPCC, 2007). Greenhouse gases and contaminants enter food webs and alter ecosystems in two ways: <b>bottom-up</b> (altering plant anatomy and physiology) and <b>top-down</b> (altering population dynamics of prey).</p>
+<p><b>Impacts:</b> +1.8–4.0 °C by 2100 (IPCC 2007); GHGs alter food webs <b>bottom-up</b> (plant anatomy and physiology) and <b>top-down</b> (prey population dynamics).</p>
+<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span>Causes = <b class="big">E-T-H</b> (outer space → earth → humans). Albedo: <b class="big">30 bounces, 70 stays</b>.</div>
+<div class="bnx bn"><span class="lbl"><span class="emo">💬</span> সহজ বাংলায়</span>জলবায়ু বদলের কারণ তিন জায়গা থেকে আসে: মহাকাশ (সূর্য, ধুলা), পৃথিবী নিজে (আগ্নেয়গিরি, মহাদেশ সরে যাওয়া, সমুদ্র) আর মানুষ (গ্রিনহাউস গ্যাস)। পৃথিবী সূর্যের আলোর ৩০% ফিরিয়ে দেয়, ৭০% শোষণ করে।</div>
+</div>
 
-<h3>B4. Biodiversity loss <span class="src">(T2 s.42–52)</span></h3>
-<p><span class="def">Definition:</span> "the long-term or permanent quantitative or qualitative reduction in components of biodiversity and their potential to provide goods and services, to be measured at global, regional and national levels". Forms: loss of diversity (species, varieties, populations), loss of the capacity to provide a service (e.g. unsustainable harvest), and homogenization (e.g. monoculture agriculture).</p>
-<p><b>Why a concern?</b> Life has existed for over 3.5 billion years and over 95% of all species that ever existed are extinct — but the current extinction rate threatens the ecosystem services on which human well-being (basic material, health, security, good social relations, freedom of choice) depends.</p>
-<table>
-<tr><th style="width:17%">Service type</th><th>Examples (Millennium Ecosystem Assessment, 2005)</th><th style="width:27%">Slide example</th></tr>
-<tr><td>Provisioning</td><td>Food, fibre and fuel; genetic resources; biochemicals; fresh water</td><td>Variety of food; medicines (red-eyed tree frog)</td></tr>
-<tr><td>Regulating</td><td>Invasion resistance, herbivory, pollination, seed dispersal, climate regulation, disease regulation, natural hazard protection, erosion regulation, water purification, pest regulation</td><td>Bees and butterflies pollinating; ladybird eating plant lice</td></tr>
-<tr><td>Cultural</td><td>Spiritual and religious values, knowledge system, education and inspiration, recreation and aesthetic values, sense of place</td><td>Hiking in the Alps; Masai men in Kenya</td></tr>
-<tr><td>Supporting</td><td>Primary production, provision of habitat, nutrient cycling, soil formation and retention, production of atmospheric oxygen, water cycle</td><td>NASA map of net primary production; photosynthesis</td></tr>
-</table>
+<div class="card c2">
+<h3><span class="emo">🦋</span> B4. Biodiversity loss <span class="src">(T2 s.42–52)</span></h3>
+<p><span class="def">Definition:</span> "the long-term or permanent quantitative or qualitative reduction in components of biodiversity and their potential to provide goods and services". Forms: loss of diversity · loss of a service (e.g. unsustainable harvest) · homogenization (e.g. monoculture). Life is over 3.5 billion years old and over 95% of species are extinct, but today's loss threatens the services behind human well-being (basic material, health, security, social relations, freedom of choice).</p>
+<div class="grid g4">
+<div class="tile" style="background:#FFE0B2"><b><span class="emo">🍎</span> Provisioning</b><div class="t">food, fibre, fuel, genetic resources, biochemicals, fresh water<br><i>e.g. variety of food, frog medicine</i></div></div>
+<div class="tile" style="background:#C8E6C9"><b><span class="emo">🐝</span> Regulating</b><div class="t">pollination, seed dispersal, climate, disease, pest, erosion, water purification, hazard protection<br><i>e.g. bees, ladybird</i></div></div>
+<div class="tile" style="background:#F3E5F5"><b><span class="emo">🎭</span> Cultural</b><div class="t">spiritual, knowledge, education, recreation, aesthetic, sense of place<br><i>e.g. hiking in the Alps</i></div></div>
+<div class="tile" style="background:#B3E5FC"><b><span class="emo">🌱</span> Supporting</b><div class="t">primary production, habitat, nutrient cycling, soil formation, oxygen, water cycle<br><i>e.g. photosynthesis</i></div></div>
+</div>
+<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span>4 services (MEA 2005) = <b class="big">P-R-C-S</b> "<b>P</b>lease <b>R</b>espect <b>C</b>ultural <b>S</b>ites"</div>
+</div>
 
-<!-- ============================ PAST PAPERS ============================ -->
-<h2 class="pb">Part C — Past-Paper Answers</h2>
-<p>Only the questions from Topic 1 / Topic 2 are answered. Not covered here: Mid 2023-24 Q4 (sustainable development, stewardship — Lecture 2 / Topic 6) and Final 2023-24 Q1–Q3 (hazards, industrial safety, ozone).</p>
+<!-- ======================= PART C ======================= -->
+<div class="part p3 pb"><span class="emo">📝</span> Part C — Past-Paper Answers (write these in English)<small>Mid 2023-24 Q1–Q3 · Final 2023-24 Q4. Not covered: Mid Q4 (sustainable development) and Final Q1–Q3 (hazards, ozone) — not from Topic 1/2.</small></div>
 
-<h3>Mid Semester, Winter 2023-24 (Full marks 120)</h3>
-
-<div class="q">1(a) Explain how society (people) is dependent on technology and environment. Support your explanation with a schematic diagram showing their interdependency. <span class="mk">[10]</span></div>
-<p>Society, technology and environment are interdependent; together with the economy they form the <b>sustainable triangle</b> (Figure 4). A human is at once an individual, a member of society, a professional and a part of the environment.</p>
+<div class="q"><span class="tag">Mid 23-24</span>1(a) Explain how society (people) is dependent on technology and environment, with a schematic diagram of their interdependency. <span class="mk">10</span></div>
+<p>Society, technology and environment are interdependent; together with the economy they form the <b>sustainable triangle</b> (Figure 8). A human is at once an individual, a member of society, a professional and a part of the environment.</p>
 <ol>
-<li><b>Society depends on the environment:</b> the environment provides air, water, land, food, energy and raw materials that society needs to survive. Without these resources there can be no society.</li>
-<li><b>Society depends on technology:</b> technology is the application of scientific knowledge to the practical aims of human life. Society uses it for survival, protection, progress and convenience — e.g. healthcare, education, communication, transport and food production raise the quality of life.</li>
-<li><b>Technology depends on society and environment:</b> society funds, develops and innovates technology according to its needs, and every technology is built from natural resources taken from the environment.</li>
-<li><b>Environment depends on society and technology:</b> human activities and technologies can harm the environment (pollution, deforestation, climate change) or protect it (renewable energy, monitoring, conservation).</li>
-<li><b>Feedback:</b> destruction of the environment and its resources would lead to retrogression of society and a halt in technological development. Hence society must use technology in a way that conserves the environment.</li>
+<li><b>Society depends on the environment:</b> air, water, land, food, energy and raw materials needed to survive come from the environment.</li>
+<li><b>Society depends on technology:</b> technology applies scientific knowledge to the practical aims of human life — healthcare, education, communication, transport and food production raise the quality of life.</li>
+<li><b>Technology depends on society and environment:</b> society funds, develops and innovates technology to meet its needs, and every technology is built from natural resources.</li>
+<li><b>Environment depends on society and technology:</b> human activities and technologies can harm it (pollution, deforestation, climate change) or protect it (renewable energy, monitoring, conservation).</li>
+<li><b>Feedback:</b> destroying the environment leads to retrogression of society and halts technological development; so technology must be used in a way that conserves the environment.</li>
 </ol>
-<figure>
-<svg width="480" height="260" viewBox="0 0 480 260">
+<figure><svg width="480" height="260" viewBox="0 0 480 260">
 <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4E342E"/></marker></defs>
 <polygon points="240,40 70,215 410,215" fill="#FAF6F4" stroke="#CDBFB8" stroke-width="1"/>
 <g stroke="#4E342E" stroke-width="1.4" fill="none" marker-end="url(#ar)">
@@ -259,50 +391,60 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <text x="290" y="172">harm or</text><text x="290" y="183">protect</text>
 <text x="365" y="100">raw materials</text>
 </g>
+</svg><figcaption>Figure 8. Interdependency of environment, society and technology (sustainable triangle)</figcaption></figure>
+<div class="tip"><span class="lbl"><span class="emo">📌</span> Exam tip</span>The diagram carries marks — draw the triangle with arrows labelled in both directions and "Economy" in the middle.</div>
+
+<div class="q"><span class="tag">Mid 23-24</span>1(b) Illustrate the important creations/innovations of technology (history of technology timeline) from ancient times till today. <span class="mk">10</span></div>
+<figure>
+<svg width="520" height="190" viewBox="0 0 520 190">
+<defs><marker id="tl" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#4E342E"/></marker></defs>
+<line x1="10" y1="95" x2="510" y2="95" stroke="#4E342E" stroke-width="3" marker-end="url(#tl)"/>
+<g font-size="9" text-anchor="middle">
+<circle cx="25" cy="95" r="5" fill="#8D6E63"/><text x="25" y="70" font-weight="bold">3.3 Mya</text><text x="25" y="82">First tools</text>
+<circle cx="63" cy="95" r="5" fill="#E65100"/><text x="63" y="118" font-weight="bold">1 Mya</text><text x="63" y="130">Fire</text>
+<circle cx="101" cy="95" r="5" fill="#2E7D32"/><text x="101" y="45" font-weight="bold">6000 BCE</text><text x="101" y="57">Irrigation</text><line x1="101" y1="60" x2="101" y2="90" stroke="#bbb"/>
+<circle cx="139" cy="95" r="5" fill="#0277BD"/><text x="139" y="150" font-weight="bold">4000 BCE</text><text x="139" y="162">Sailing</text><line x1="139" y1="100" x2="139" y2="140" stroke="#bbb"/>
+<circle cx="177" cy="95" r="5" fill="#616161"/><text x="177" y="70" font-weight="bold">1200 BCE</text><text x="177" y="82">Iron</text>
+<circle cx="215" cy="95" r="5" fill="#C62828"/><text x="215" y="118" font-weight="bold">850 CE</text><text x="215" y="130">Gunpowder</text>
+<circle cx="253" cy="95" r="5" fill="#00897B"/><text x="253" y="45" font-weight="bold">950</text><text x="253" y="57">Windmill</text><line x1="253" y1="60" x2="253" y2="90" stroke="#bbb"/>
+<circle cx="291" cy="95" r="5" fill="#5E35B1"/><text x="291" y="150" font-weight="bold">1044</text><text x="291" y="162">Compass</text><line x1="291" y1="100" x2="291" y2="140" stroke="#bbb"/>
+<circle cx="329" cy="95" r="5" fill="#6D4C41"/><text x="329" y="70" font-weight="bold">1250–1300</text><text x="329" y="82">Mech. clock</text>
+<circle cx="367" cy="95" r="5" fill="#AD1457"/><text x="367" y="118" font-weight="bold">1455</text><text x="367" y="130">Printing</text>
+<circle cx="405" cy="95" r="5" fill="#37474F"/><text x="405" y="45" font-weight="bold">1765</text><text x="405" y="57">Steam engine</text><line x1="405" y1="60" x2="405" y2="90" stroke="#bbb"/>
+<circle cx="443" cy="95" r="5" fill="#4E342E"/><text x="443" y="150" font-weight="bold">1804</text><text x="443" y="162">Railways</text><line x1="443" y1="100" x2="443" y2="140" stroke="#bbb"/>
+<circle cx="485" cy="95" r="6" fill="#1565C0"/><text x="485" y="70" font-weight="bold">Today</text><text x="485" y="82">Internet, AI,</text><text x="485" y="118">satellites,</text><text x="485" y="130">renewables</text>
+</g>
 </svg>
-<figcaption>Figure 4. Interdependency of environment, society and technology (sustainable triangle)</figcaption>
+<figcaption>Figure 9. History of technology timeline (dates up to 1804 from L1 s.9; "today" from H1 p.5–8)</figcaption>
 </figure>
-
-<div class="q">1(b) Illustrate the important creations/innovations of technology (history of technology timeline) from ancient times till today. <span class="mk">[10]</span></div>
-<table>
-<tr><th style="width:24%">Time</th><th style="width:24%">Innovation</th><th>Importance</th></tr>
-<tr><td>3.3 million years ago</td><td>First tools</td><td>Start of technology — stone tools for cutting and hunting</td></tr>
-<tr><td>1 million years ago</td><td>Fire</td><td>Cooking, warmth, protection</td></tr>
-<tr><td>6000 BCE</td><td>Irrigation</td><td>Settled agriculture, reliable food supply</td></tr>
-<tr><td>4000 BCE</td><td>Sailing</td><td>Transport and trade over water</td></tr>
-<tr><td>1200 BCE</td><td>Iron</td><td>Stronger tools, weapons and farm implements</td></tr>
-<tr><td>850 CE</td><td>Gunpowder</td><td>Warfare, mining</td></tr>
-<tr><td>950 CE</td><td>Windmill</td><td>Use of wind energy for grinding and pumping</td></tr>
-<tr><td>1044 CE</td><td>Compass</td><td>Navigation and exploration</td></tr>
-<tr><td>1250–1300</td><td>Mechanical clock</td><td>Measurement and organisation of time</td></tr>
-<tr><td>1455</td><td>Printing</td><td>Spread of knowledge and education</td></tr>
-<tr><td>1765</td><td>Steam engine</td><td>Industrial Revolution, factories, machines</td></tr>
-<tr><td>1804</td><td>Railways</td><td>Fast land transport of goods and people</td></tr>
-<tr><td>Today (20th–21st century)</td><td>Computers, internet, AI, satellites, renewable energy</td><td>Telemedicine, e-learning, remote work, mobile banking, space exploration, clean energy (H1 p.5–8)</td></tr>
+<table class="t3">
+<tr><th style="width:22%">Innovation</th><th>Why it mattered</th></tr>
+<tr><td>First tools, fire</td><td>Start of technology: cutting, hunting, cooking, warmth, protection</td></tr>
+<tr><td>Irrigation, sailing, iron</td><td>Settled farming and reliable food; trade by water; strong tools and implements</td></tr>
+<tr><td>Gunpowder, windmill, compass, clock</td><td>Mining and warfare; wind energy for grinding and pumping; navigation; measuring time</td></tr>
+<tr><td>Printing (1455)</td><td>Spread of knowledge and education</td></tr>
+<tr><td>Steam engine (1765), railways (1804)</td><td>Industrial Revolution, factories, fast transport</td></tr>
+<tr><td>Today</td><td>Computers, internet, AI, satellites, renewable energy — telemedicine, e-learning, remote work, mobile banking, space exploration</td></tr>
 </table>
-<p class="src">Dates up to 1804 are from the timeline slide (L1 s.9); in the exam, draw this as a horizontal arrow with the dates marked on it.</p>
+<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span>Ancient order = <b class="big">Tools → Fire → Irrigation → Sailing → Iron</b> "<b>T</b>he <b>F</b>armer <b>I</b>s <b>S</b>trong as <b>I</b>ron" · Then <b class="big">G-W-C-C-P</b> "<b>G</b>ood <b>W</b>riters <b>C</b>an <b>C</b>reate <b>P</b>oems" (Gunpowder, Windmill, Compass, Clock, Printing) · then Steam → Rail.</div>
 
-<div class="q">1(c) Mention any two notable technologies with their contributions to society/human and/or economic development, and any negative impact they may have. <span class="mk">[10]</span></div>
-<h4>1. Steam engine (1765)</h4>
-<ul>
-<li><b>Contributions:</b> powered the Industrial Revolution and the railways (1804); food supply grew and became more reliable, the death rate fell, life expectancy increased; it marked the start of modern economic growth and expanded the earth's population carrying capacity (T2 s.5).</li>
-<li><b>Negative impacts:</b> it runs on burning coal, so carbon emissions grew exponentially ("hockey stick" since 1600) and are linked to global warming (T2 s.8–10); air pollution from industries causes smog and respiratory diseases (H1 p.19).</li>
-</ul>
-<h4>2. Internet and digital (information) technology</h4>
-<ul>
-<li><b>Contributions:</b> e-learning platforms and digital libraries make education accessible; telemedicine expands healthcare; remote work, the gig economy and mobile banking create jobs and financial inclusion; social media helps disaster response and activism (H1 p.5–8).</li>
-<li><b>Negative impacts:</b> discarded electronics create toxic e-waste and unsafe recycling harms workers (H1 p.20); the digital divide widens inequality between nations and businesses (H1 p.10); debates such as "Is Internet technology making us stupid?" (L1 s.5).</li>
-</ul>
+<div class="q"><span class="tag">Mid 23-24</span>1(c) Mention two notable technologies with their contributions to society/human and/or economic development, and any negative impact. <span class="mk">10</span></div>
+<div class="grid g2">
+<div class="tile" style="background:#ECEFF1"><b><span class="emo">🚂</span> 1. Steam engine (1765)</b>
+<div class="t"><b>Contributions:</b> powered the Industrial Revolution and railways (1804); food supply grew and became reliable, death rate fell, life expectancy rose; start of modern economic growth; expanded the earth's population carrying capacity (T2 s.5).<br><b>Negative:</b> runs on coal, so carbon emissions grew exponentially ("hockey stick" since 1600) and are linked to global warming (T2 s.8–10); industrial air pollution causes smog and respiratory disease (H1 p.19).</div></div>
+<div class="tile" style="background:#E3F2FD"><b><span class="emo">🌐</span> 2. Internet and digital technology</b>
+<div class="t"><b>Contributions:</b> e-learning and digital libraries; telemedicine; remote work, gig economy and mobile banking create jobs and financial inclusion; social media helps disaster response and activism (H1 p.5–8).<br><b>Negative:</b> toxic e-waste and unsafe recycling (H1 p.20); the digital divide widens inequality (H1 p.10); debate: "Is Internet technology making us stupid?" (L1 s.5).</div></div>
+</div>
+<div class="tip"><span class="lbl"><span class="emo">📌</span> Exam tip</span>Use the same 3-part frame for any technology: <b>what it is → contributions (health, economy, society) → negative impact</b>.</div>
 
-<div class="q">2(a) The environment has three important constituents (or worlds). Briefly describe them. Do these three 'worlds' exist in total isolation from one another? <span class="mk">[15]</span></div>
+<div class="q"><span class="tag">Mid 23-24</span>2(a) The environment has three important constituents (worlds). Briefly describe them. Do these three 'worlds' exist in total isolation? <span class="mk">15</span></div>
 <ol>
-<li><b>Physical world (abiotic):</b> non-living objects such as rocks, soil, cloud and air, and processes such as evaporation, season, weather and climate. It has three parts: atmosphere (gas), hydrosphere (liquid) and lithosphere (solid).</li>
-<li><b>Living world (biotic):</b> millions of plants, animals, fungi and bacteria, and life processes such as feeding, reproduction, respiration and photosynthesis.</li>
+<li><b>Physical world (abiotic):</b> non-living objects (rocks, soil, cloud, air) and processes (evaporation, season, weather, climate); divided into atmosphere (gas), hydrosphere (liquid) and lithosphere (solid).</li>
+<li><b>Living world (biotic):</b> plants, animals, fungi and bacteria, and life processes such as feeding, reproduction, respiration and photosynthesis.</li>
 <li><b>Human world (social):</b> everything humans make, do and believe — science, arts, religion, literature.</li>
 </ol>
-<p><b>Not isolated.</b> The three worlds interact all the time (Figure 5): humans <i>inhale air</i> from the physical world and <i>eat food</i> from the living world; plants (living world) need light, water and soil from the physical world; and the human world changes both the physical world (e.g. air pollution) and the living world (e.g. deforestation) through technology. Therefore the environment is the interaction within and among the physical, living and human worlds.</p>
-<figure>
-<svg width="360" height="200" viewBox="0 0 360 200">
+<p><b>No, they are not isolated.</b> They interact all the time (Figure 10): humans <i>inhale air</i> (physical world) and <i>eat food</i> (living world); plants need light, water and soil from the physical world; and the human world changes the physical world (air pollution) and the living world (deforestation) through technology. The environment is the interaction within and among these three worlds.</p>
+<figure><svg width="360" height="200" viewBox="0 0 360 200">
 <g fill-opacity="0.45" stroke-width="1.5">
 <circle cx="135" cy="78" r="62" fill="#90CAF9" stroke="#1565C0"/>
 <circle cx="225" cy="78" r="62" fill="#A5D6A7" stroke="#2E7D32"/>
@@ -317,20 +459,17 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <text x="135" y="125">inhale air</text><text x="225" y="125">eat food</text><text x="180" y="62">light, water</text><text x="180" y="74">→ plants</text>
 <text x="180" y="108">ENVIRONMENT</text>
 </g>
-</svg>
-<figcaption>Figure 5. The three worlds of the environment overlap and interact</figcaption>
-</figure>
+</svg><figcaption>Figure 10. The three worlds overlap and interact</figcaption></figure>
 
-<div class="q">2(b) The three constituents of the environment give rise to four important zones. What are they? Explain (with diagram) their relationship. <span class="mk">[15]</span></div>
+<div class="q"><span class="tag">Mid 23-24</span>2(b) The three constituents give rise to four important zones. What are they? Explain (with diagram) their relationship. <span class="mk">15</span></div>
 <ol>
-<li><b>Atmosphere:</b> the gaseous mantle around the earth — N<sub>2</sub> 78%, O<sub>2</sub> 21%, 1% argon, CO<sub>2</sub> and trace gases; layers: troposphere, stratosphere, mesosphere, thermosphere.</li>
-<li><b>Hydrosphere:</b> oceans, seas and inland water; 97% of water is in oceans and seas, the rest is fresh water; all life processes depend on water.</li>
-<li><b>Lithosphere:</b> the solid crust with mountains, valleys and plains; its soil supports plant life. Below it is the molten centrosphere.</li>
-<li><b>Biosphere:</b> the zone of all living organisms (flora and fauna), where the other three zones meet.</li>
+<li><b>Atmosphere:</b> gaseous mantle — N₂ 78%, O₂ 21%, 1% argon, CO₂ and trace gases; layers: troposphere, stratosphere, mesosphere, thermosphere.</li>
+<li><b>Hydrosphere:</b> oceans, seas, inland water; 97% in oceans and seas; all life processes depend on water.</li>
+<li><b>Lithosphere:</b> solid crust with mountains, valleys, plains; soil supports plants; molten centrosphere below.</li>
+<li><b>Biosphere:</b> all living organisms, where the other three zones meet.</li>
 </ol>
-<p><b>Relationship:</b> there is continuous interaction among the four zones (Figure 6). Water evaporates from the hydrosphere into the atmosphere and returns as precipitation; the atmosphere and water weather the rocks of the lithosphere to form soil (the pedosphere, at the centre of the slide's diagram); living things take oxygen and carbon dioxide from the atmosphere (respiration, photosynthesis), water from the hydrosphere and nutrients from the soil, and return materials when they die. A change in one zone therefore affects all the others.</p>
-<figure>
-<svg width="440" height="270" viewBox="0 0 440 270">
+<p><b>Relationship:</b> continuous interaction (Figure 11). Water evaporates from the hydrosphere to the atmosphere and returns as precipitation; air and water weather the rocks of the lithosphere to make soil (pedosphere); living things take gases from the atmosphere (respiration, photosynthesis), water from the hydrosphere and nutrients from soil, and return matter when they decay. A change in one zone affects all the others.</p>
+<figure><svg width="440" height="270" viewBox="0 0 440 270">
 <defs><marker id="z1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4E342E"/></marker>
 <marker id="z0" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M8,0 L0,4 L8,8 z" fill="#4E342E"/></marker></defs>
 <g stroke="#4E342E" stroke-width="1.4" fill="none" marker-end="url(#z1)" marker-start="url(#z0)">
@@ -350,29 +489,26 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <text x="120" y="198" text-anchor="end">nutrients,</text><text x="120" y="209" text-anchor="end">decay</text>
 <text x="320" y="198">runoff,</text><text x="320" y="209">weathering</text>
 </g>
-</svg>
-<figcaption>Figure 6. The four zones of the earth system and their interactions</figcaption>
-</figure>
+</svg><figcaption>Figure 11. The four zones of the earth system and their interactions</figcaption></figure>
 
-<div class="q">3(a) Define the term ecology according to Hackel and Tansley. <span class="mk">[5]</span></div>
-<p>According to Hackel and Tansley, <b>ecology is the relationship between organism and environment</b>. It is the study of living organisms in their natural environment — how they interact with one another and with their non-living environment. It has two branches: autecology (study of an individual species, e.g. the Royal Bengal Tiger population) and synecology (study of a community, e.g. a forest ecosystem).</p>
+<div class="q"><span class="tag">Mid 23-24</span>3(a) Define the term ecology according to Hackel and Tansley. <span class="mk">5</span></div>
+<p>According to Hackel and Tansley, <b>ecology is the relationship between organism and environment</b>. It is the study of living organisms in their natural environment — how they interact with one another and with their non-living environment. Branches: <b>autecology</b> (one species, e.g. Royal Bengal Tiger population) and <b>synecology</b> (a community, e.g. a forest ecosystem).</p>
 
-<div class="q">3(b) How is a biome defined? How many major biomes are there if we divide the earth's land areas, and what are they? <span class="mk">[10]</span></div>
-<p>A <b>biome</b> is a very large ecological area characterised by its climate, vegetation and soil. It is determined mainly by climate — temperature and rainfall. The earth's land areas are divided into <b>6 major biomes</b>:</p>
-<table>
-<tr><th style="width:24%">Biome</th><th>Climate</th><th>Plants and animals</th></tr>
-<tr><td>1. Tundra</td><td>Bitterly cold, snow and ice; ground permanently frozen (permafrost)</td><td>Only small plants such as mosses and grasses</td></tr>
-<tr><td>2. Coniferous forest (taiga)</td><td>Cold</td><td>Dense cone-bearing trees (pine, fir) block sunlight; only shrubs, ferns, mosses below; squirrels, moose, birds, insects</td></tr>
-<tr><td>3. Deciduous (temperate) forest</td><td>Moderate; hot summers, cold winters</td><td>Dense forest; habitats for many animals</td></tr>
-<tr><td>4. Tropical rain forest</td><td>Near the equator; excellent for plant growth and soil development</td><td>Plants thick and tall; more plant and animal species than any other biome</td></tr>
-<tr><td>5. Grassland</td><td>Temperature like deciduous forest; enough rain for grass but not trees</td><td>Mostly grasses</td></tr>
-<tr><td>6. Desert</td><td>Very dry; very hot by day, cold at night; soil dry and poor</td><td>Few plants and very few animals</td></tr>
+<div class="q"><span class="tag">Mid 23-24</span>3(b) How is a biome defined? How many major biomes are there on the earth's land, and what are they? <span class="mk">10</span></div>
+<p>A <b>biome</b> is a very large ecological area characterised by its climate, vegetation and soil, determined mainly by temperature and rainfall. The earth's land is divided into <b>6 major biomes</b>:</p>
+<table class="t3">
+<tr><th style="width:23%">Biome</th><th>Climate</th><th>Plants and animals</th></tr>
+<tr><td><span class="emo">❄️</span> 1. Tundra</td><td>Bitterly cold, snow and ice, permafrost</td><td>Only small plants: mosses, grasses</td></tr>
+<tr><td><span class="emo">🌲</span> 2. Coniferous forest (taiga)</td><td>Cold</td><td>Dense cone-bearing trees (pine, fir) block sunlight; shrubs, ferns, mosses; squirrels, moose, birds, insects</td></tr>
+<tr><td><span class="emo">🍂</span> 3. Deciduous (temperate) forest</td><td>Moderate; hot summers, cold winters</td><td>Dense forest; habitats for many animals</td></tr>
+<tr><td><span class="emo">🌴</span> 4. Tropical rain forest</td><td>Near the equator; excellent for plant growth and soil</td><td>Thick, tall plants; more species than any other biome</td></tr>
+<tr><td><span class="emo">🌾</span> 5. Grassland</td><td>Like deciduous forest; rain for grass but not trees</td><td>Mostly grasses</td></tr>
+<tr><td><span class="emo">🏜️</span> 6. Desert</td><td>Very dry; hot days, cold nights; poor dry soil</td><td>Few plants, very few animals</td></tr>
 </table>
 
-<div class="q">3(c) Illustrate the biomes of the earth. <span class="mk">[15]</span></div>
-<p>Because a biome depends mainly on temperature and rainfall, the six biomes can be shown on a temperature–rainfall diagram (Figure 7). Plants of the biomes can also be grouped by temperature: megatherm (tropical rain forest), mesotherm (temperate deciduous forest), microtherm (mixed coniferous) and hekistotherm (alpine/tundra). In the exam, draw Figure 7 and add the key features from the table in 3(b) beside each biome.</p>
-<figure>
-<svg width="440" height="270" viewBox="0 0 440 270">
+<div class="q"><span class="tag">Mid 23-24</span>3(c) Illustrate the biomes of the earth. <span class="mk">15</span></div>
+<p>Since biomes depend mainly on temperature and rainfall, they can be shown on a temperature–rainfall diagram (Figure 12). Plants can also be grouped by temperature: megatherm (tropical rain forest), mesotherm (temperate deciduous), microtherm (mixed coniferous), hekistotherm (alpine/tundra).</p>
+<figure><svg width="440" height="270" viewBox="0 0 440 270">
 <defs><marker id="ax" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
 <line x1="60" y1="240" x2="425" y2="240" stroke="#333" stroke-width="1.5" marker-end="url(#ax)"/>
 <line x1="60" y1="240" x2="60" y2="12" stroke="#333" stroke-width="1.5" marker-end="url(#ax)"/>
@@ -386,24 +522,18 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <rect x="70" y="25" width="110" height="45" rx="8" fill="#FFE0B2" stroke="#E65100"/><text x="125" y="44">Desert</text><text x="125" y="58" font-size="9" font-weight="normal">very dry, hot days</text>
 <rect x="265" y="25" width="150" height="45" rx="8" fill="#A5D6A7" stroke="#2E7D32"/><text x="340" y="44">Tropical rain forest</text><text x="340" y="58" font-size="9" font-weight="normal">hot, wet, most species</text>
 </g>
-</svg>
-<figcaption>Figure 7. The six major biomes placed by temperature and rainfall (positions are approximate)</figcaption>
-</figure>
+</svg><figcaption>Figure 12. The six major biomes by temperature and rainfall (positions approximate)</figcaption></figure>
+<div class="tip"><span class="lbl"><span class="emo">📌</span> Exam tip</span>15 marks: draw Figure 12, then write 2–3 key features beside each biome from the table in 3(b).</div>
 
-
-<h3>Semester Final, Winter 2023-24 — Q4 (linked to Topic 2: Atmospheric Change)</h3>
-
-<div class="q">4(a) What are greenhouse gases? How are they responsible for trapping heat in the earth's atmosphere? Explain with diagrams. <span class="mk">[12]</span></div>
-<p><b>Greenhouse gases (GHGs)</b> are gases in the atmosphere that trap heat: carbon dioxide (CO<sub>2</sub>, from fossil fuels and deforestation), methane (CH<sub>4</sub>, from livestock, landfills, natural gas), nitrous oxide (N<sub>2</sub>O, from fertilizers and industry), water vapour, and ozone (O<sub>3</sub>) in the lower atmosphere (H1 p.25).</p>
-<p><b>How they trap heat (greenhouse effect):</b></p>
+<div class="q"><span class="tag">Final 23-24</span>4(a) What are greenhouse gases? How are they responsible for trapping heat in the earth's atmosphere? Explain with diagrams. <span class="mk">12</span></div>
+<p><b>Greenhouse gases (GHGs)</b> trap heat in the atmosphere: CO₂ (fossil fuels, deforestation), CH₄ (livestock, landfills, natural gas), N₂O (fertilizers, industry), water vapour, and O₃ in the lower atmosphere (H1 p.25).</p>
 <ol>
-<li>Sunlight (short-wave radiation) passes through the atmosphere and reaches the surface; about 30% is reflected (albedo) and 70% is absorbed (T2 s.35).</li>
-<li>The warmed surface releases energy back as infrared (long-wave) radiation.</li>
-<li>GHGs absorb part of this outgoing infrared radiation and re-emit it in all directions, including back to the surface, so heat is held in the lower atmosphere.</li>
-<li>More GHGs mean more heat is trapped, and the average global temperature rises (global warming).</li>
+<li>Short-wave sunlight passes through the atmosphere; about 30% is reflected (albedo) and 70% is absorbed (T2 s.35).</li>
+<li>The warm surface gives off infrared (long-wave) radiation.</li>
+<li>GHGs absorb part of this infrared and re-emit it in all directions, including back down, so heat stays in the lower atmosphere.</li>
+<li>More GHGs → more heat trapped → average global temperature rises (global warming).</li>
 </ol>
-<figure>
-<svg width="440" height="220" viewBox="0 0 440 220">
+<figure><svg width="440" height="220" viewBox="0 0 440 220">
 <defs><marker id="g1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#F9A825"/></marker>
 <marker id="g2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#C62828"/></marker></defs>
 <rect x="0" y="185" width="440" height="35" fill="#A1887F"/><text x="220" y="207" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">Earth's surface (absorbs ~70%, warms up)</text>
@@ -417,55 +547,65 @@ svg text { font-family: "Times New Roman", Times, serif; }
 <text x="232" y="155" font-size="9.5" text-anchor="end">infrared</text><text x="232" y="166" font-size="9.5" text-anchor="end">(long-wave) out</text>
 <text x="322" y="160" font-size="9.5">trapped and</text><text x="322" y="171" font-size="9.5">re-emitted down</text>
 <text x="256" y="20" font-size="9.5">some escapes to space</text>
-</svg>
-<figcaption>Figure 8. The greenhouse effect</figcaption>
-</figure>
+</svg><figcaption>Figure 13. The greenhouse effect</figcaption></figure>
 
-<div class="q">4(b) What are the consequences of global warming? <span class="mk">[8]</span></div>
-<ul>
-<li><b>Rising temperature:</b> global temperature may rise 1.8–4.0 °C by 2100 (IPCC, 2007); more heatwaves.</li>
-<li><b>Melting ice and rising sea level:</b> glaciers and polar ice melt and warmer water expands.</li>
-<li><b>More extreme weather:</b> more frequent and severe floods, droughts and cyclones.</li>
-<li><b>Biodiversity loss:</b> habitat destruction and extinction; GHGs alter food webs bottom-up (plant anatomy and physiology) and top-down (prey population dynamics) (T2 s.41).</li>
-<li><b>Health:</b> heat-related illness, worse air quality, spread of diseases.</li>
-<li><b>Food and water insecurity:</b> crop failures and water shortages.</li>
-<li><b>Economic damage and climate migration:</b> disaster costs, loss of farm productivity, people displaced by sea-level rise — developing countries are hit hardest though they contributed least (H1 p.27).</li>
-</ul>
-
-<div class="q">4(c) Describe the anthropogenic causes of global warming. <span class="mk">[10]</span></div>
-<ol>
-<li><b>Burning fossil fuels:</b> coal, oil and gas in cars, factories and power plants release large amounts of CO<sub>2</sub>; world carbon emissions have grown exponentially since the Industrial Revolution (T2 s.8, H1 p.26).</li>
-<li><b>Deforestation:</b> trees absorb CO<sub>2</sub>; cutting them for farming, timber and urbanization removes this carbon sink — and faster population growth means faster deforestation (T2 s.12).</li>
-<li><b>Agriculture:</b> livestock produce methane (CH<sub>4</sub>); fertilizers release nitrous oxide (N<sub>2</sub>O).</li>
-<li><b>Industrial processes:</b> chemical reactions and energy use in industry emit GHGs.</li>
-<li><b>Landfills and waste:</b> decomposing waste in landfills releases methane.</li>
-<li><b>Population growth and consumption:</b> total carbon emissions fit population growth; more people and higher consumption per person raise energy demand (T2 s.9, s.17).</li>
-<li><b>Biomass burning and black carbon:</b> burning releases black-carbon particles that warm the atmosphere at height (T2 s.39).</li>
-</ol>
-
-
-
-<h2>Summary — last-minute revision</h2>
-<div class="box">
-<ul>
-<li><b>3 worlds:</b> physical (abiotic), living (biotic), human (social) — not isolated (inhale air, eat food).</li>
-<li><b>4 zones:</b> atmosphere (N₂ 78%, O₂ 21%), hydrosphere (97% in oceans), lithosphere (solid crust), biosphere; continuous interaction; pedosphere at the centre.</li>
-<li><b>Ecology:</b> relationship between organism and environment (Hackel and Tansley). <b>Ecosystem:</b> Tansley; smallest structural and functional unit of nature.</li>
-<li><b>6 biomes:</b> tundra, taiga, deciduous, tropical rain forest, grassland, desert; therms: mega, meso, micro, hekisto.</li>
-<li><b>Ecosystem types:</b> natural (terrestrial, aquatic: lotic &gt; lentic) and man-made; mega, macro, micro, nano.</li>
-<li><b>Functions:</b> productivity, decomposition, energy flow, nutrient cycle. PAR 50%, 2–10% fixed; 10% (2–20%) passes on; 4–5 trophic levels.</li>
-<li><b>Carrying capacity:</b> maximum persistently supportable load (Catton, 1986).</li>
-<li><b>Topic 2:</b> population (2.5/second, 83 million/year, 1 billion in 1820); soil degradation (water 44%, wind 37%, chemical 13%, physical 6%); atmospheric change (extra-terrestrial, terrestrial, human-induced; albedo 30%; IPCC 1.8–4.0 °C); biodiversity loss (4 ecosystem services, MEA 2005).</li>
-<li><b>Timeline:</b> tools 3.3 Mya, fire 1 Mya, irrigation 6000 BCE, sailing 4000 BCE, iron 1200 BCE, gunpowder 850, windmill 950, compass 1044, clock 1250–1300, printing 1455, steam engine 1765, railways 1804.</li>
-</ul>
+<div class="q"><span class="tag">Final 23-24</span>4(b) What are the consequences of global warming? <span class="mk">8</span></div>
+<div class="grid g2">
+<div><ul>
+<li><b>Rising temperature:</b> +1.8–4.0 °C by 2100 (IPCC 2007); more heatwaves.</li>
+<li><b>Melting ice, rising sea level.</b></li>
+<li><b>More extreme weather:</b> floods, droughts, cyclones.</li>
+<li><b>Biodiversity loss:</b> food webs altered bottom-up and top-down (T2 s.41).</li>
+</ul></div>
+<div><ul>
+<li><b>Health:</b> heat illness, worse air, disease spread.</li>
+<li><b>Food and water insecurity.</b></li>
+<li><b>Economic damage</b> from disasters.</li>
+<li><b>Climate migration;</b> poor countries hit hardest (H1 p.27).</li>
+</ul></div>
 </div>
 
-<h2>References</h2>
-<ul>
+<div class="q"><span class="tag">Final 23-24</span>4(c) Describe the anthropogenic causes of global warming. <span class="mk">10</span></div>
+<ol>
+<li><b>Burning fossil fuels</b> (coal, oil, gas) in vehicles, factories, power plants releases CO₂; emissions grew exponentially since the Industrial Revolution (T2 s.8, H1 p.26).</li>
+<li><b>Deforestation</b> removes the CO₂-absorbing carbon sink; faster population growth = faster deforestation (T2 s.12).</li>
+<li><b>Agriculture:</b> livestock give CH₄; fertilizers give N₂O.</li>
+<li><b>Industrial processes</b> emit GHGs through chemical reactions and energy use.</li>
+<li><b>Landfills</b> release methane from decomposing waste.</li>
+<li><b>Population growth and consumption</b> raise energy demand; total emissions fit population growth (T2 s.9, s.17).</li>
+<li><b>Biomass burning / black carbon</b> warms the atmosphere at height (T2 s.39).</li>
+</ol>
+<div class="mn"><span class="lbl"><span class="emo">🧠</span> Mnemonic</span>Human causes = <b class="big">F-D-A-I-L-P-B</b> "<b>F</b>at <b>D</b>ogs <b>A</b>te <b>I</b>ce <b>L</b>ollies at the <b>P</b>ark <b>B</b>ench" — Fossil fuels, Deforestation, Agriculture, Industry, Landfills, Population, Black carbon</div>
+
+<!-- ======================= REVISION ======================= -->
+<div class="part p3 pb"><span class="emo">⚡</span> One-Page Revision: Mnemonic Sheet<small>Read this the night before the exam</small></div>
+<div class="mnsheet">
+<div><b class="big">P-L-H</b> — 3 worlds<br>"Please Love Humans": Physical, Living, Human. Not isolated: inhale air, eat food.</div>
+<div><b class="big">A-H-L-B</b> — 4 zones<br>"All Happy Little Birds": Atmosphere (N₂ 78, O₂ 21), Hydrosphere (97% oceans), Lithosphere, Biosphere. Pedosphere in the middle.</div>
+<div><b class="big">T-S-M-T</b> — air layers, ground up<br>"The Strong Man Thinks": Troposphere, Stratosphere, Mesosphere, Thermosphere.</div>
+<div><b class="big">Aut / Syn</b> — ecology<br>Auto = one species, Syn = community. Ecology = relationship between organism and environment (Hackel and Tansley).</div>
+<div><b class="big">T-C-D-T-G-D</b> — 6 biomes<br>"Tiny Cats Don't Take Green Drinks": Tundra, Coniferous, Deciduous, Tropical, Grassland, Desert.</div>
+<div><b class="big">Mega → Hekisto</b> — therms<br>Mega (hot), Meso, Micro, Hekisto (extremely cold), like unit prefixes big → small.</div>
+<div><b class="big">CAGE</b> — transported soil<br>Colluvial-gravity, Alluvial-water, Glacial-ice, Eolian-wind. <b>Lo</b>tic = <b>lo</b>comotion (moving water).</div>
+<div><b class="big">P-D-E-N</b> — ecosystem functions<br>"Please Don't Eat Noodles": Productivity, Decomposition, Energy flow, Nutrient cycle.</div>
+<div><b class="big">Cut a zero</b> — 10% law<br>10,000 → 1,000 → 100 → 10. Passes 10% (2–20%), loses 90%. PAR 50%, fixed 2–10%.</div>
+<div><b class="big">Catton 1986</b> — carrying capacity<br>"Maximum persistently supportable load". K changes only in evolutionary time (Daily and Ehrlich 1992).</div>
+<div><b class="big">P-S-A-B</b> — Topic 2 concerns<br>"Please Save All Birds": Population, Soil, Atmospheric change, Biodiversity loss.</div>
+<div><b class="big">2.5 · 83 · 1820</b> — population<br>2.5 people/second, 83 million/year, 1 billion in 1820, a billion every 12–15 years.</div>
+<div><b class="big">44 · 37 · 13 · 6</b> — soil degradation<br>Water, Wind, Chemical, Physical — "Wet Windy Chemistry Period".</div>
+<div><b class="big">E-T-H · 30/70</b> — atmospheric change<br>Extra-terrestrial, Terrestrial, Human. Albedo: 30 bounces, 70 stays. IPCC: +1.8–4.0 °C.</div>
+<div><b class="big">P-R-C-S</b> — ecosystem services<br>"Please Respect Cultural Sites": Provisioning, Regulating, Cultural, Supporting (MEA 2005).</div>
+<div><b class="big">Timeline</b><br>Tools 3.3 Mya · Fire 1 Mya · Irrigation 6000 BCE · Sailing 4000 BCE · Iron 1200 BCE · Gunpowder 850 · Windmill 950 · Compass 1044 · Clock 1250–1300 · Printing 1455 · Steam 1765 · Rail 1804.</div>
+</div>
+
+<div class="card c3" style="margin-top:10pt">
+<h3><span class="emo">📚</span> References</h3>
+<ul style="font-size:10pt">
 <li>Department of TVE, IUT. <i>Topic 1: Environment and Ecology</i> [Lecture slides], Hum 4147.</li>
 <li>Haolader, F. A. (2024). <i>Lecture 1: Technology, Environment, Society and Development</i> [Lecture slides], Hum 4147, IUT.</li>
 <li>Department of TVE, IUT. <i>Topic 2: Global Environmental Picture</i> [Lecture slides], Hum 4147.</li>
 <li>Hoque, M. M. M. <i>Technology, Environment, Society and Development</i> (HUM4147-1) [Lecture note], MBSTU.</li>
 <li>Hum 4147 Mid Semester and Semester Final question papers, Winter 2023-24, IUT.</li>
 </ul>
+</div>
 </body></html>
