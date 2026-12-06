@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lecture 6 — Thevenin's Theorem — Current Flow Animation</title>
+<title>Lecture 6 — Thevenin's Theorem — Interactive Circuit Sandbox</title>
 <style>
   :root{
     --bg:#0f172a;
@@ -15,6 +15,8 @@
     --pill:#eef2f7;
     --pill-active:#0c5b8e;
     --border:#d7dee6;
+    --good:#1f8a4c;
+    --bad:#c0392b;
   }
   *{box-sizing:border-box;}
   body{
@@ -24,762 +26,1134 @@
     color:var(--ink);
     padding:18px;
   }
-  header.top{
-    text-align:center;
-    color:#f3f6fa;
-    padding:6px 10px 18px 10px;
+  header.top{ text-align:center; color:#f3f6fa; padding:6px 10px 16px 10px; }
+  header.top h1{ margin:0 0 6px 0; font-size:clamp(19px,2.6vw,27px); }
+  header.top p{ margin:0; color:#c7d3e3; font-size:13.5px; }
+  .wrap{ max-width:1220px; margin:0 auto; }
+
+  nav.examples{
+    display:flex; gap:8px; justify-content:center; margin:12px 0 10px 0; flex-wrap:wrap;
   }
-  header.top h1{
-    margin:0 0 6px 0;
-    font-size:clamp(20px,3vw,30px);
+  nav.examples button{
+    border:1.5px solid #3a5577; background:#1b2e4a; color:#dce6f3;
+    padding:9px 18px; border-radius:10px; font-size:14px; font-weight:700;
+    font-family:inherit; cursor:pointer; transition:all .15s ease;
   }
-  header.top p{
-    margin:0;
-    color:#c7d3e3;
-    font-size:14px;
-  }
-  .wrap{
-    max-width:1180px;
-    margin:0 auto;
-  }
-  nav.steps{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-    justify-content:center;
-    margin:14px 0 18px 0;
-  }
-  nav.steps button{
-    border:1.5px solid var(--border);
-    background:var(--pill);
-    color:var(--ink);
-    padding:8px 14px;
-    border-radius:999px;
-    font-size:13px;
-    font-family:inherit;
-    cursor:pointer;
-    transition:all .15s ease;
-    white-space:nowrap;
-  }
-  nav.steps button:hover{
-    border-color:var(--accent2);
-  }
-  nav.steps button.active{
-    background:var(--pill-active);
-    border-color:var(--pill-active);
-    color:#fff;
-    font-weight:700;
-  }
+  nav.examples button:hover{ border-color:var(--accent); }
+  nav.examples button.active{ background:var(--accent); border-color:var(--accent); color:#fff; }
+
   main.stage{
-    display:grid;
-    grid-template-columns:1.3fr 1fr;
-    gap:16px;
-    background:var(--panel);
-    border-radius:16px;
-    padding:18px;
+    display:grid; grid-template-columns:1.35fr 1fr; gap:16px;
+    background:var(--panel); border-radius:16px; padding:16px;
     box-shadow:0 10px 30px rgba(0,0,0,.25);
   }
-  @media (max-width:860px){
-    main.stage{grid-template-columns:1fr;}
-  }
+  @media (max-width:900px){ main.stage{ grid-template-columns:1fr; } }
+
   .circuit-panel{
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:10px;
-    background:#fbfcfe;
-    display:flex;
-    flex-direction:column;
+    border:1px solid var(--border); border-radius:12px; padding:10px;
+    background:#fbfcfe; display:flex; flex-direction:column; position:relative;
   }
-  .circuit-panel .ctrl-row{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:6px;
+  .circuit-panel .ctrl-row{ display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px; flex-wrap:wrap; }
+  .circuit-panel h2{ font-size:14.5px; margin:0; color:var(--accent2); }
+  .resetbtn{
+    border:1.5px solid var(--accent2); background:#fff; color:var(--accent2);
+    padding:6px 12px; border-radius:8px; font-size:12.5px; font-weight:700;
+    cursor:pointer; font-family:inherit; white-space:nowrap;
   }
-  .circuit-panel h2{
-    font-size:15px;
-    margin:0;
-    color:var(--accent2);
+  .resetbtn:hover{ background:var(--accent2); color:#fff; }
+  .circuit-wrap{ width:100%; overflow:hidden; touch-action:none; }
+  .circuit-wrap svg{ width:100%; height:auto; display:block; }
+
+  .readout{
+    display:flex; gap:14px; flex-wrap:wrap; font-size:13px; background:#eef4f9;
+    border-radius:8px; padding:8px 12px; margin-top:8px; border:1px solid var(--border);
+    min-height:20px;
   }
-  .playbtn{
-    border:none;
-    background:var(--accent);
-    color:#fff;
-    padding:7px 16px;
-    border-radius:8px;
-    font-size:13px;
-    font-weight:700;
-    cursor:pointer;
-    font-family:inherit;
-  }
-  .playbtn:active{transform:translateY(1px);}
-  .circuit-wrap{
-    width:100%;
-    overflow:hidden;
-  }
-  .circuit-wrap svg{
-    width:100%;
-    height:auto;
-    display:block;
-  }
-  .legend{
-    display:flex;
-    gap:16px;
-    flex-wrap:wrap;
-    font-size:12px;
-    color:var(--muted);
-    margin-top:6px;
-    padding-top:6px;
-    border-top:1px dashed var(--border);
-  }
-  .legend span{display:flex;align-items:center;gap:5px;}
-  .swatch{width:16px;height:4px;border-radius:2px;display:inline-block;}
-  .sw-flow{background:var(--accent);}
-  .sw-zero{background:#9a9a9a;}
-  .sw-static{background:#1b2430;}
+  .readout b{ color:var(--accent2); }
+  .readout .rname{ color:var(--ink); font-weight:800; }
+
+  .legend{ display:flex; gap:14px; flex-wrap:wrap; font-size:11.5px; color:var(--muted); margin-top:8px; padding-top:8px; border-top:1px dashed var(--border); }
+  .legend span{ display:flex; align-items:center; gap:5px; }
+  .swatch{ width:16px; height:4px; border-radius:2px; display:inline-block; }
+  .sw-flow{ background:var(--accent); }
+  .sw-zero{ background:#9a9a9a; }
+  .sw-hint{ color:#aab3bd; }
 
   .explain-panel{
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:16px 18px;
-    background:#fbfcfe;
-    overflow-y:auto;
-    max-height:560px;
+    border:1px solid var(--border); border-radius:12px; padding:16px 18px;
+    background:#fbfcfe; overflow-y:auto; max-height:640px;
   }
-  .explain-panel h2{
-    font-size:17px;
-    margin:0 0 10px 0;
-    color:var(--accent2);
-    border-bottom:2px solid var(--accent2);
-    padding-bottom:6px;
+  .explain-panel h2{ font-size:16.5px; margin:0 0 10px 0; color:var(--accent2); border-bottom:2px solid var(--accent2); padding-bottom:6px; }
+  .explain-panel .step-note{ font-size:14px; line-height:1.7; margin:0 0 10px 0; }
+  .eqn{ background:#eef4f9; border-left:4px solid var(--accent2); border-radius:6px; padding:9px 12px; margin:9px 0; font-size:14.5px; line-height:1.75; overflow-x:auto; }
+  .boxed-answer{ display:inline-block; background:#fff4ea; border:2px solid var(--accent); color:var(--accent); font-weight:800; font-size:16px; padding:7px 14px; border-radius:10px; margin-top:4px; }
+  .small-label{ font-size:12px; color:var(--muted); margin-top:12px; padding-top:9px; border-top:1px dashed var(--border); }
+
+  .tourbar{ margin-top:14px; }
+  nav.steps{ display:flex; flex-wrap:wrap; gap:7px; justify-content:center; margin-bottom:10px; }
+  nav.steps button{
+    border:1.5px solid var(--border); background:var(--pill); color:var(--ink);
+    padding:7px 13px; border-radius:999px; font-size:12.5px; font-family:inherit;
+    cursor:pointer; transition:all .15s ease; white-space:nowrap;
   }
-  .explain-panel .step-note{
-    font-size:14.5px;
-    line-height:1.7;
-    margin:0 0 10px 0;
-  }
-  .eqn{
-    background:#eef4f9;
-    border-left:4px solid var(--accent2);
-    border-radius:6px;
-    padding:10px 12px;
-    margin:10px 0;
-    font-size:15px;
-    line-height:1.8;
-    overflow-x:auto;
-  }
-  .boxed-answer{
-    display:inline-block;
-    background:#fff4ea;
-    border:2px solid var(--accent);
-    color:var(--accent);
-    font-weight:800;
-    font-size:17px;
-    padding:8px 16px;
-    border-radius:10px;
-    margin-top:6px;
-  }
-  .small-label{
-    font-size:12.5px;
-    color:var(--muted);
-    margin-top:14px;
-    padding-top:10px;
-    border-top:1px dashed var(--border);
-  }
-  .nav-bottom{
-    display:flex;
-    justify-content:space-between;
-    margin-top:16px;
-  }
+  nav.steps button:hover{ border-color:var(--accent2); }
+  nav.steps button.active{ background:var(--pill-active); border-color:var(--pill-active); color:#fff; font-weight:700; }
+  .nav-bottom{ display:flex; justify-content:center; align-items:center; gap:18px; }
   .nav-bottom button{
-    border:none;
-    background:var(--accent2);
-    color:#fff;
-    padding:10px 22px;
-    border-radius:8px;
-    font-size:14px;
-    font-weight:700;
-    cursor:pointer;
-    font-family:inherit;
+    border:none; background:var(--accent2); color:#fff; padding:10px 22px; border-radius:8px;
+    font-size:14px; font-weight:700; cursor:pointer; font-family:inherit;
   }
-  .nav-bottom button:disabled{
-    background:#b7c3d1;
-    cursor:not-allowed;
-  }
-  .progress{
-    text-align:center;
-    color:#eef2f7;
-    font-size:13px;
-    margin-top:8px;
-  }
+  .nav-bottom button:disabled{ background:#5f7b96; cursor:not-allowed; opacity:.6; }
+  .progress{ text-align:center; color:#eef2f7; font-size:12.5px; margin-top:7px; }
 
-  /* --- SVG component styling --- */
-  .comp{stroke:#1b2430; stroke-width:3; fill:none; stroke-linecap:round; stroke-linejoin:round;}
-  .flow{stroke:var(--accent); stroke-width:4.2; fill:none; stroke-linecap:round; stroke-linejoin:round;
-        stroke-dasharray:9 7; animation:dashmove .65s linear infinite;}
-  .zero{stroke:#9a9a9a; stroke-width:3; fill:none; stroke-dasharray:5 5; stroke-linecap:round;}
-  .dim{stroke:#b7bdc4; stroke-width:2.6; fill:none;}
-  .dimfill{fill:#eef0f2; stroke:#b7bdc4; stroke-width:2.2;}
-  .srcfill{fill:#ffffff; stroke:#1b2430; stroke-width:3;}
-  .gnd{stroke:#1b2430; stroke-width:3;}
-  text{font-family:"Nirmala UI","Noto Sans Bengali","Segoe UI",sans-serif;}
-  .lbl{font-size:16px; fill:#1b2430; font-weight:700;}
-  .val{font-size:14.5px; fill:var(--accent2); font-weight:700;}
-  .dimtext{fill:#9aa0a6;}
-  .node-dot{fill:#0c5b8e;}
-  .term-lbl{font-size:15px; fill:#0c5b8e; font-weight:800;}
-  .answer-tag{font-size:16px; fill:var(--accent); font-weight:800;}
-  .paused .flow{animation-play-state:paused;}
+  /* ---- SVG persistent-element styling ---- */
+  .leadwire{ stroke-width:3.4; fill:none; stroke-linecap:round; transition:stroke .4s ease, opacity .4s ease; }
+  .leadwire.flow{ stroke-dasharray:9 7; animation:dashmove .7s linear infinite; }
+  .leadwire.flow.rev{ animation-direction:reverse; }
+  .leadwire.zero{ stroke:#9aa0a6 !important; stroke-dasharray:5 5; opacity:.85; animation:none; }
+  .leadwire.gapped{ opacity:.35; }
+  .comp{ stroke:#1b2430; stroke-width:3; fill:none; stroke-linecap:round; stroke-linejoin:round; transition:stroke .4s ease, opacity .4s ease; }
+  .symgroup{ transition:opacity .5s ease; }
+  .bridge{ stroke:#1b2430; stroke-width:3.4; transition:opacity .5s ease; }
+  .opencap{ fill:#fbfcfe; stroke:#9aa0a6; stroke-width:2.2; transition:opacity .4s ease; }
+  .srcfill{ fill:#ffffff; stroke:#1b2430; stroke-width:3; transition:stroke .4s ease; }
+  text{ font-family:"Nirmala UI","Noto Sans Bengali","Segoe UI",sans-serif; user-select:none; }
+  .lbl{ font-size:14.5px; fill:#1b2430; font-weight:700; }
+  .val{ font-size:13px; fill:var(--accent2); font-weight:700; }
+  .tag{ font-size:11.5px; fill:var(--accent); font-weight:800; transition:opacity .4s ease; }
+  .node-dot{ fill:#0c5b8e; }
+  .term-lbl{ font-size:14px; fill:#0c5b8e; font-weight:800; }
+  .gnd{ stroke:#1b2430; stroke-width:3; }
+  .buswire{ stroke:#1b2430; stroke-width:3; fill:none; }
+  .hitarea{ fill:transparent; cursor:grab; }
+  .hitarea:active{ cursor:grabbing; }
+  .selring{ fill:none; stroke:var(--accent); stroke-width:2; stroke-dasharray:4 3; opacity:0; transition:opacity .3s ease; }
+  .dimmed{ opacity:.14 !important; transition:opacity .5s ease; }
+  .overlayGroup{ opacity:0; transition:opacity .55s ease; }
 
-  @keyframes dashmove{
-    to{ stroke-dashoffset:-32; }
+  @keyframes dashmove{ to{ stroke-dashoffset:-32; } }
+
+  /* ---- popover ---- */
+  .popover{
+    position:fixed; z-index:50; background:#fff; border:1.5px solid var(--accent2);
+    border-radius:10px; padding:12px 14px; box-shadow:0 8px 24px rgba(0,0,0,.25);
+    font-size:13px; width:230px; display:none;
   }
+  .popover.show{ display:block; }
+  .popover h3{ margin:0 0 8px 0; font-size:14px; color:var(--accent2); }
+  .popover .row{ display:flex; gap:6px; align-items:center; margin-bottom:8px; }
+  .popover input[type=number]{ width:90px; padding:5px 6px; border:1px solid var(--border); border-radius:6px; font-family:inherit; }
+  .popover .applybtn{ background:var(--accent2); color:#fff; border:none; padding:6px 10px; border-radius:6px; cursor:pointer; font-weight:700; font-size:12.5px; }
+  .popover .err{ color:var(--bad); font-size:11.5px; margin:-4px 0 6px 0; display:none; }
+  .popover .acts{ display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+  .popover .acts button{
+    flex:1 1 auto; border:1.3px solid var(--border); background:var(--pill); color:var(--ink);
+    padding:6px 7px; border-radius:7px; font-size:11.8px; cursor:pointer; font-family:inherit; font-weight:700;
+  }
+  .popover .acts button:hover{ border-color:var(--accent2); }
+  .popover .acts button.restore{ border-color:var(--good); color:var(--good); }
+  .popover .acts button.danger{ border-color:var(--bad); color:var(--bad); }
+  .popover .closebtn{ position:absolute; top:6px; right:9px; cursor:pointer; color:var(--muted); font-weight:800; background:none; border:none; font-size:14px; }
+  .popover .statenote{ font-size:11.5px; color:var(--muted); margin-bottom:6px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>Thevenin's Theorem — কারেন্ট প্রবাহের অ্যানিমেশন (Lecture 6)</h1>
-    <p>Phy 4143 — Islamic University of Technology (IUT) &middot; প্রতিটি ধাপে ইতিমধ্যে সমাধান করা মান ব্যবহার করে কারেন্ট-ফ্লো ভিজুয়ালাইজ করা হয়েছে</p>
+    <h1>Thevenin's Theorem — ইন্টারেক্টিভ সার্কিট স্যান্ডবক্স (Lecture 6)</h1>
+    <p>Phy 4143 — Islamic University of Technology (IUT) &middot; প্রতিটি সংখ্যা একটি আসল embedded MNA সলভার থেকে live হিসাব করা হয় — কোনো মান hard-code করা নেই</p>
   </header>
 
-  <nav class="steps" id="stepNav"></nav>
+  <nav class="examples" id="exampleNav"></nav>
 
   <main class="stage">
     <div class="circuit-panel">
       <div class="ctrl-row">
         <h2 id="circuitTitle">—</h2>
-        <button class="playbtn" id="playBtn">⏸ Pause</button>
+        <button class="resetbtn" id="resetBtn">টেক্সটবুক মানে ফিরে যাও</button>
       </div>
       <div class="circuit-wrap" id="circuitWrap"></div>
+      <div class="readout" id="readoutPanel">কোনো branch নির্বাচিত নয় — hover/click করুন কারেন্ট, ভোল্টেজ ও পাওয়ার দেখতে।</div>
       <div class="legend">
-        <span><i class="swatch sw-flow"></i> সক্রিয় কারেন্ট (animated)</span>
-        <span><i class="swatch sw-zero"></i> শূন্য / open branch</span>
-        <span><i class="swatch sw-static"></i> নিষ্ক্রিয় নেটওয়ার্ক (no excitation)</span>
+        <span><i class="swatch sw-flow"></i> সক্রিয় কারেন্ট (রঙ + animation = branch role)</span>
+        <span><i class="swatch sw-zero"></i> শূন্য কারেন্ট (static)</span>
+        <span class="sw-hint">উপাদান ড্র্যাগ করুন বা ক্লিক করে মান/অবস্থা বদলান</span>
       </div>
     </div>
 
     <div class="explain-panel" id="explainPanel"></div>
   </main>
 
-  <div class="nav-bottom">
-    <button id="prevBtn">&larr; Prev</button>
-    <button id="nextBtn">Next &rarr;</button>
+  <div class="tourbar">
+    <nav class="steps" id="stepNav"></nav>
+    <div class="nav-bottom">
+      <button id="prevBtn">&larr; Prev</button>
+      <span class="progress" id="progressLabel"></span>
+      <button id="nextBtn">Next &rarr;</button>
+    </div>
   </div>
-  <div class="progress" id="progressLabel"></div>
 </div>
 
-<!-- shared SVG marker defs -->
-<svg width="0" height="0" style="position:absolute">
-  <defs>
-    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#e8630a"/>
-    </marker>
-    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a9a"/>
-    </marker>
-    <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#1b2430"/>
-    </marker>
-  </defs>
+<div class="popover" id="popover">
+  <button class="closebtn" id="popClose">&times;</button>
+  <h3 id="popTitle">—</h3>
+  <div class="statenote" id="popState"></div>
+  <div class="row">
+    <input type="number" id="popValue" step="any">
+    <button class="applybtn" id="popApply">প্রয়োগ করো</button>
+  </div>
+  <div class="err" id="popErr">অবৈধ মান — একটা ধনাত্মক সংখ্যা দিন।</div>
+  <div class="acts">
+    <button id="popShort">শর্ট সার্কিট</button>
+    <button id="popOpen">ওপেন সার্কিট</button>
+    <button class="danger" id="popElim">বাদ দাও</button>
+    <button class="restore" id="popRestore" style="display:none;">রিস্টোর</button>
+  </div>
+</div>
+
+<!-- shared SVG marker defs (arrowheads, one per palette colour) -->
+<svg width="0" height="0" style="position:absolute" id="sharedDefs">
+  <defs id="markerDefs"></defs>
 </svg>
 
 <script>
-/* ============ geometry helpers ============ */
+/* ============================================================
+   0. SMALL HELPERS
+   ============================================================ */
+const PALETTE = ['#e8630a','#0c5b8e','#2e8b57','#8e44ad','#c0392b','#16a085'];
+const EPS = 1e-4;
+const SHORT_R = 1e-6;
+const OPEN_R  = 1e9;
+
+function fmt(x, d=3){
+  if(!isFinite(x)) return '0';
+  if(Math.abs(x) < 1e-9) x = 0;
+  const r = Math.round(x*Math.pow(10,d))/Math.pow(10,d);
+  return (Object.is(r,-0) ? 0 : r).toString();
+}
+function markerIdFor(color){ return 'arrow_'+color.replace('#','') }
+
+/* build one arrow marker per palette colour + a grey one, once */
+(function buildMarkers(){
+  const defs = document.getElementById('markerDefs');
+  const colors = PALETTE.concat(['#9aa0a6','#1b2430']);
+  colors.forEach(c=>{
+    const m = document.createElementNS('http://www.w3.org/2000/svg','marker');
+    m.setAttribute('id', markerIdFor(c));
+    m.setAttribute('viewBox','0 0 10 10');
+    m.setAttribute('refX','8'); m.setAttribute('refY','5');
+    m.setAttribute('markerWidth','6.2'); m.setAttribute('markerHeight','6.2');
+    m.setAttribute('orient','auto-start-reverse');
+    const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d','M0,0 L10,5 L0,10 z');
+    p.setAttribute('fill', c);
+    m.appendChild(p);
+    defs.appendChild(m);
+  });
+})();
+
+/* ============================================================
+   1. MNA SOLVER  (plain JS, Gaussian elimination w/ partial pivot)
+   ============================================================ */
+function gaussSolve(Ain, bin, size){
+  const M = Ain.map(r=>r.slice());
+  const rhs = bin.slice();
+  for(let col=0; col<size; col++){
+    let piv=col, best=Math.abs(M[col][col]);
+    for(let r=col+1; r<size; r++){
+      if(Math.abs(M[r][col])>best){ best=Math.abs(M[r][col]); piv=r; }
+    }
+    if(piv!==col){
+      [M[col],M[piv]]=[M[piv],M[col]];
+      [rhs[col],rhs[piv]]=[rhs[piv],rhs[col]];
+    }
+    const pv = M[col][col];
+    if(Math.abs(pv) < 1e-14) continue;
+    for(let r=col+1; r<size; r++){
+      const f = M[r][col]/pv;
+      if(f===0) continue;
+      for(let c=col; c<size; c++) M[r][c] -= f*M[col][c];
+      rhs[r] -= f*rhs[col];
+    }
+  }
+  const x = new Array(size).fill(0);
+  for(let r=size-1; r>=0; r--){
+    let sum = rhs[r];
+    for(let c=r+1; c<size; c++) sum -= M[r][c]*x[c];
+    x[r] = Math.abs(M[r][r])<1e-14 ? 0 : sum/M[r][r];
+  }
+  return x;
+}
+
+/* branches: [{id,type:'R'|'V'|'I', value, nodeA, nodeB}], node 0 = ground.
+   Convention: R -> conductance stamp. I -> value amps injected INTO nodeA,
+   drawn OUT of nodeB (so positive value raises V(nodeA)).
+   V -> V(nodeA) - V(nodeB) = value, extra unknown current Ik flows
+   nodeA -> nodeB through the source. */
+function solveMNA(branches, numNodes){
+  const n = numNodes - 1;
+  const vBranches = branches.filter(b=>b.type==='V');
+  const m = vBranches.length;
+  const size = n + m;
+  const M = Array.from({length:size}, ()=> new Array(size).fill(0));
+  const rhs = new Array(size).fill(0);
+
+  branches.forEach(b=>{
+    if(b.type==='R'){
+      const g = 1/b.value;
+      const {nodeA,nodeB} = b;
+      if(nodeA!==0) M[nodeA-1][nodeA-1] += g;
+      if(nodeB!==0) M[nodeB-1][nodeB-1] += g;
+      if(nodeA!==0 && nodeB!==0){ M[nodeA-1][nodeB-1] -= g; M[nodeB-1][nodeA-1] -= g; }
+    } else if(b.type==='I'){
+      const {nodeA,nodeB,value} = b;
+      if(nodeA!==0) rhs[nodeA-1] += value;
+      if(nodeB!==0) rhs[nodeB-1] -= value;
+    }
+  });
+  vBranches.forEach((b,k)=>{
+    const row = n+k;
+    const {nodeA,nodeB,value} = b;
+    if(nodeA!==0){ M[nodeA-1][row]+=1; M[row][nodeA-1]+=1; }
+    if(nodeB!==0){ M[nodeB-1][row]-=1; M[row][nodeB-1]-=1; }
+    rhs[row]=value;
+  });
+
+  const x = size>0 ? gaussSolve(M, rhs, size) : [];
+  const V = [0];
+  for(let i=0;i<n;i++) V.push(x[i]);
+  const currents = {};
+  branches.forEach(b=>{
+    if(b.type==='R') currents[b.id] = (V[b.nodeA]-V[b.nodeB])/b.value;
+    else if(b.type==='I') currents[b.id] = b.value;
+  });
+  vBranches.forEach((b,k)=> currents[b.id] = x[n+k]);
+  return {V, currents};
+}
+
+/* ============================================================
+   2. GEOMETRY HELPERS (zigzag resistor paths, lifted/adapted
+      from the previous version of this file)
+   ============================================================ */
 function hResistor(x1,y,length){
-  const lead=10, amp=9, n=6;
-  const mid=length-2*lead;
-  const seg=mid/n;
+  const lead=12, amp=9, n=6;
+  const mid=length-2*lead, seg=mid/n;
   let d=`M${x1},${y} L${x1+lead},${y} `;
   let x=x1+lead;
-  for(let i=0;i<n;i++){ x+=seg; const yy=y+((i%2===0)?-amp:amp); d+=`L${x.toFixed(1)},${yy} `; }
+  for(let i=0;i<n;i++){ x+=seg; const yy=y+((i%2===0)?-amp:amp); d+=`L${x.toFixed(1)},${yy.toFixed(1)} `; }
   d+=`L${x1+length},${y}`;
   return d;
 }
 function vResistor(x,y1,length){
-  const lead=10, amp=9, n=6;
-  const mid=length-2*lead;
-  const seg=mid/n;
+  const lead=12, amp=9, n=6;
+  const mid=length-2*lead, seg=mid/n;
   let d=`M${x},${y1} L${x},${y1+lead} `;
   let y=y1+lead;
-  for(let i=0;i<n;i++){ y+=seg; const xx=x+((i%2===0)?-amp:amp); d+=`L${xx},${y.toFixed(1)} `; }
+  for(let i=0;i<n;i++){ y+=seg; const xx=x+((i%2===0)?-amp:amp); d+=`L${xx.toFixed(1)},${y.toFixed(1)} `; }
   d+=`L${x},${y1+length}`;
   return d;
 }
 function groundSymbol(x,y){
   return `<path d="M${x-16},${y} L${x+16},${y} M${x-10},${y+6} L${x+10},${y+6} M${x-5},${y+12} L${x+5},${y+12}" class="gnd"/>`;
 }
-function nodeDot(x,y,label,labelDx=10,labelDy=-10){
-  return `<circle cx="${x}" cy="${y}" r="4.5" class="node-dot"/>` +
-         (label? `<text x="${x+labelDx}" y="${y+labelDy}" class="term-lbl">${label}</text>`:'');
+
+/* ============================================================
+   3. CIRCUIT DEFINITIONS (per example)
+   ============================================================ */
+function freshElements(defs){
+  return defs.map((d,i)=>({
+    ...d,
+    value: d.baseValue,
+    state: 'normal',          // normal | short | open | eliminated
+    offset: {x:0, y:0},
+    color: PALETTE[i % PALETTE.length],
+  }));
 }
-function openStub(x1,y1,x2,y2,label){
-  // dashed gray stub ending with an open circle = disconnected load terminal
-  return `<path d="M${x1},${y1} L${x2},${y2}" class="zero"/>
-          <circle cx="${x2}" cy="${y2}" r="6" fill="none" stroke="#9a9a9a" stroke-width="2.5"/>
-          <text x="${x2+10}" y="${y2+4}" class="val dimtext">${label}</text>`;
+
+function buildEx1(){
+  const elements = freshElements([
+    {id:'E1', kind:'V', label:'E₁', unit:'V', baseValue:9, n1:1, n2:0,
+      anchor1:{x:150,y:90}, anchor2:{x:150,y:300}, orientation:'v', len:84, isSource:true},
+    {id:'R1', kind:'R', label:'R₁', unit:'Ω', baseValue:3, n1:1, n2:2,
+      anchor1:{x:150,y:90}, anchor2:{x:420,y:90}, orientation:'h', len:110},
+    {id:'R2', kind:'R', label:'R₂', unit:'Ω', baseValue:6, n1:2, n2:0,
+      anchor1:{x:420,y:90}, anchor2:{x:420,y:300}, orientation:'v', len:84},
+    {id:'RL', kind:'R', label:'R_L', unit:'Ω', baseValue:10, n1:2, n2:0,
+      anchor1:{x:540,y:90}, anchor2:{x:540,y:300}, orientation:'v', len:84, isLoad:true},
+  ]);
+  return {
+    key:'ex1', title:"Example 1 — E₁=9V, R₁=3Ω, R₂=6Ω, R_L=10Ω",
+    numNodes:3, elements,
+    nodeDots:[{node:1,x:150,y:90,label:''},{node:2,x:420,y:90,label:'a'}],
+    busWires:[{x1:420,y1:90,x2:540,y2:90}],
+    groundRail:{y:300,x1:110,x2:580,glyphX:300,bLabelX:300},
+    overlayAnchor:{x:420,y:300,topY:90},
+    tourStep:0,
+    narration: ex1Narration,
+  };
 }
-/* voltage source: vertical circle symbol, terminals at top (y1) and bottom (y2) */
-function vSource(cx,topY,botY,label,value,dim,shorted){
-  const r=23, cy=(topY+botY)/2;
-  let out='';
-  if(dim){
-    out += `<line x1="${cx}" y1="${topY}" x2="${cx}" y2="${cy-r}" class="dim"/>`;
-    out += `<line x1="${cx}" y1="${cy+r}" x2="${cx}" y2="${botY}" class="dim"/>`;
-    out += `<circle cx="${cx}" cy="${cy}" r="${r}" class="dimfill"/>`;
-    out += `<text x="${cx}" y="${cy-7}" text-anchor="middle" class="val dimtext">+</text>`;
-    out += `<text x="${cx}" y="${cy+16}" text-anchor="middle" class="val dimtext">&minus;</text>`;
-    out += `<text x="${cx-56}" y="${cy-2}" text-anchor="middle" class="lbl dimtext">${label}</text>`;
-    out += `<text x="${cx-56}" y="${cy+17}" text-anchor="middle" class="val dimtext">${value}</text>`;
-    if(shorted){
-      // bridging wire showing the short, drawn just beside the source
-      out += `<path d="M${cx+34},${topY+4} L${cx+34},${botY-4}" class="comp"/>`;
-      out += `<text x="${cx+42}" y="${cy+5}" class="answer-tag">শর্ট</text>`;
+function buildEx2(){
+  const elements = freshElements([
+    {id:'I1', kind:'I', label:'I', unit:'A', baseValue:12, n1:1, n2:0,
+      anchor1:{x:260,y:90}, anchor2:{x:260,y:300}, orientation:'v', len:84, isSource:true},
+    {id:'R1', kind:'R', label:'R₁', unit:'Ω', baseValue:4, n1:1, n2:0,
+      anchor1:{x:400,y:90}, anchor2:{x:400,y:300}, orientation:'v', len:84},
+    {id:'R2', kind:'R', label:'R₂', unit:'Ω', baseValue:2, n1:1, n2:2,
+      anchor1:{x:400,y:90}, anchor2:{x:560,y:90}, orientation:'h', len:100},
+    {id:'RL', kind:'R', label:'R_L', unit:'Ω', baseValue:10, n1:2, n2:0,
+      anchor1:{x:560,y:90}, anchor2:{x:560,y:300}, orientation:'v', len:84, isLoad:true},
+  ]);
+  return {
+    key:'ex2', title:"Example 2 — I=12A, R₁=4Ω, R₂=2Ω, R_L=10Ω",
+    numNodes:3, elements,
+    nodeDots:[{node:1,x:400,y:90,label:''},{node:2,x:560,y:90,label:'a'}],
+    busWires:[{x1:260,y1:90,x2:400,y2:90}],
+    groundRail:{y:300,x1:230,x2:620,glyphX:260,bLabelX:260},
+    overlayAnchor:{x:560,y:300,topY:90},
+    tourStep:0,
+    narration: ex2Narration,
+  };
+}
+function buildEx3(){
+  const elements = freshElements([
+    {id:'R1', kind:'R', label:'R₁', unit:'Ω', baseValue:6, n1:1, n2:0,
+      anchor1:{x:200,y:90}, anchor2:{x:200,y:300}, orientation:'v', len:84},
+    {id:'R2', kind:'R', label:'R₂', unit:'Ω', baseValue:4, n1:1, n2:2,
+      anchor1:{x:200,y:90}, anchor2:{x:380,y:90}, orientation:'h', len:110},
+    {id:'E1', kind:'V', label:'E₁', unit:'V', baseValue:8, n1:2, n2:0,
+      anchor1:{x:380,y:90}, anchor2:{x:380,y:300}, orientation:'v', len:84, isSource:true},
+    {id:'R3', kind:'R', label:'R₃', unit:'Ω', baseValue:2, n1:2, n2:0,
+      anchor1:{x:520,y:90}, anchor2:{x:520,y:300}, orientation:'v', len:84},
+    {id:'RL', kind:'R', label:'R₄', unit:'Ω', baseValue:3, n1:1, n2:0,
+      anchor1:{x:90,y:90}, anchor2:{x:90,y:300}, orientation:'v', len:84, isLoad:true},
+  ]);
+  return {
+    key:'ex3', title:"Example 3 — R₁=6Ω, R₂=4Ω, E₁=8V, R₃=2Ω, R₄=3Ω",
+    numNodes:3, elements,
+    nodeDots:[{node:1,x:200,y:90,label:'a'},{node:2,x:380,y:90,label:''}],
+    busWires:[{x1:200,y1:90,x2:90,y2:90},{x1:380,y1:90,x2:520,y2:90}],
+    groundRail:{y:300,x1:60,x2:560,glyphX:300,bLabelX:300},
+    overlayAnchor:{x:200,y:300,topY:90},
+    tourStep:0,
+    narration: ex3Narration,
+  };
+}
+
+/* ============================================================
+   4. SOLVER GLUE — effective branches, solve, Thevenin query
+   ============================================================ */
+function effectiveValue(el){
+  if(el.state==='short') return SHORT_R;
+  if(el.state==='open' || el.state==='eliminated') return OPEN_R;
+  return el.value;
+}
+function effectiveType(el){
+  if(el.state==='short' || el.state==='open' || el.state==='eliminated') return 'R';
+  return el.kind;
+}
+function toBranches(example){
+  return example.elements.map(el=>({
+    id: el.id, type: effectiveType(el), value: effectiveValue(el),
+    nodeA: el.n1, nodeB: el.n2,
+  }));
+}
+function solveExample(example){
+  const res = solveMNA(toBranches(example), example.numNodes);
+  example.lastResult = res;
+  return res;
+}
+/* Live R_Th query: deactivate the independent source(s), inject a 1A test
+   current where the load sits, solve, read V across that test source.
+   This is a *real* solver call — never a hard-coded number — so editing
+   any resistor, or toggling it short/open/eliminated, changes R_Th live. */
+function computeRTh(example){
+  const branches = example.elements.map(el=>{
+    if(el.isSource){
+      return {id:el.id, type:'R', value: el.kind==='V'?SHORT_R:OPEN_R, nodeA:el.n1, nodeB:el.n2};
     }
-  } else {
-    out += `<line x1="${cx}" y1="${topY}" x2="${cx}" y2="${cy-r}" class="comp"/>`;
-    out += `<line x1="${cx}" y1="${cy+r}" x2="${cx}" y2="${botY}" class="comp"/>`;
-    out += `<circle cx="${cx}" cy="${cy}" r="${r}" class="srcfill"/>`;
-    out += `<text x="${cx}" y="${cy-7}" text-anchor="middle" class="lbl">+</text>`;
-    out += `<text x="${cx}" y="${cy+16}" text-anchor="middle" class="lbl">&minus;</text>`;
-    out += `<text x="${cx-56}" y="${cy-2}" text-anchor="middle" class="lbl">${label}</text>`;
-    out += `<text x="${cx-56}" y="${cy+17}" text-anchor="middle" class="val">${value}</text>`;
-  }
-  return out;
+    if(el.isLoad){
+      return {id:el.id, type:'I', value:1, nodeA:el.n1, nodeB:el.n2};
+    }
+    return {id:el.id, type:'R', value: effectiveValue(el), nodeA:el.n1, nodeB:el.n2};
+  });
+  const res = solveMNA(branches, example.numNodes);
+  const load = example.elements.find(e=>e.isLoad);
+  return Math.abs(res.V[load.n1]-res.V[load.n2]);
 }
-/* current source: vertical circle with internal arrow */
-function iSource(cx,topY,botY,label,value,dim,opened,dir='up'){
-  const r=23, cy=(topY+botY)/2;
-  let out='';
-  const cls = dim? 'dim':'comp';
-  if(opened){
-    out += `<line x1="${cx}" y1="${topY}" x2="${cx}" y2="${cy-r-14}" class="dim"/>`;
-    out += `<text x="${cx+16}" y="${cy-r-6}" class="answer-tag">ওপেন</text>`;
-    out += `<line x1="${cx}" y1="${cy+r+14}" x2="${cx}" y2="${botY}" class="dim"/>`;
-    out += `<circle cx="${cx}" cy="${cy}" r="${r}" class="dimfill"/>`;
-    const ay1 = dir==='up'? cy+12: cy-12, ay2=dir==='up'? cy-12: cy+12;
-    out += `<path d="M${cx},${ay1} L${cx},${ay2}" class="dim"/>`;
-    out += `<text x="${cx-58}" y="${cy-2}" text-anchor="middle" class="lbl dimtext">${label}</text>`;
-    out += `<text x="${cx-58}" y="${cy+17}" text-anchor="middle" class="val dimtext">${value}</text>`;
-  } else {
-    out += `<line x1="${cx}" y1="${topY}" x2="${cx}" y2="${cy-r}" class="${cls}"/>`;
-    out += `<line x1="${cx}" y1="${cy+r}" x2="${cx}" y2="${botY}" class="${cls}"/>`;
-    out += `<circle cx="${cx}" cy="${cy}" r="${r}" class="srcfill"/>`;
-    const ay1 = dir==='up'? cy+13: cy-13, ay2=dir==='up'? cy-13: cy+13;
-    out += `<path d="M${cx},${ay1} L${cx},${ay2}" class="comp" marker-end="url(#arrowDark)"/>`;
-    out += `<text x="${cx-58}" y="${cy-2}" text-anchor="middle" class="lbl">${label}</text>`;
-    out += `<text x="${cx-58}" y="${cy+17}" text-anchor="middle" class="val">${value}</text>`;
-  }
-  return out;
+/* Live E_Th query: E_Th is *always* defined as the open-circuit voltage at
+   the load terminals, regardless of whether the load is currently
+   reconnected in the main view. So — like R_Th — this runs its own solve
+   with the load branch forced open (independent of the load's on-screen
+   state), using the live (possibly user-edited) source/resistor values. */
+function computeETh(example){
+  const branches = example.elements.map(el=>{
+    if(el.isLoad) return {id:el.id, type:'R', value:OPEN_R, nodeA:el.n1, nodeB:el.n2};
+    return {id:el.id, type:effectiveType(el), value:effectiveValue(el), nodeA:el.n1, nodeB:el.n2};
+  });
+  const res = solveMNA(branches, example.numNodes);
+  const load = example.elements.find(e=>e.isLoad);
+  return res.V[load.n1]-res.V[load.n2];
+}
+function loadCurrent(example){
+  const res = example.lastResult || solveExample(example);
+  const load = example.elements.find(e=>e.isLoad);
+  return res.currents[load.id] || 0;
 }
 
-/* ============ step data ============ */
-const steps = [];
+/* ============================================================
+   5. TOUR STEP DEFINITIONS (3 steps per example: R_Th / E_Th / Load)
+   ============================================================ */
+const STEP_LABELS = ["ধাপ ৩ — R_Th", "ধাপ ৪ — E_Th", "ধাপ ৫ — Equivalent + Load"];
 
-/* ---------- STEP 1 : CONCEPT ---------- */
-steps.push({
-  nav:"১. ধারণা",
-  title:"Thevenin's Theorem — মূল ধারণা",
-  svg:(()=>{
-    let s='';
-    // left: generic network box
-    s += `<rect x="30" y="60" width="190" height="200" rx="10" fill="#f6f8fb" stroke="#9aa6b4" stroke-width="2" stroke-dasharray="6 5"/>`;
-    s += `<text x="125" y="95" text-anchor="middle" class="lbl" font-size="14">যেকোনো Linear</text>`;
-    s += `<text x="125" y="113" text-anchor="middle" class="lbl" font-size="14">Two-Terminal</text>`;
-    s += `<text x="125" y="131" text-anchor="middle" class="lbl" font-size="14">Network</text>`;
-    // small icons inside: E source + I source + R
-    s += vSource(75,150,230,"E","",false,false).replace(/-56/g,'-34').replace('text-anchor="middle" class="lbl">E','text-anchor="middle" class="lbl" font-size="13">E');
-    s += `<circle cx="150" cy="190" r="16" class="srcfill"/><path d="M150,200 L150,180" class="comp" marker-end="url(#arrowDark)"/><text x="150" y="222" text-anchor="middle" class="lbl" font-size="13">I</text>`;
-    s += `<path d="${vResistor(195,150,70)}" class="comp"/><text x="195" y="145" text-anchor="middle" class="lbl" font-size="13">R</text>`;
-    // wires out to terminals a & b
-    s += `<path d="M220,90 L270,90" class="comp"/>`;
-    s += `<path d="M220,230 L270,230" class="comp"/>`;
-    s += nodeDot(270,90,'a',14,-8);
-    s += nodeDot(270,230,'b',14,14);
-    // RL drawn being lifted away (dashed) to show "load removed" is not relevant to the general statement -- show RL attached, still general
-    s += `<path d="${vResistor(300,90,140)}" class="comp"/>`;
-    s += `<path d="M270,90 L300,90" class="comp"/>`;
-    s += `<path d="M270,230 L300,230" class="comp"/>`;
-    s += `<text x="300" y="75" text-anchor="middle" class="lbl" font-size="13">R_L</text>`;
-    // arrow between the two halves
-    s += `<path d="M345,160 L400,160" class="comp" stroke-width="4" marker-end="url(#arrowDark)"/>`;
-    s += `<text x="372" y="145" text-anchor="middle" class="lbl" font-size="12">রূপান্তর</text>`;
-    // right: thevenin equivalent with animated loop
-    const ex=440, loopTop=90, loopBot=250;
-    s += vSource(ex,110,210,"E_Th","",false,false);
-    s += `<path d="M${ex},${110} L${ex},${loopTop}" class="flow" marker-end="url(#arrowOrange)"/>`;
-    s += `<path d="M${ex},${loopTop} L${ex+40},${loopTop}" class="flow"/>`;
-    s += `<path d="${hResistor(ex+40,loopTop,100)}" class="flow" marker-end="url(#arrowOrange)"/>`;
-    s += `<text x="${ex+90}" y="${loopTop-18}" text-anchor="middle" class="lbl" font-size="13">R_Th</text>`;
-    s += `<path d="M${ex+140},${loopTop} L${ex+190},${loopTop}" class="flow" marker-end="url(#arrowOrange)"/>`;
-    s += nodeDot(ex+190,loopTop,'a',10,-10);
-    s += `<path d="${vResistor(ex+190,loopTop,160)}" class="flow" marker-end="url(#arrowOrange)"/>`;
-    s += `<text x="${ex+228}" y="${loopTop+70}" text-anchor="middle" class="lbl" font-size="13">R_L</text>`;
-    s += nodeDot(ex+190,loopBot,'b',10,20);
-    s += `<path d="M${ex+190},${loopBot} L${ex},${loopBot}" class="flow" marker-end="url(#arrowOrange)"/>`;
-    s += `<path d="M${ex},${loopBot} L${ex},${210}" class="flow" marker-end="url(#arrowOrange)"/>`;
-    return `<svg viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
-  })(),
-  explain:`
-    <h2>১. Thevenin's Theorem — ধারণা</h2>
-    <p class="step-note">যেকোনো জটিল linear two-terminal circuit-কে একটা সহজ circuit দিয়ে replace করা যায় — একটা voltage source (E<sub>Th</sub>) আর একটা series resistor (R<sub>Th</sub>)। ডান পাশের equivalent circuit-এ লোড জোড়া থাকলে বাস্তব কারেন্ট প্রবাহিত হয়, তাই সেখানে অ্যানিমেশন দেখানো হয়েছে।</p>
+function applyTourStep(example, idx){
+  example.tourStep = idx;
+  const src = example.elements.find(e=>e.isSource);
+  const load = example.elements.find(e=>e.isLoad);
+  if(idx===0){
+    if(src) src.state = (src.kind==='V') ? 'short' : 'open';
+    if(load) load.state = 'open';
+  } else if(idx===1){
+    if(src) src.state = 'normal';
+    if(load) load.state = 'open';
+  } else {
+    if(src) src.state = 'normal';
+    if(load) load.state = 'normal';
+  }
+}
+
+/* ---- narration builders: all numbers pulled live from the solver ---- */
+function eqnBox(html){ return `<div class="eqn">${html}</div>`; }
+function boxedAnswer(html){ return `<div class="boxed-answer">${html}</div>`; }
+/* Symbolic display of a component's value for in-formula substitution: if
+   it has been toggled short/open/eliminated, show 0/∞ instead of its
+   stale stored number, so the printed arithmetic never contradicts the
+   live solver answer sitting right next to it. */
+function dispVal(el){
+  if(el.state==='short') return '0';
+  if(el.state==='open' || el.state==='eliminated') return '∞';
+  return fmt(el.value);
+}
+
+function ex1Narration(example, idx){
+  const E1=example.elements.find(e=>e.id==='E1'), R1=example.elements.find(e=>e.id==='R1'),
+        R2=example.elements.find(e=>e.id==='R2'), RL=example.elements.find(e=>e.id==='RL');
+  solveExample(example);
+  if(idx===0){
+    const rth = computeRTh(example);
+    return `<h2>Example 1 — ${STEP_LABELS[0]} (E₁ শর্ট)</h2>
+    <p class="step-note">E₁-কে short করলে R₁ আর R₂ parallel হয়ে যায় (উপরে E₁ ধূসর + "শর্ট" ট্যাগ করা, R_L "ওপেন")। কোনো সক্রিয় উৎস নেই, তাই লুপে কোনো বাস্তব কারেন্ট নেই — R_Th একটা 1A টেস্ট-কারেন্ট বসিয়ে সলভার দিয়ে মাপা হয়েছে।</p>
+    ${eqnBox(`R<sub>Th</sub> = R1 ∥ R2 = (R1×R2)/(R1+R2) = (${dispVal(R1)}×${dispVal(R2)})/(${dispVal(R1)}+${dispVal(R2)}) = ${fmt(rth)} Ω`)}
+    ${boxedAnswer(`R_Th = ${fmt(rth)} Ω`)}`;
+  }
+  if(idx===1){
+    const eth = computeETh(example);
+    return `<h2>Example 1 — ${STEP_LABELS[1]} (E₁ সক্রিয়)</h2>
+    <p class="step-note">Source ফিরিয়ে আনলে E₁, R₁, R₂ একটা সিরিজ লুপ তৈরি করে (R_L এখনও খোলা, তাই বাইরে কোনো current যায় না)। voltage-divider rule দিয়ে a টার্মিনালের ভোল্টেজ বের করা হয়েছে — লাইভ সলভ থেকে।</p>
+    ${eqnBox(`E<sub>Th</sub> = (R2/(R1+R2)) × E1 = (${dispVal(R2)}/(${dispVal(R1)}+${dispVal(R2)})) × ${dispVal(E1)} V = ${fmt(eth)} V`)}
+    ${boxedAnswer(`E_Th = ${fmt(eth)} V`)}`;
+  }
+  const rth = computeRTh(example), eth = computeETh(example), il = loadCurrent(example);
+  return `<h2>Example 1 — ${STEP_LABELS[2]}</h2>
+  <p class="step-note">R_Th সিরিজে E_Th বসিয়ে Thevenin equivalent (নিচে ফেইড-ইন হওয়া প্রতীক) আর load R_L আবার জুড়ে দেওয়া হয়েছে। সম্পূর্ণ লুপে বাস্তব কারেন্ট প্রবাহিত হচ্ছে।</p>
+  ${eqnBox(`I<sub>L</sub> = E_Th / (R_Th + R_L) = ${fmt(eth)} / (${fmt(rth)} + ${dispVal(RL)}) = ${fmt(il)} A`)}
+  ${boxedAnswer(`I_L = ${fmt(il)} A`)}`;
+}
+function ex2Narration(example, idx){
+  const I1=example.elements.find(e=>e.id==='I1'), R1=example.elements.find(e=>e.id==='R1'),
+        R2=example.elements.find(e=>e.id==='R2'), RL=example.elements.find(e=>e.id==='RL');
+  solveExample(example);
+  if(idx===0){
+    const rth = computeRTh(example);
+    return `<h2>Example 2 — ${STEP_LABELS[0]} (I ওপেন)</h2>
+    <p class="step-note">Current source I-কে open করলে সেই branch দিয়ে কোনো path থাকে না — R₁ আর R₂ সিরিজে পড়ে যায় (R_L ও "ওপেন")। R_Th একটা টেস্ট-কারেন্ট দিয়ে সলভার থেকে মাপা।</p>
+    ${eqnBox(`R<sub>Th</sub> = R1 + R2 = ${dispVal(R1)} + ${dispVal(R2)} = ${fmt(rth)} Ω`)}
+    ${boxedAnswer(`R_Th = ${fmt(rth)} Ω`)}`;
+  }
+  if(idx===1){
+    const eth = computeETh(example);
+    const i2 = (example.lastResult.currents['R2']||0);
+    return `<h2>Example 2 — ${STEP_LABELS[1]} (I সক্রিয়)</h2>
+    <p class="step-note">a-b open থাকায় R₂-এর মধ্য দিয়ে প্রায় কোনো current যায় না (I₂ ≈ ${fmt(i2,4)} A, ধূসর/স্থির দেখানো হয়েছে)। সম্পূর্ণ ${dispVal(I1)} A current R₁-এর মধ্য দিয়ে ground-এ যায় (কমলা, অ্যানিমেটেড)।</p>
+    ${eqnBox(`V2 = I2·R2 ≈ 0 V&nbsp;&nbsp;|&nbsp;&nbsp; E<sub>Th</sub> = I·R1 = ${dispVal(I1)} × ${dispVal(R1)} = ${fmt(eth)} V`)}
+    ${boxedAnswer(`E_Th = ${fmt(eth)} V`)}`;
+  }
+  const rth = computeRTh(example), eth = computeETh(example), il = loadCurrent(example);
+  return `<h2>Example 2 — ${STEP_LABELS[2]}</h2>
+  <p class="step-note">R_Th সিরিজে E_Th বসিয়ে equivalent circuit, আর load R_L=${fmt(RL.value)} Ω জুড়ে দেওয়া হয়েছে। পুরো লুপে বাস্তব কারেন্ট প্রবাহিত হচ্ছে।</p>
+  ${eqnBox(`I<sub>L</sub> = E_Th / (R_Th + R_L) = ${fmt(eth)} / (${fmt(rth)} + ${dispVal(RL)}) = ${fmt(il)} A`)}
+  ${boxedAnswer(`I_L = ${fmt(il)} A`)}`;
+}
+function ex3Narration(example, idx){
+  const R1=example.elements.find(e=>e.id==='R1'), R2=example.elements.find(e=>e.id==='R2'),
+        E1=example.elements.find(e=>e.id==='E1'), R3=example.elements.find(e=>e.id==='R3'),
+        RL=example.elements.find(e=>e.id==='RL');
+  solveExample(example);
+  if(idx===0){
+    const rth = computeRTh(example);
+    return `<h2>Example 3 — ${STEP_LABELS[0]} (E₁ শর্ট, R₃ নিষ্ক্রিয়)</h2>
+    <p class="step-note">E₁-কে short করলে ওই node সরাসরি ground-এ চলে যায় — R₃ তখন সেই short-এর সাথে parallel হয়ে পুরোপুরি শর্ট হয়ে যায় (প্রভাব নেই, এটা সলভার থেকেই এমার্জ করে, হার্ড-কোড করা নয়)। তখন a টার্মিনাল থেকে R₁ ও R₂ দুটোই ground-এর সাথে parallel।</p>
+    ${eqnBox(`R<sub>Th</sub> = R1 ∥ R2 = (${dispVal(R1)}×${dispVal(R2)})/(${dispVal(R1)}+${dispVal(R2)}) = ${fmt(rth)} Ω`)}
+    ${boxedAnswer(`R_Th = ${fmt(rth)} Ω`)}`;
+  }
+  if(idx===1){
+    const eth = computeETh(example);
+    const i = (example.lastResult.currents['R1']||0);
+    return `<h2>Example 3 — ${STEP_LABELS[1]} (E₁ সক্রিয়)</h2>
+    <p class="step-note">a-b open থাকায় (R₄ সরানো) a দিয়ে বাইরে কোনো current যায় না, তাই R₁ ও R₂-এর মধ্য দিয়ে একই current সিরিজে বয়, যা E₁ থেকে আসে। R₃ একটা স্বাধীন branch — এই হিসাবে অপ্রাসঙ্গিক (ধূসর)।</p>
+    ${eqnBox(`I = E1/(R1+R2) = ${dispVal(E1)}/(${dispVal(R1)}+${dispVal(R2)}) = ${fmt(i)} A&nbsp;&nbsp;|&nbsp;&nbsp; E<sub>Th</sub> = I×R1 = ${fmt(eth)} V`)}
+    ${boxedAnswer(`E_Th = ${fmt(eth)} V`)}`;
+  }
+  const rth = computeRTh(example), eth = computeETh(example), il = loadCurrent(example);
+  return `<h2>Example 3 — ${STEP_LABELS[2]}</h2>
+  <p class="step-note">R_Th সিরিজে E_Th বসিয়ে equivalent circuit, আর load R₄=${fmt(RL.value)} Ω জুড়ে দেওয়া হয়েছে।</p>
+  ${eqnBox(`I<sub>L</sub> = E_Th / (R_Th + R_L) = ${fmt(eth)} / (${fmt(rth)} + ${dispVal(RL)}) = ${fmt(il)} A`)}
+  ${boxedAnswer(`I_L = ${fmt(il)} A`)}`;
+}
+
+/* ============================================================
+   6. SVG BUILD + UPDATE ENGINE
+   ============================================================ */
+const svgNS = 'http://www.w3.org/2000/svg';
+function se(tag, attrs={}, parent=null){
+  const el = document.createElementNS(svgNS, tag);
+  Object.entries(attrs).forEach(([k,v])=> el.setAttribute(k, v));
+  if(parent) parent.appendChild(el);
+  return el;
+}
+
+function elementGeom(el){
+  const a1=el.anchor1, a2=el.anchor2, off=el.offset;
+  if(el.orientation==='v'){
+    const cx = a1.x + off.x;
+    const cy = (a1.y+a2.y)/2 + off.y;
+    const half = el.len/2;
+    return { t1:{x:cx,y:cy-half}, t2:{x:cx,y:cy+half}, cx, cy, isV:true };
+  } else {
+    const cy = a1.y + off.y;
+    const cx = (a1.x+a2.x)/2 + off.x;
+    const half = el.len/2;
+    return { t1:{x:cx-half,y:cy}, t2:{x:cx+half,y:cy}, cx, cy, isV:false };
+  }
+}
+
+function buildElementDOM(el, layer){
+  const g = se('g', {class:'elgroup', 'data-id':el.id}, layer);
+  const leadA = se('line', {class:'leadwire'}, g);
+  const leadB = se('line', {class:'leadwire'}, g);
+  const capA = se('circle', {class:'opencap', r:5, opacity:0}, g);
+  const capB = se('circle', {class:'opencap', r:5, opacity:0}, g);
+
+  const symNormal = se('g', {class:'symgroup symNormal'}, g);
+  let bodyPath=null, circ=null, plusT=null, minusT=null, arrowP=null;
+  if(el.kind==='R'){
+    bodyPath = se('path', {class:'comp'}, symNormal);
+  } else {
+    circ = se('circle', {class:'srcfill', r:23}, symNormal);
+    if(el.kind==='V'){
+      plusT = se('text', {class:'lbl', 'text-anchor':'middle'}, symNormal); plusT.textContent='+';
+      minusT = se('text', {class:'lbl', 'text-anchor':'middle'}, symNormal); minusT.textContent='−';
+    } else {
+      arrowP = se('path', {class:'comp', 'marker-end':`url(#${markerIdFor('#1b2430')})`}, symNormal);
+    }
+  }
+
+  const symShort = se('g', {class:'symgroup symShort', opacity:0}, g);
+  const bridge = se('path', {class:'bridge'}, symShort);
+  const shortTag = se('text', {class:'tag'}, symShort); shortTag.textContent='শর্ট';
+
+  const symOpen = se('g', {class:'symgroup symOpen', opacity:0}, g);
+  const openTag = se('text', {class:'tag'}, symOpen);
+
+  const labelText = se('text', {class:'lbl'}, g);
+  const valueText = se('text', {class:'val'}, g);
+  const infoText = se('text', {class:'val'}, g);
+  const selring = se('circle', {class:'selring', r:34}, g);
+  const hit = se('rect', {class:'hitarea'}, g);
+
+  return {el, g, leadA, leadB, capA, capB, symNormal, bodyPath, circ, plusT, minusT, arrowP,
+          symShort, bridge, shortTag, symOpen, openTag, labelText, valueText, infoText, selring, hit};
+}
+
+function positionElementDOM(ref){
+  const el = ref.el;
+  const geom = elementGeom(el);
+  const {t1,t2,cx,cy} = geom;
+
+  ref.leadA.setAttribute('x1', el.anchor1.x); ref.leadA.setAttribute('y1', el.anchor1.y);
+  ref.leadA.setAttribute('x2', t1.x); ref.leadA.setAttribute('y2', t1.y);
+  ref.leadB.setAttribute('x1', t2.x); ref.leadB.setAttribute('y1', t2.y);
+  ref.leadB.setAttribute('x2', el.anchor2.x); ref.leadB.setAttribute('y2', el.anchor2.y);
+
+  const gappy = (el.state==='open' || el.state==='eliminated');
+  if(gappy){
+    const shrink = (p1,p2,amt)=>{
+      const dx=p2.x-p1.x, dy=p2.y-p1.y, len=Math.hypot(dx,dy)||1;
+      return {x:p2.x-dx/len*amt, y:p2.y-dy/len*amt};
+    };
+    const sa = shrink(el.anchor1, t1, 16);
+    const sb = shrink(el.anchor2, t2, 16);
+    ref.leadA.setAttribute('x2', sa.x); ref.leadA.setAttribute('y2', sa.y);
+    ref.leadB.setAttribute('x1', sb.x); ref.leadB.setAttribute('y1', sb.y);
+    ref.capA.setAttribute('cx', sa.x); ref.capA.setAttribute('cy', sa.y); ref.capA.setAttribute('opacity', 1);
+    ref.capB.setAttribute('cx', sb.x); ref.capB.setAttribute('cy', sb.y); ref.capB.setAttribute('opacity', 1);
+  } else {
+    ref.capA.setAttribute('opacity', 0);
+    ref.capB.setAttribute('opacity', 0);
+  }
+
+  if(el.kind==='R'){
+    const d = geom.isV ? vResistor(t1.x, t1.y, el.len) : hResistor(t1.x, t1.y, el.len);
+    ref.bodyPath.setAttribute('d', d);
+  } else {
+    ref.circ.setAttribute('cx', cx); ref.circ.setAttribute('cy', cy);
+    if(el.kind==='V'){
+      if(geom.isV){
+        ref.plusT.setAttribute('x',cx); ref.plusT.setAttribute('y', cy-7);
+        ref.minusT.setAttribute('x',cx); ref.minusT.setAttribute('y', cy+16);
+      } else {
+        ref.plusT.setAttribute('x',cx-9); ref.plusT.setAttribute('y', cy+5);
+        ref.minusT.setAttribute('x',cx+9); ref.minusT.setAttribute('y', cy+5);
+      }
+    } else {
+      const ay1 = geom.isV? cy+12 : cy, ax1 = geom.isV? cx : cx-12;
+      const ay2 = geom.isV? cy-12 : cy, ax2 = geom.isV? cx : cx+12;
+      ref.arrowP.setAttribute('d', `M${ax1},${ay1} L${ax2},${ay2}`);
+    }
+  }
+
+  // short bridge: short straight path right next to the component, between t1,t2
+  const off = geom.isV ? 30 : 0, offY = geom.isV? 0:30;
+  ref.bridge.setAttribute('d', `M${t1.x+off},${t1.y+offY} L${t2.x+off},${t2.y+offY}`);
+  ref.shortTag.setAttribute('x', t1.x+off+8); ref.shortTag.setAttribute('y', (t1.y+t2.y)/2 + offY);
+
+  ref.openTag.setAttribute('x', cx + (geom.isV? 30:0));
+  ref.openTag.setAttribute('y', cy + (geom.isV? 0:-22));
+  ref.openTag.textContent = (el.state==='eliminated') ? 'বাদ' : 'ওপেন';
+
+  // label / value text placed to a fixed side based on authored orientation
+  if(geom.isV){
+    ref.labelText.setAttribute('x', cx-46); ref.labelText.setAttribute('y', cy-2); ref.labelText.setAttribute('text-anchor','middle');
+    ref.valueText.setAttribute('x', cx-46); ref.valueText.setAttribute('y', cy+17); ref.valueText.setAttribute('text-anchor','middle');
+    ref.infoText.setAttribute('x', cx+46); ref.infoText.setAttribute('y', cy+5); ref.infoText.setAttribute('text-anchor','middle');
+  } else {
+    ref.labelText.setAttribute('x', cx); ref.labelText.setAttribute('y', cy-18); ref.labelText.setAttribute('text-anchor','middle');
+    ref.valueText.setAttribute('x', cx); ref.valueText.setAttribute('y', cy+30); ref.valueText.setAttribute('text-anchor','middle');
+    ref.infoText.setAttribute('x', cx); ref.infoText.setAttribute('y', cy+44); ref.infoText.setAttribute('text-anchor','middle');
+  }
+
+  ref.selring.setAttribute('cx', cx); ref.selring.setAttribute('cy', cy);
+
+  const hw = geom.isV? 56 : el.len+20, hh = geom.isV? el.len+20 : 56;
+  ref.hit.setAttribute('x', cx-hw/2); ref.hit.setAttribute('y', cy-hh/2);
+  ref.hit.setAttribute('width', hw); ref.hit.setAttribute('height', hh);
+}
+
+function updateElementVisual(ref, current, isSelected){
+  const el = ref.el;
+  const state = el.state;
+  const flowing = Math.abs(current) > EPS && state!=='open' && state!=='eliminated';
+  const grey = '#9aa0a6';
+  const color = flowing ? el.color : grey;
+  const rev = current < 0;
+
+  [ref.leadA, ref.leadB].forEach(line=>{
+    line.classList.toggle('flow', flowing);
+    line.classList.toggle('zero', !flowing);
+    line.classList.toggle('rev', rev);
+    line.classList.toggle('gapped', state==='open'||state==='eliminated');
+    line.setAttribute('stroke', color);
+  });
+  // arrowheads: put marker-end on whichever lead points toward the flow direction
+  ref.leadA.removeAttribute('marker-end'); ref.leadA.removeAttribute('marker-start');
+  ref.leadB.removeAttribute('marker-end'); ref.leadB.removeAttribute('marker-start');
+  if(flowing){
+    const mk = `url(#${markerIdFor(color)})`;
+    if(!rev) ref.leadB.setAttribute('marker-end', mk);
+    else ref.leadA.setAttribute('marker-start', mk);
+  }
+
+  const showNormal = (state==='normal') ? 1 : 0.3;
+  const showNormalFinal = (state==='eliminated') ? 0 : showNormal;
+  ref.symNormal.setAttribute('opacity', showNormalFinal);
+  ref.symShort.setAttribute('opacity', state==='short' ? 1 : 0);
+  ref.symOpen.setAttribute('opacity', (state==='open'||state==='eliminated') ? 1 : 0);
+  if(ref.bodyPath) ref.bodyPath.setAttribute('stroke', state==='normal' ? '#1b2430' : grey);
+  if(ref.circ) ref.circ.setAttribute('stroke', state==='normal' ? '#1b2430' : grey);
+  if(ref.arrowP) ref.arrowP.setAttribute('stroke', state==='normal' ? '#1b2430' : grey);
+
+  ref.labelText.textContent = el.label;
+  ref.valueText.textContent = fmt(el.value) + ' ' + el.unit;
+  // when short/open/eliminated the tag already communicates state — avoid
+  // stacking a second overlapping text label on top of it.
+  let info = '';
+  if(state==='normal') info = flowing ? `I=${fmt(current)}A` : 'I≈0';
+  ref.infoText.textContent = info;
+
+  ref.selring.setAttribute('opacity', isSelected ? 1 : 0);
+  ref.g.style.opacity = '';
+}
+
+/* ============================================================
+   7. STATIC SCAFFOLDING (ground rail, bus wires, node dots, defs)
+   ============================================================ */
+function buildStaticSVG(example){
+  let s='';
+  const gr = example.groundRail;
+  s += `<path d="M${gr.x1},${gr.y} L${gr.x2},${gr.y}" class="buswire"/>`;
+  s += groundSymbol(gr.glyphX, gr.y);
+  s += `<text x="${gr.bLabelX}" y="${gr.y+34}" class="term-lbl" text-anchor="middle" font-size="13">b (ground)</text>`;
+  (example.busWires||[]).forEach(w=>{
+    s += `<path d="M${w.x1},${w.y1} L${w.x2},${w.y2}" class="buswire"/>`;
+  });
+  (example.nodeDots||[]).forEach(nd=>{
+    s += `<circle cx="${nd.x}" cy="${nd.y}" r="4.5" class="node-dot"/>`;
+    if(nd.label) s += `<text x="${nd.x+12}" y="${nd.y-10}" class="term-lbl">${nd.label}</text>`;
+  });
+  return s;
+}
+
+/* Equivalent-circuit overlay: a small fading-in E_Th+R_Th symbol drawn in
+   a reserved strip under the main network, shown only on tour step index 2. */
+function buildOverlaySVG(){
+  return `
+    <g class="overlayGroup" id="overlayGroup">
+      <text x="30" y="358" class="lbl" font-size="13">⇄ Thevenin Equivalent:</text>
+      <line x1="200" y1="340" x2="200" y2="358" class="comp"/>
+      <circle cx="200" cy="378" r="20" class="srcfill"/>
+      <text x="200" y="373" text-anchor="middle" class="lbl" font-size="12">+</text>
+      <text x="200" y="390" text-anchor="middle" class="lbl" font-size="12">&minus;</text>
+      <text x="150" y="382" text-anchor="middle" class="val" id="ovEthLabel">E_Th</text>
+      <line x1="200" y1="398" x2="200" y2="412" class="comp"/>
+      <path d="${hResistor(230,412,90)}" class="comp" transform="rotate(90 200 412)"/>
+      <line x1="200" y1="412" x2="200" y2="420" class="comp"/>
+      <text x="252" y="416" class="val" id="ovRthLabel">R_Th</text>
+      <line x1="200" y1="420" x2="340" y2="420" class="comp"/>
+      <line x1="340" y1="420" x2="340" y2="398" class="comp"/>
+      <text x="356" y="412" class="term-lbl" font-size="13">a</text>
+      <circle cx="340" cy="398" r="4" class="node-dot"/>
+      <text x="200" y="433" text-anchor="middle" class="val" id="ovNote" font-size="11.5"></text>
+    </g>`;
+}
+
+/* ============================================================
+   8. EXAMPLE RUNTIME — build DOM once, then only mutate
+   ============================================================ */
+let dragState = null;
+let selectedId = null;
+let hoverId = null;
+let currentExample = null;
+let currentSVG = null;
+let elementRefs = {};
+
+function buildExampleView(example){
+  currentExample = example;
+  elementRefs = {};
+  selectedId = null; hoverId = null;
+  hidePopover();
+
+  const wrap = document.getElementById('circuitWrap');
+  wrap.innerHTML = '';
+  const svg = se('svg', {viewBox:'0 0 700 450', xmlns:svgNS});
+  svg.innerHTML = buildStaticSVG(example) + buildOverlaySVG();
+  const elLayer = se('g', {class:'elements-layer'});
+  svg.appendChild(elLayer);
+  wrap.appendChild(svg);
+  currentSVG = svg;
+
+  example.elements.forEach(el=>{
+    const ref = buildElementDOM(el, elLayer);
+    elementRefs[el.id] = ref;
+    attachInteraction(ref, svg);
+  });
+
+  applyTourStep(example, example.tourStep);
+  renderExample();
+}
+
+function dimmedIdsFor(example){
+  if(example.tourStep!==2) return new Set();
+  const load = example.elements.find(e=>e.isLoad);
+  return new Set(example.elements.filter(e=>e!==load).map(e=>e.id));
+}
+
+function renderExample(){
+  const example = currentExample;
+  if(!example) return;
+  const res = solveExample(example);
+  const dimmed = dimmedIdsFor(example);
+
+  example.elements.forEach(el=>{
+    const ref = elementRefs[el.id];
+    positionElementDOM(ref);
+    const current = res.currents[el.id] || 0;
+    updateElementVisual(ref, current, el.id===selectedId);
+    ref.g.classList.toggle('dimmed', dimmed.has(el.id));
+  });
+
+  // overlay
+  const ov = document.getElementById('overlayGroup');
+  if(ov){
+    ov.classList.toggle('overlayGroup', true);
+    ov.style.opacity = (example.tourStep===2) ? '1' : '0';
+    if(example.tourStep===2){
+      const rth = computeRTh(example), eth = computeETh(example);
+      const el1 = document.getElementById('ovEthLabel'); if(el1) el1.textContent = `E_Th=${fmt(eth)}V`;
+      const el2 = document.getElementById('ovRthLabel'); if(el2) el2.textContent = `R_Th=${fmt(rth)}Ω`;
+      const el3 = document.getElementById('ovNote'); if(el3) el3.textContent = `I_L = ${fmt(eth)}/(${fmt(rth)}+R_L) = ${fmt(loadCurrent(example))} A`;
+    }
+  }
+
+  document.getElementById('circuitTitle').textContent = example.title;
+  renderNav(example);
+  renderNarration(example);
+  renderReadout();
+}
+
+/* ============================================================
+   9. INTERACTION: drag, click-to-select, popover, hover readout
+   ============================================================ */
+function svgPoint(svg, clientX, clientY){
+  const rect = svg.getBoundingClientRect();
+  const vb = svg.viewBox.baseVal;
+  const scaleX = vb.width/rect.width, scaleY = vb.height/rect.height;
+  return {x:(clientX-rect.left)*scaleX+vb.x, y:(clientY-rect.top)*scaleY+vb.y};
+}
+
+function attachInteraction(ref, svg){
+  const el = ref.el;
+  let startPt=null, startOffset=null, moved=false;
+
+  ref.hit.addEventListener('pointerdown', (ev)=>{
+    ev.preventDefault();
+    startPt = svgPoint(svg, ev.clientX, ev.clientY);
+    startOffset = {x:el.offset.x, y:el.offset.y};
+    moved = false;
+    dragState = {id:el.id};
+    ref.hit.setPointerCapture(ev.pointerId);
+  });
+  ref.hit.addEventListener('pointermove', (ev)=>{
+    if(!dragState || dragState.id!==el.id || !startPt) return;
+    const p = svgPoint(svg, ev.clientX, ev.clientY);
+    const dx = p.x-startPt.x, dy = p.y-startPt.y;
+    if(Math.hypot(dx,dy) > 3) moved = true;
+    if(moved){
+      el.offset.x = startOffset.x + dx;
+      el.offset.y = startOffset.y + dy;
+      positionElementDOM(ref);
+    }
+  });
+  ref.hit.addEventListener('pointerup', (ev)=>{
+    dragState = null;
+    if(!moved){
+      selectedId = el.id;
+      openPopover(el, ev.clientX, ev.clientY);
+      renderExample();
+    } else {
+      renderExample();
+    }
+    startPt=null;
+  });
+  ref.hit.addEventListener('pointerenter', ()=>{ hoverId = el.id; renderReadout(); });
+  ref.hit.addEventListener('pointerleave', ()=>{ hoverId = null; renderReadout(); });
+}
+
+function renderReadout(){
+  const box = document.getElementById('readoutPanel');
+  const example = currentExample;
+  if(!example){ box.textContent='—'; return; }
+  const id = hoverId || selectedId;
+  if(!id){ box.textContent = 'কোনো branch নির্বাচিত নয় — hover/click করুন কারেন্ট, ভোল্টেজ ও পাওয়ার দেখতে।'; return; }
+  const el = example.elements.find(e=>e.id===id);
+  const res = example.lastResult || solveExample(example);
+  const i = res.currents[id] || 0;
+  const v = res.V[el.n1]-res.V[el.n2];
+  const p = v*i;
+  box.innerHTML = `<span class="rname">${el.label}</span>
+    <span><b>I</b> = ${fmt(i)} A</span>
+    <span><b>V</b> = ${fmt(v)} V</span>
+    <span><b>P</b> = ${fmt(p)} W</span>
+    <span>অবস্থা: ${stateLabel(el.state)}</span>`;
+}
+function stateLabel(s){
+  return {normal:'স্বাভাবিক', short:'শর্ট', open:'ওপেন', eliminated:'বাদ'}[s] || s;
+}
+
+/* ---- popover ---- */
+function hidePopover(){
+  document.getElementById('popover').classList.remove('show');
+}
+function openPopover(el, clientX, clientY){
+  const pop = document.getElementById('popover');
+  document.getElementById('popTitle').textContent = `${el.label} (${el.unit})`;
+  document.getElementById('popState').textContent = 'বর্তমান অবস্থা: ' + stateLabel(el.state);
+  document.getElementById('popValue').value = el.value;
+  document.getElementById('popErr').style.display = 'none';
+  document.getElementById('popRestore').style.display = (el.state==='normal') ? 'none' : 'inline-block';
+  pop.dataset.id = el.id;
+  const x = Math.min(clientX+10, window.innerWidth-250);
+  const y = Math.min(clientY+10, window.innerHeight-260);
+  pop.style.left = x+'px'; pop.style.top = y+'px';
+  pop.classList.add('show');
+}
+document.getElementById('popClose').addEventListener('click', ()=>{ hidePopover(); });
+document.getElementById('popApply').addEventListener('click', ()=>{
+  const id = document.getElementById('popover').dataset.id;
+  const el = currentExample.elements.find(e=>e.id===id);
+  const raw = document.getElementById('popValue').value;
+  const num = parseFloat(raw);
+  const err = document.getElementById('popErr');
+  if(!isFinite(num) || num<=0){ err.style.display='block'; return; }
+  err.style.display='none';
+  el.value = num;
+  renderExample();
+  openPopover(el, parseInt(document.getElementById('popover').style.left), parseInt(document.getElementById('popover').style.top));
+});
+function setState(newState){
+  const id = document.getElementById('popover').dataset.id;
+  const el = currentExample.elements.find(e=>e.id===id);
+  el.state = newState;
+  renderExample();
+  openPopover(el, parseInt(document.getElementById('popover').style.left), parseInt(document.getElementById('popover').style.top));
+}
+document.getElementById('popShort').addEventListener('click', ()=> setState('short'));
+document.getElementById('popOpen').addEventListener('click', ()=> setState('open'));
+document.getElementById('popElim').addEventListener('click', ()=> setState('eliminated'));
+document.getElementById('popRestore').addEventListener('click', ()=> setState('normal'));
+
+/* click elsewhere closes popover */
+document.addEventListener('pointerdown', (ev)=>{
+  const pop = document.getElementById('popover');
+  if(!pop.classList.contains('show')) return;
+  if(pop.contains(ev.target)) return;
+  if(ev.target.closest && ev.target.closest('.hitarea')) return;
+  hidePopover();
+});
+
+/* ============================================================
+   10. NARRATION + TOUR NAV RENDER
+   ============================================================ */
+function renderNarration(example){
+  const panel = document.getElementById('explainPanel');
+  panel.innerHTML = example.narration(example, example.tourStep);
+}
+function renderNav(example){
+  const nav = document.getElementById('stepNav');
+  nav.innerHTML='';
+  STEP_LABELS.forEach((lab,i)=>{
+    const b = document.createElement('button');
+    b.textContent = lab;
+    b.classList.toggle('active', i===example.tourStep);
+    b.addEventListener('click', ()=>{ applyTourStep(example,i); renderExample(); });
+    nav.appendChild(b);
+  });
+  document.getElementById('prevBtn').disabled = example.tourStep===0;
+  document.getElementById('nextBtn').disabled = example.tourStep===STEP_LABELS.length-1;
+  document.getElementById('progressLabel').textContent = `ধাপ ${example.tourStep+1} / ${STEP_LABELS.length}`;
+}
+document.getElementById('prevBtn').addEventListener('click', ()=>{
+  if(currentExample.tourStep>0){ applyTourStep(currentExample, currentExample.tourStep-1); renderExample(); }
+});
+document.getElementById('nextBtn').addEventListener('click', ()=>{
+  if(currentExample.tourStep<STEP_LABELS.length-1){ applyTourStep(currentExample, currentExample.tourStep+1); renderExample(); }
+});
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  if(!currentExample) return;
+  const key = currentExample.key;
+  const step = currentExample.tourStep;
+  const fresh = (key==='ex1')?buildEx1():(key==='ex2')?buildEx2():buildEx3();
+  buildExampleView(fresh);
+  applyTourStep(currentExample, step);
+  renderExample();
+});
+
+/* ============================================================
+   11. CONCEPT TAB (static, no solver)
+   ============================================================ */
+function renderConcept(){
+  currentExample = null;
+  document.getElementById('circuitTitle').textContent = 'ধারণা: Thevenin\'s Theorem';
+  document.getElementById('resetBtn').style.visibility = 'hidden';
+  const wrap = document.getElementById('circuitWrap');
+  let s='';
+  s += `<rect x="30" y="60" width="190" height="200" rx="10" fill="#f6f8fb" stroke="#9aa6b4" stroke-width="2" stroke-dasharray="6 5"/>`;
+  s += `<text x="125" y="95" text-anchor="middle" class="lbl" font-size="14">যেকোনো Linear</text>`;
+  s += `<text x="125" y="113" text-anchor="middle" class="lbl" font-size="14">Two-Terminal</text>`;
+  s += `<text x="125" y="131" text-anchor="middle" class="lbl" font-size="14">Network</text>`;
+  s += `<circle cx="80" cy="190" r="16" class="srcfill"/><text x="80" y="195" text-anchor="middle" class="lbl" font-size="13">E</text>`;
+  s += `<circle cx="150" cy="190" r="16" class="srcfill"/><path d="M150,200 L150,180" class="comp" marker-end="url(#${markerIdFor('#1b2430')})"/><text x="150" y="222" text-anchor="middle" class="lbl" font-size="13">I</text>`;
+  s += `<path d="${vResistor(195,150,70)}" class="comp"/><text x="195" y="145" text-anchor="middle" class="lbl" font-size="13">R</text>`;
+  s += `<path d="M220,90 L270,90" class="comp"/>`;
+  s += `<path d="M220,230 L270,230" class="comp"/>`;
+  s += `<circle cx="270" cy="90" r="4.5" class="node-dot"/><text x="284" y="84" class="term-lbl">a</text>`;
+  s += `<circle cx="270" cy="230" r="4.5" class="node-dot"/><text x="284" y="244" class="term-lbl">b</text>`;
+  s += `<path d="${vResistor(300,90,140)}" class="comp"/>`;
+  s += `<path d="M270,90 L300,90" class="comp"/>`;
+  s += `<path d="M270,230 L300,230" class="comp"/>`;
+  s += `<text x="300" y="75" text-anchor="middle" class="lbl" font-size="13">R_L</text>`;
+  s += `<path d="M345,160 L400,160" class="comp" stroke-width="4" marker-end="url(#${markerIdFor('#1b2430')})"/>`;
+  s += `<text x="372" y="145" text-anchor="middle" class="lbl" font-size="12">রূপান্তর</text>`;
+  const ex=440, loopTop=90, loopBot=250;
+  s += `<line x1="${ex}" y1="110" x2="${ex}" y2="${loopTop}" class="comp" stroke="${PALETTE[0]}" marker-end="url(#${markerIdFor(PALETTE[0])})"/>`;
+  s += `<circle cx="${ex}" cy="160" r="23" class="srcfill"/><text x="${ex}" y="153" text-anchor="middle" class="lbl" font-size="12">+</text><text x="${ex}" y="176" text-anchor="middle" class="lbl" font-size="12">&minus;</text>`;
+  s += `<text x="${ex-56}" y="160" text-anchor="middle" class="lbl" font-size="12">E_Th</text>`;
+  s += `<line x1="${ex}" y1="183" x2="${ex}" y2="210" class="comp" stroke="${PALETTE[0]}"/>`;
+  s += `<path d="M${ex},${loopTop} L${ex+40},${loopTop}" class="comp" stroke="${PALETTE[0]}"/>`;
+  s += `<path d="${hResistor(ex+40,loopTop,100)}" class="comp" stroke="${PALETTE[0]}"/>`;
+  s += `<text x="${ex+90}" y="${loopTop-18}" text-anchor="middle" class="lbl" font-size="13">R_Th</text>`;
+  s += `<path d="M${ex+140},${loopTop} L${ex+190},${loopTop}" class="comp" stroke="${PALETTE[0]}" marker-end="url(#${markerIdFor(PALETTE[0])})"/>`;
+  s += `<circle cx="${ex+190}" cy="${loopTop}" r="4.5" class="node-dot"/><text x="${ex+204}" y="${loopTop-6}" class="term-lbl">a</text>`;
+  s += `<path d="${vResistor(ex+190,loopTop,160)}" class="comp" stroke="${PALETTE[0]}" marker-end="url(#${markerIdFor(PALETTE[0])})"/>`;
+  s += `<text x="${ex+228}" y="${loopTop+70}" text-anchor="middle" class="lbl" font-size="13">R_L</text>`;
+  s += `<circle cx="${ex+190}" cy="${loopBot}" r="4.5" class="node-dot"/><text x="${ex+204}" y="${loopBot+18}" class="term-lbl">b</text>`;
+  s += `<path d="M${ex+190},${loopBot} L${ex},${loopBot}" class="comp" stroke="${PALETTE[0]}" marker-end="url(#${markerIdFor(PALETTE[0])})"/>`;
+  s += `<path d="M${ex},${loopBot} L${ex},210" class="comp" stroke="${PALETTE[0]}" marker-end="url(#${markerIdFor(PALETTE[0])})"/>`;
+  wrap.innerHTML = `<svg viewBox="0 0 680 290" xmlns="${svgNS}">${s}</svg>`;
+
+  document.getElementById('readoutPanel').textContent = 'এই স্ক্রিনে কোনো সলভার নেই — এটা শুধু সাধারণ ধারণা দেখানোর জন্য। Example 1/2/3 এ যান ইন্টারেক্টিভ সার্কিট দেখতে।';
+  document.getElementById('stepNav').innerHTML='';
+  document.getElementById('prevBtn').disabled = true;
+  document.getElementById('nextBtn').disabled = true;
+  document.getElementById('progressLabel').textContent = 'ধাপ ১ / ১';
+  document.getElementById('explainPanel').innerHTML = `
+    <h2>ধারণা: Thevenin's Theorem</h2>
+    <p class="step-note">যেকোনো জটিল linear two-terminal circuit-কে একটা সহজ circuit দিয়ে replace করা যায় — একটা voltage source (E<sub>Th</sub>) আর একটা series resistor (R<sub>Th</sub>)।</p>
     <div class="eqn">
       E<sub>Th</sub> = a-b টার্মিনালের মাঝের <b>open-circuit voltage</b><br>
       R<sub>Th</sub> = সব independent source বন্ধ করে (voltage source short, current source open) terminal দুটো থেকে দেখা <b>equivalent resistance</b>
     </div>
-    <div class="eqn">
-      I<sub>L</sub> = E<sub>Th</sub> / (R<sub>Th</sub> + R<sub>L</sub>)
-    </div>
+    <div class="eqn">I<sub>L</sub> = E<sub>Th</sub> / (R<sub>Th</sub> + R<sub>L</sub>)</div>
     <div class="boxed-answer">পাঁচটা ধাপ: (১) Load সরাও (২) a,b চিহ্নিত করো (৩) R_Th বের করো (৪) E_Th বের করো (৫) Equivalent বসিয়ে I_L বের করো</div>
-    <p class="small-label">পরের ৯টা ধাপে তিনটা উদাহরণের মধ্য দিয়ে এই পাঁচটা ধাপ বাস্তব সংখ্যা দিয়ে দেখানো হয়েছে।</p>
-  `
-});
-
-/* ---------- EXAMPLE 1 ---------- */
-/* Step 3 (R_Th) : E1 shorted, R1 || R2 */
-steps.push({
-  nav:"২. Ex1: R_Th",
-  title:"Example 1 — Step 3: R_Th (E₁ শর্ট)",
-  svg:(()=>{
-    let s='';
-    const aX=380, aY=70, gY=250;
-    s += nodeDot(aX,aY,'a',14,-8);
-    // R1 branch: a -> left -> down to shorted E1 -> ground
-    s += `<path d="M${aX},${aY} L260,${aY}" class="comp"/>`;
-    s += `<path d="${hResistor(150,aY,110)}" class="comp"/>`;
-    s += `<text x="205" y="${aY-18}" class="lbl" text-anchor="middle">R1</text>`;
-    s += `<text x="205" y="${aY+28}" class="val" text-anchor="middle">3 Ω</text>`;
-    s += `<path d="M150,${aY} L150,138" class="comp"/>`;
-    s += vSource(150,138,222,"E1","9V",true,true);
-    s += `<path d="M150,222 L150,${gY}" class="comp"/>`;
-    // R2 branch: straight vertical under a
-    s += `<path d="${vResistor(aX,aY,gY-aY)}" class="comp"/>`;
-    s += `<text x="${aX+34}" y="${(aY+gY)/2}" class="lbl">R2</text>`;
-    s += `<text x="${aX+34}" y="${(aY+gY)/2+20}" class="val">6 Ω</text>`;
-    // ground rail
-    s += `<path d="M120,${gY} L480,${gY}" class="comp"/>`;
-    s += groundSymbol(300,gY);
-    s += `<text x="300" y="${gY+34}" class="lbl" text-anchor="middle" font-size="13">b (ground)</text>`;
-    // open RL stub at a
-    s += openStub(aX,aY,560,aY,'R_L অপসারিত');
-    s += `<text x="${aX}" y="300" text-anchor="middle" class="answer-tag" font-size="18">R_Th = R1 ∥ R2 = 2 Ω</text>`;
-    return `<svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
-  })(),
-  explain:`
-    <h2>২. Example 1 — Step 3 (R<sub>Th</sub>)</h2>
-    <p class="step-note">E<sub>1</sub>-কে short করলে R<sub>1</sub> আর R<sub>2</sub> parallel হয়ে যায় (উপরের ছবিতে E1 ধূসর করে "শর্ট" দেখানো হয়েছে, এবং পাশে bridging wire আঁকা হয়েছে)। এই ধাপে কোনো বাস্তব excitation নেই, তাই কোনো কারেন্ট অ্যানিমেট করা হয়নি — শুধু resistor network স্থিরভাবে দেখানো হয়েছে।</p>
-    <div class="eqn">
-      R<sub>Th</sub> = R1 ∥ R2 = (R1 × R2)/(R1+R2) = (3 × 6)/(3+6) = 18/9 = 2 Ω
-    </div>
-    <div class="boxed-answer">R_Th = 2 Ω</div>
-  `
-});
-
-/* Step 4 (E_Th): voltage divider */
-steps.push({
-  nav:"৩. Ex1: E_Th",
-  title:"Example 1 — Step 4: E_Th (E₁ সক্রিয়)",
-  svg:(()=>{
-    let s='';
-    const aX=380, aY=70, gY=250;
-    s += nodeDot(aX,aY,'a',14,-8);
-    s += `<path d="M${aX},${aY} L260,${aY}" class="flow" marker-end="url(#arrowOrange)"/>`;
-    s += `<path d="${hResistor(150,aY,110)}" class="flow" marker-end="url(#arrowOrange)"/>`;
-    s += `<text x="205" y="${aY-18}" class="lbl" text-anchor="middle">R1</text>`;
-    s += `<text x="205" y="${aY+28}" class="val" text-anchor="middle">3 Ω</text>`;
-    s += `<path d="M150,${aY} L150,138" class="flow" marker-end="url(#arrowOrange)"/>`;
-    s += vSource(150,138,222,"E1","9V",false,false);
-    s += `<path d="M150,222 L150,${gY}" class="flow" marker-end="url(#arrowOrange)"/>`;
-    s += `<path d="${vResistor(aX,aY,gY-aY)}" class="flow" marker-end="url(#arrowOrange)"/>`;
-    s += `<text x="${aX+34}" y="${(aY+gY)/2}" class="lbl">R2</text>`;
-    s += `<text x="${aX+34}" y="${(aY+gY)/2+20}" class="val">6 Ω</text>`;
-    s += `<path d="M120,${gY} L480,${gY}" class="flow" marker-end="url(#arrowOrange)"/>`;
-    s += groundSymbol(300,gY);
-    s += `<text x="300" y="${gY+34}" class="lbl" text-anchor="middle" font-size="13">b (ground)</text>`;
-    s += openStub(aX,aY,560,aY,'I=0 (R_L অপসারিত)');
-    s += `<text x="${aX}" y="300" text-anchor="middle" class="answer-tag" font-size="18">E_Th = (R2/(R1+R2))·E1 = 6 V</text>`;
-    return `<svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
-  })(),
-  explain:`
-    <h2>৩. Example 1 — Step 4 (E<sub>Th</sub>)</h2>
-    <p class="step-note">Source ফিরিয়ে আনলে E<sub>1</sub>, R<sub>1</sub> ও R<sub>2</sub> একটা সিরিজ লুপ তৈরি করে (যেহেতু লোড সরানো, বাইরের a-b টার্মিনাল দিয়ে কোনো কারেন্ট যায় না)। R<sub>1</sub> ও R<sub>2</sub>-এর মধ্য দিয়ে একই কারেন্ট বয়ে যায় — উপরে কমলা রঙে অ্যানিমেট করা হয়েছে — আর voltage-divider rule দিয়ে a টার্মিনালের ভোল্টেজ বের করা হয়।</p>
-    <div class="eqn">
-      E<sub>Th</sub> = (R2/(R1+R2)) × E1 = (6/9) × 9 V = 6 V
-    </div>
-    <div class="boxed-answer">E_Th = 6 V</div>
-  `
-});
-
-/* Step 5 equivalent + load */
-function equivalentSVG(ethLabel,ethVal,rthLabel,rthVal,rlVal,ilVal){
-  let s='';
-  const ex=160, loopTop=90, loopBot=260, rthX=300, aX=540;
-  s += vSource(ex,112,238,ethLabel,ethVal,false,false);
-  s += `<path d="M${ex},112 L${ex},${loopTop}" class="flow" marker-end="url(#arrowOrange)"/>`;
-  s += `<path d="M${ex},${loopTop} L${rthX},${loopTop}" class="flow"/>`;
-  s += `<path d="${hResistor(rthX,loopTop,140)}" class="flow" marker-end="url(#arrowOrange)"/>`;
-  s += `<text x="${rthX+70}" y="${loopTop-18}" class="lbl" text-anchor="middle">${rthLabel}</text>`;
-  s += `<text x="${rthX+70}" y="${loopTop+30}" class="val" text-anchor="middle">${rthVal}</text>`;
-  s += `<path d="M${rthX+140},${loopTop} L${aX},${loopTop}" class="flow" marker-end="url(#arrowOrange)"/>`;
-  s += nodeDot(aX,loopTop,'a',10,-10);
-  s += `<path d="${vResistor(aX,loopTop,loopBot-loopTop)}" class="flow" marker-end="url(#arrowOrange)"/>`;
-  s += `<text x="${aX+40}" y="${(loopTop+loopBot)/2}" class="lbl">R_L</text>`;
-  s += `<text x="${aX+40}" y="${(loopTop+loopBot)/2+20}" class="val">${rlVal}</text>`;
-  s += nodeDot(aX,loopBot,'b',10,20);
-  s += `<path d="M${aX},${loopBot} L${ex},${loopBot}" class="flow" marker-end="url(#arrowOrange)"/>`;
-  s += `<path d="M${ex},${loopBot} L${ex},238" class="flow" marker-end="url(#arrowOrange)"/>`;
-  s += `<text x="${aX+90}" y="${(loopTop+loopBot)/2-10}" class="lbl" font-size="14">I_L</text>`;
-  s += `<path d="M${aX+80},${loopTop+30} L${aX+80},${loopBot-30}" class="flow" marker-end="url(#arrowOrange)" stroke-width="3"/>`;
-  s += `<text x="${(ex+aX)/2}" y="300" text-anchor="middle" class="answer-tag" font-size="18">I_L = ${ethVal} / (${rthVal}+${rlVal}) = ${ilVal}</text>`;
-  return `<svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
-}
-steps.push({
-  nav:"৪. Ex1: লোড",
-  title:"Example 1 — Step 5: Equivalent + Load",
-  svg:equivalentSVG("E_Th","6V","R_Th","2Ω","10Ω","0.5 A"),
-  explain:`
-    <h2>৪. Example 1 — Step 5 (Equivalent + Answer)</h2>
-    <p class="step-note">এবার R<sub>Th</sub> সিরিজে E<sub>Th</sub> বসিয়ে Thevenin equivalent circuit আঁকা হয়েছে এবং load R<sub>L</sub>=10 Ω আবার জুড়ে দেওয়া হয়েছে। পুরো লুপে বাস্তব কারেন্ট প্রবাহিত হচ্ছে, তাই সম্পূর্ণ পথ কমলা রঙে অ্যানিমেট করা হয়েছে।</p>
-    <div class="eqn">
-      I<sub>L</sub> = E<sub>Th</sub> / (R<sub>Th</sub> + R<sub>L</sub>) = 6 V / (2 Ω + 10 Ω) = 6/12
-    </div>
-    <div class="boxed-answer">I_L = 0.5 A</div>
-  `
-});
-
-/* ---------- EXAMPLE 2 ---------- */
-/* Step 3 (R_Th): current source opened, R1+R2 series */
-steps.push({
-  nav:"৫. Ex2: R_Th",
-  title:"Example 2 — Step 3: R_Th (I ওপেন)",
-  svg:(()=>{
-    let s='';
-    const mY=70, gY=250, srcX=260, r1X=400, aX=560;
-    s += `<path d="M${srcX},${mY} L${r1X},${mY}" class="comp"/>`;
-    s += iSource(srcX,mY,gY,"I","12A",true,true,'up');
-    s += `<path d="${vResistor(r1X,mY,gY-mY)}" class="comp"/>`;
-    s += `<text x="${r1X-40}" y="${(mY+gY)/2}" class="lbl">R1</text>`;
-    s += `<text x="${r1X-40}" y="${(mY+gY)/2+20}" class="val">4 Ω</text>`;
-    s += `<path d="M${r1X},${mY} L${aX-130},${mY}" class="comp"/>`;
-    s += `<path d="${hResistor(aX-130,mY,130)}" class="comp"/>`;
-    s += `<text x="${aX-65}" y="${mY-18}" class="lbl" text-anchor="middle">R2</text>`;
-    s += `<text x="${aX-65}" y="${mY+30}" class="val" text-anchor="middle">2 Ω</text>`;
-    s += `<path d="M${aX-130+130},${mY} L${aX},${mY}" class="comp"/>`;
-    s += nodeDot(aX,mY,'a',12,-10);
-    s += `<path d="M${srcX},${gY} L${aX},${gY}" class="comp"/>`;
-    s += groundSymbol(srcX,gY);
-    s += nodeDot(aX,gY,'b',12,20);
-    s += openStub(aX,mY,aX+50,160,'R_L অপসারিত');
-    s += `<text x="${(srcX+aX)/2}" y="300" text-anchor="middle" class="answer-tag" font-size="18">R_Th = R1 + R2 = 6 Ω</text>`;
-    return `<svg viewBox="0 0 660 330" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
-  })(),
-  explain:`
-    <h2>৫. Example 2 — Step 3 (R<sub>Th</sub>)</h2>
-    <p class="step-note">Current source I-কে open করলে (উপরে ধূসর বৃত্তের লিডে ফাঁক দেখানো হয়েছে, লেবেল "ওপেন") সেই branch দিয়ে কোনো path থাকে না — ফলে R<sub>1</sub> আর R<sub>2</sub> সিরিজে পড়ে যায়। কোনো বাস্তব excitation নেই বলে কোনো কারেন্ট অ্যানিমেট করা হয়নি।</p>
-    <div class="eqn">
-      R<sub>Th</sub> = R1 + R2 = 4 + 2 = 6 Ω
-    </div>
-    <div class="boxed-answer">R_Th = 6 Ω</div>
-  `
-});
-
-/* Step 4 (E_Th): all 12A through R1, I2=0 */
-steps.push({
-  nav:"৬. Ex2: E_Th",
-  title:"Example 2 — Step 4: E_Th (I সক্রিয়)",
-  svg:(()=>{
-    let s='';
-    const mY=70, gY=250, srcX=260, r1X=400, aX=560;
-    s += `<path d="M${srcX},${mY} L${r1X},${mY}" class="flow" marker-end="url(#arrowOrange)"/>`;
-    s += iSource(srcX,mY,gY,"I","12A",false,false,'up');
-    s += `<path d="${vResistor(r1X,mY,gY-mY)}" class="flow" marker-end="url(#arrowOrange)"/>`;
-    s += `<text x="${r1X-40}" y="${(mY+gY)/2}" class="lbl">R1</text>`;
-    s += `<text x="${r1X-40}" y="${(mY+gY)/2+20}" class="val">4 Ω</text>`;
-    s += `<text x="${r1X-20}" y="${(mY+gY)/2-28}" class="answer-tag" font-size="13">সম্পূর্ণ 12A</text>`;
-    // R2 branch : zero current, dangling to open terminal a
-    s += `<path d="M${r1X},${mY} L${aX-130},${mY}" class="zero"/>`;
-    s += `<path d="${hResistor(aX-130,mY,130)}" class="zero"/>`;
-    s += `<text x="${aX-65}" y="${mY-18}" class="lbl dimtext" text-anchor="middle">R2</text>`;
-    s += `<text x="${aX-65}" y="${mY+30}" class="val dimtext" text-anchor="middle">2 Ω , I₂=0</text>`;
-    s += `<path d="M${aX-130+130},${mY} L${aX},${mY}" class="zero"/>`;
-    s += nodeDot(aX,mY,'a',12,-10);
-    s += `<path d="M${srcX},${gY} L${aX},${gY}" class="flow" marker-end="url(#arrowOrange)"/>`;
-    s += groundSymbol(srcX,gY);
-    s += nodeDot(aX,gY,'b',12,20);
-    s += openStub(aX,mY,aX+50,160,'R_L অপসারিত');
-    s += `<text x="${(srcX+aX)/2}" y="300" text-anchor="middle" class="answer-tag" font-size="18">E_Th = I·R1 = 48 V</text>`;
-    return `<svg viewBox="0 0 660 330" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
-  })(),
-  explain:`
-    <h2>৬. Example 2 — Step 4 (E<sub>Th</sub>)</h2>
-    <p class="step-note">a-b open থাকায় R<sub>2</sub>-এর মধ্য দিয়ে কোনো current যায় না (I<sub>2</sub>=0, উপরে ধূসর ড্যাশড লাইন)। সম্পূর্ণ 12A current R<sub>1</sub>-এর মধ্য দিয়ে ground-এ যায় (কমলা, অ্যানিমেটেড)।</p>
-    <div class="eqn">
-      V2 = I2·R2 = (0)(2 Ω) = 0 V<br>
-      E<sub>Th</sub> = V1 = I1·R1 = I·R1 = (12 A)(4 Ω) = 48 V
-    </div>
-    <div class="boxed-answer">E_Th = 48 V</div>
-  `
-});
-
-steps.push({
-  nav:"৭. Ex2: লোড",
-  title:"Example 2 — Step 5: Equivalent + Load",
-  svg:equivalentSVG("E_Th","48V","R_Th","6Ω","10Ω","3 A"),
-  explain:`
-    <h2>৭. Example 2 — Step 5 (Equivalent + Answer)</h2>
-    <p class="step-note">R<sub>Th</sub> সিরিজে E<sub>Th</sub> বসিয়ে equivalent circuit, এবং load R<sub>L</sub>=10 Ω জুড়ে দেওয়া হয়েছে। পুরো লুপে বাস্তব কারেন্ট প্রবাহিত হচ্ছে (কমলা, অ্যানিমেটেড)।</p>
-    <div class="eqn">
-      I<sub>L</sub> = E<sub>Th</sub> / (R<sub>Th</sub> + R<sub>L</sub>) = 48 V / (6 Ω + 10 Ω) = 48/16
-    </div>
-    <div class="boxed-answer">I_L = 3 A</div>
-  `
-});
-
-/* ---------- EXAMPLE 3 ---------- */
-/* Step 3 (R_Th): E1 shorted, R3 shorted-out (no effect), R1 || R2 */
-steps.push({
-  nav:"৮. Ex3: R_Th",
-  title:"Example 3 — Step 3: R_Th (E₁ শর্ট, R3 নিষ্ক্রিয়)",
-  svg:(()=>{
-    let s='';
-    const pX=200, pY=70, qX=380, gY=250, r3X=520;
-    s += nodeDot(pX,pY,'a',-18,-10);
-    s += `<path d="${vResistor(pX,pY,gY-pY)}" class="comp"/>`;
-    s += `<text x="${pX-40}" y="${(pY+gY)/2}" class="lbl">R1</text>`;
-    s += `<text x="${pX-40}" y="${(pY+gY)/2+20}" class="val">6 Ω</text>`;
-    s += `<path d="M${pX},${pY} L${pX+70},${pY}" class="comp"/>`;
-    s += `<path d="${hResistor(pX+70,pY,130)}" class="comp"/>`;
-    s += `<text x="${pX+135}" y="${pY-18}" class="lbl" text-anchor="middle">R2</text>`;
-    s += `<text x="${pX+135}" y="${pY+30}" class="val" text-anchor="middle">4 Ω</text>`;
-    s += `<path d="M${pX+200},${pY} L${qX},${pY}" class="comp"/>`;
-    s += vSource(qX,138,222,"E1","8V",true,true);
-    s += `<path d="M${qX},222 L${qX},${gY}" class="comp"/>`;
-    // R3 shorted-out branch
-    s += `<path d="M${qX},${pY} L${r3X},${pY}" class="dim"/>`;
-    s += `<path d="${vResistor(r3X,pY,gY-pY)}" class="dim"/>`;
-    s += `<path d="M${r3X-16},${pY+8} L${r3X+16},${gY-8}" class="dim" stroke-width="2"/>`;
-    s += `<path d="M${r3X+16},${pY+8} L${r3X-16},${gY-8}" class="dim" stroke-width="2"/>`;
-    s += `<text x="${r3X+34}" y="${(pY+gY)/2}" class="lbl dimtext">R3 = 2 Ω</text>`;
-    s += `<text x="${r3X+34}" y="${(pY+gY)/2+20}" class="answer-tag" font-size="13">শর্ট সার্কিট</text>`;
-    s += `<text x="${r3X+34}" y="${(pY+gY)/2+38}" class="val dimtext">(প্রভাব নেই)</text>`;
-    s += `<path d="M${r3X},${gY} L${qX},${gY}" class="dim"/>`;
-    // ground rail
-    s += `<path d="M130,${gY} L${r3X},${gY}" class="comp"/>`;
-    s += groundSymbol(260,gY);
-    s += nodeDot(260,gY,'b',10,22);
-    // open R4 (load) stub -- routed upward/left so it clears the R1 zigzag
-    s += openStub(pX,pY,90,22,'R_L অপসারিত');
-    s += `<text x="${qX}" y="300" text-anchor="middle" class="answer-tag" font-size="18">R_Th = R1 ∥ R2 = 2.4 Ω</text>`;
-    return `<svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
-  })(),
-  explain:`
-    <h2>৮. Example 3 — Step 3 (R<sub>Th</sub>)</h2>
-    <p class="step-note">E<sub>1</sub>-কে short করলে ওই node সরাসরি ground-এ চলে যায় — এর ফলে R<sub>3</sub> (উপরে ধূসর, ক্রস-চিহ্নিত) ওই short-এর সাথে parallel হয়ে পুরোপুরি শর্ট হয়ে যায় ("Short circuited"), তাই R<sub>3</sub>-এর কোনো প্রভাব থাকে না। তখন a টার্মিনাল থেকে দেখা যায় R<sub>1</sub> ও R<sub>2</sub> দুটোই ground-এর সাথে parallel।</p>
-    <div class="eqn">
-      R<sub>Th</sub> = R1 ∥ R2 = (6 × 4)/(6+4) = 24/10 = 2.4 Ω
-    </div>
-    <div class="boxed-answer">R_Th = 2.4 Ω</div>
-  `
-});
-
-/* Step 4 (E_Th) */
-steps.push({
-  nav:"৯. Ex3: E_Th",
-  title:"Example 3 — Step 4: E_Th (E₁ সক্রিয়)",
-  svg:(()=>{
-    let s='';
-    const pX=200, pY=70, qX=380, gY=250, r3X=520;
-    s += nodeDot(pX,pY,'a',-18,-10);
-    s += `<path d="${vResistor(pX,pY,gY-pY)}" class="flow" marker-end="url(#arrowOrange)"/>`;
-    s += `<text x="${pX-40}" y="${(pY+gY)/2}" class="lbl">R1</text>`;
-    s += `<text x="${pX-40}" y="${(pY+gY)/2+20}" class="val">6 Ω</text>`;
-    s += `<path d="M${pX},${pY} L${pX+70},${pY}" class="flow"/>`;
-    s += `<path d="${hResistor(pX+70,pY,130)}" class="flow" marker-end="url(#arrowOrange)"/>`;
-    s += `<text x="${pX+135}" y="${pY-18}" class="lbl" text-anchor="middle">R2</text>`;
-    s += `<text x="${pX+135}" y="${pY+30}" class="val" text-anchor="middle">4 Ω</text>`;
-    s += `<path d="M${pX+200},${pY} L${qX},${pY}" class="flow" marker-end="url(#arrowOrange)"/>`;
-    s += vSource(qX,138,222,"E1","8V",false,false);
-    s += `<path d="M${qX},222 L${qX},${gY}" class="flow" marker-end="url(#arrowOrange)"/>`;
-    // R3: independent branch, not part of this derivation -- shown neutral/static (no fabricated current value)
-    s += `<path d="M${qX},${pY} L${r3X},${pY}" class="comp"/>`;
-    s += `<path d="${vResistor(r3X,pY,gY-pY)}" class="comp"/>`;
-    s += `<text x="${r3X+34}" y="${(pY+gY)/2}" class="lbl">R3 = 2 Ω</text>`;
-    s += `<text x="${r3X+34}" y="${(pY+gY)/2+20}" class="val" font-size="12.5">(এই ধাপের হিসাবে অপ্রাসঙ্গিক)</text>`;
-    s += `<path d="M${r3X},${gY} L${qX},${gY}" class="comp"/>`;
-    s += `<path d="M130,${gY} L${r3X},${gY}" class="flow" marker-end="url(#arrowOrange)"/>`;
-    s += groundSymbol(260,gY);
-    s += nodeDot(260,gY,'b',10,22);
-    s += openStub(pX,pY,90,22,'I=0 (লোড অপসারিত)');
-    s += `<text x="${(pX+qX)/2}" y="300" text-anchor="middle" class="answer-tag" font-size="17">I = 0.8A , E_Th = I·R1 = 4.8 V</text>`;
-    return `<svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
-  })(),
-  explain:`
-    <h2>৯. Example 3 — Step 4 (E<sub>Th</sub>)</h2>
-    <p class="step-note">a-b open থাকায় (লোড সরানো) a terminal দিয়ে বাইরে কোনো current যায় না, তাই R<sub>1</sub> ও R<sub>2</sub>-এর মধ্য দিয়ে একই current সিরিজে বয়, যা E<sub>1</sub> উৎস থেকে আসে (কমলা, অ্যানিমেটেড)। R<sub>3</sub> একটা আলাদা, স্বাধীন branch — এই ধাপের হিসাবে এর প্রভাব নেই বলে ধূসর/স্থির দেখানো হয়েছে।</p>
-    <div class="eqn">
-      I = E1/(R1+R2) = 8 V/(6 Ω+4 Ω) = 0.8 A<br>
-      E<sub>Th</sub> = I × R1 = 0.8 A × 6 Ω = 4.8 V
-    </div>
-    <div class="boxed-answer">E_Th = 4.8 V</div>
-  `
-});
-
-steps.push({
-  nav:"১০. Ex3: লোড",
-  title:"Example 3 — Step 5: Equivalent + Load",
-  svg:equivalentSVG("E_Th","4.8V","R_Th","2.4Ω","3Ω","0.889 A"),
-  explain:`
-    <h2>১০. Example 3 — Step 5 (Equivalent + Answer)</h2>
-    <p class="step-note">R<sub>Th</sub> সিরিজে E<sub>Th</sub> বসিয়ে equivalent circuit, এবং load R<sub>L</sub>=3 Ω জুড়ে দেওয়া হয়েছে। পুরো লুপে বাস্তব কারেন্ট প্রবাহিত হচ্ছে (কমলা, অ্যানিমেটেড)।</p>
-    <div class="eqn">
-      I<sub>L</sub> = E<sub>Th</sub> / (R<sub>Th</sub> + R<sub>L</sub>) = 4.8 V / (2.4 Ω + 3 Ω) = 4.8/5.4
-    </div>
-    <div class="boxed-answer">I_L = 0.889 A</div>
-  `
-});
-
-/* ============ render & nav logic ============ */
-let current = 0;
-let playing = true;
-
-const navEl = document.getElementById('stepNav');
-const circuitWrap = document.getElementById('circuitWrap');
-const circuitTitle = document.getElementById('circuitTitle');
-const explainPanel = document.getElementById('explainPanel');
-const playBtn = document.getElementById('playBtn');
-const prevBtn = document.getElementById('prevBtn');
-const nextBtn = document.getElementById('nextBtn');
-const progressLabel = document.getElementById('progressLabel');
-
-steps.forEach((st,i)=>{
-  const b = document.createElement('button');
-  b.textContent = st.nav;
-  b.addEventListener('click',()=>{ current=i; playing=true; render(); });
-  navEl.appendChild(b);
-});
-
-function render(){
-  const st = steps[current];
-  circuitTitle.textContent = st.title;
-  circuitWrap.innerHTML = st.svg;
-  circuitWrap.classList.toggle('paused', !playing);
-  explainPanel.innerHTML = st.explain;
-  Array.from(navEl.children).forEach((b,i)=> b.classList.toggle('active', i===current));
-  prevBtn.disabled = current===0;
-  nextBtn.disabled = current===steps.length-1;
-  progressLabel.textContent = `ধাপ ${current+1} / ${steps.length}`;
-  playBtn.textContent = playing? '⏸ Pause' : '▶ Play';
+    <p class="small-label">উপরের নেভিগেশন থেকে Example 1 / 2 / 3 বেছে নিয়ে সত্যিকারের ইন্টারেক্টিভ সার্কিট স্যান্ডবক্সে যান — প্রতিটি ধাপ, প্রতিটি সংখ্যা একটা real MNA সলভার থেকে আসে, উপাদান drag করা যায়, মান বদলানো যায়, short/open/eliminate করা যায়।</p>
+  `;
 }
 
-playBtn.addEventListener('click',()=>{
-  playing = !playing;
-  circuitWrap.classList.toggle('paused', !playing);
-  playBtn.textContent = playing? '⏸ Pause' : '▶ Play';
-});
-prevBtn.addEventListener('click',()=>{ if(current>0){ current--; playing=true; render(); } });
-nextBtn.addEventListener('click',()=>{ if(current<steps.length-1){ current++; playing=true; render(); } });
+/* ============================================================
+   12. TOP-LEVEL EXAMPLE SELECTOR
+   ============================================================ */
+const EXAMPLE_TABS = [
+  {key:'concept', label:'ধারণা (Concept)'},
+  {key:'ex1', label:'Example 1'},
+  {key:'ex2', label:'Example 2'},
+  {key:'ex3', label:'Example 3'},
+];
+function selectExample(key){
+  document.querySelectorAll('#exampleNav button').forEach(b=> b.classList.toggle('active', b.dataset.key===key));
+  document.getElementById('resetBtn').style.visibility = (key==='concept') ? 'hidden' : 'visible';
+  if(key==='concept'){ renderConcept(); return; }
+  const builder = {ex1:buildEx1, ex2:buildEx2, ex3:buildEx3}[key];
+  buildExampleView(builder());
+}
+(function initNav(){
+  const nav = document.getElementById('exampleNav');
+  EXAMPLE_TABS.forEach(t=>{
+    const b = document.createElement('button');
+    b.textContent = t.label; b.dataset.key = t.key;
+    b.addEventListener('click', ()=> selectExample(t.key));
+    nav.appendChild(b);
+  });
+})();
 
-render();
+selectExample('concept');
 </script>
 </body>
 </html>
