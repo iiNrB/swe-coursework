@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecture 6 — Thevenin's Theorem — Current Flow Animation</title>
+<style>
+  :root{
+    --bg:#0f172a;
+    --panel:#ffffff;
+    --ink:#1b2430;
+    --accent:#e8630a;
+    --accent2:#0c5b8e;
+    --muted:#8a8f98;
+    --pill:#eef2f7;
+    --pill-active:#0c5b8e;
+    --border:#d7dee6;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Nirmala UI","Noto Sans Bengali","Segoe UI",sans-serif;
+    background:linear-gradient(180deg,#0f1b2e,#13233b 40%, #f3f6fa 40%);
+    color:var(--ink);
+    padding:18px;
+  }
+  header.top{
+    text-align:center;
+    color:#f3f6fa;
+    padding:6px 10px 18px 10px;
+  }
+  header.top h1{
+    margin:0 0 6px 0;
+    font-size:clamp(20px,3vw,30px);
+  }
+  header.top p{
+    margin:0;
+    color:#c7d3e3;
+    font-size:14px;
+  }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+  }
+  nav.steps{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+    margin:14px 0 18px 0;
+  }
+  nav.steps button{
+    border:1.5px solid var(--border);
+    background:var(--pill);
+    color:var(--ink);
+    padding:8px 14px;
+    border-radius:999px;
+    font-size:13px;
+    font-family:inherit;
+    cursor:pointer;
+    transition:all .15s ease;
+    white-space:nowrap;
+  }
+  nav.steps button:hover{
+    border-color:var(--accent2);
+  }
+  nav.steps button.active{
+    background:var(--pill-active);
+    border-color:var(--pill-active);
+    color:#fff;
+    font-weight:700;
+  }
+  main.stage{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:16px;
+    background:var(--panel);
+    border-radius:16px;
+    padding:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  @media (max-width:860px){
+    main.stage{grid-template-columns:1fr;}
+  }
+  .circuit-panel{
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:10px;
+    background:#fbfcfe;
+    display:flex;
+    flex-direction:column;
+  }
+  .circuit-panel .ctrl-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:6px;
+  }
+  .circuit-panel h2{
+    font-size:15px;
+    margin:0;
+    color:var(--accent2);
+  }
+  .playbtn{
+    border:none;
+    background:var(--accent);
+    color:#fff;
+    padding:7px 16px;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  .playbtn:active{transform:translateY(1px);}
+  .circuit-wrap{
+    width:100%;
+    overflow:hidden;
+  }
+  .circuit-wrap svg{
+    width:100%;
+    height:auto;
+    display:block;
+  }
+  .legend{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    font-size:12px;
+    color:var(--muted);
+    margin-top:6px;
+    padding-top:6px;
+    border-top:1px dashed var(--border);
+  }
+  .legend span{display:flex;align-items:center;gap:5px;}
+  .swatch{width:16px;height:4px;border-radius:2px;display:inline-block;}
+  .sw-flow{background:var(--accent);}
+  .sw-zero{background:#9a9a9a;}
+  .sw-static{background:#1b2430;}
+
+  .explain-panel{
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:16px 18px;
+    background:#fbfcfe;
+    overflow-y:auto;
+    max-height:560px;
+  }
+  .explain-panel h2{
+    font-size:17px;
+    margin:0 0 10px 0;
+    color:var(--accent2);
+    border-bottom:2px solid var(--accent2);
+    padding-bottom:6px;
+  }
+  .explain-panel .step-note{
+    font-size:14.5px;
+    line-height:1.7;
+    margin:0 0 10px 0;
+  }
+  .eqn{
+    background:#eef4f9;
+    border-left:4px solid var(--accent2);
+    border-radius:6px;
+    padding:10px 12px;
+    margin:10px 0;
+    font-size:15px;
+    line-height:1.8;
+    overflow-x:auto;
+  }
+  .boxed-answer{
+    display:inline-block;
+    background:#fff4ea;
+    border:2px solid var(--accent);
+    color:var(--accent);
+    font-weight:800;
+    font-size:17px;
+    padding:8px 16px;
+    border-radius:10px;
+    margin-top:6px;
+  }
+  .small-label{
+    font-size:12.5px;
+    color:var(--muted);
+    margin-top:14px;
+    padding-top:10px;
+    border-top:1px dashed var(--border);
+  }
+  .nav-bottom{
+    display:flex;
+    justify-content:space-between;
+    margin-top:16px;
+  }
+  .nav-bottom button{
+    border:none;
+    background:var(--accent2);
+    color:#fff;
+    padding:10px 22px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  .nav-bottom button:disabled{
+    background:#b7c3d1;
+    cursor:not-allowed;
+  }
+  .progress{
+    text-align:center;
+    color:#eef2f7;
+    font-size:13px;
+    margin-top:8px;
+  }
+
+  /* --- SVG component styling --- */
+  .comp{stroke:#1b2430; stroke-width:3; fill:none; stroke-linecap:round; stroke-linejoin:round;}
+  .flow{stroke:var(--accent); stroke-width:4.2; fill:none; stroke-linecap:round; stroke-linejoin:round;
+        stroke-dasharray:9 7; animation:dashmove .65s linear infinite;}
+  .zero{stroke:#9a9a9a; stroke-width:3; fill:none; stroke-dasharray:5 5; stroke-linecap:round;}
+  .dim{stroke:#b7bdc4; stroke-width:2.6; fill:none;}
+  .dimfill{fill:#eef0f2; stroke:#b7bdc4; stroke-width:2.2;}
+  .srcfill{fill:#ffffff; stroke:#1b2430; stroke-width:3;}
+  .gnd{stroke:#1b2430; stroke-width:3;}
+  text{font-family:"Nirmala UI","Noto Sans Bengali","Segoe UI",sans-serif;}
+  .lbl{font-size:16px; fill:#1b2430; font-weight:700;}
+  .val{font-size:14.5px; fill:var(--accent2); font-weight:700;}
+  .dimtext{fill:#9aa0a6;}
+  .node-dot{fill:#0c5b8e;}
+  .term-lbl{font-size:15px; fill:#0c5b8e; font-weight:800;}
+  .answer-tag{font-size:16px; fill:var(--accent); font-weight:800;}
+  .paused .flow{animation-play-state:paused;}
+
+  @keyframes dashmove{
+    to{ stroke-dashoffset:-32; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Thevenin's Theorem — কারেন্ট প্রবাহের অ্যানিমেশন (Lecture 6)</h1>
+    <p>Phy 4143 — Islamic University of Technology (IUT) &middot; প্রতিটি ধাপে ইতিমধ্যে সমাধান করা মান ব্যবহার করে কারেন্ট-ফ্লো ভিজুয়ালাইজ করা হয়েছে</p>
+  </header>
+
+  <nav class="steps" id="stepNav"></nav>
+
+  <main class="stage">
+    <div class="circuit-panel">
+      <div class="ctrl-row">
+        <h2 id="circuitTitle">—</h2>
+        <button class="playbtn" id="playBtn">⏸ Pause</button>
+      </div>
+      <div class="circuit-wrap" id="circuitWrap"></div>
+      <div class="legend">
+        <span><i class="swatch sw-flow"></i> সক্রিয় কারেন্ট (animated)</span>
+        <span><i class="swatch sw-zero"></i> শূন্য / open branch</span>
+        <span><i class="swatch sw-static"></i> নিষ্ক্রিয় নেটওয়ার্ক (no excitation)</span>
+      </div>
+    </div>
+
+    <div class="explain-panel" id="explainPanel"></div>
+  </main>
+
+  <div class="nav-bottom">
+    <button id="prevBtn">&larr; Prev</button>
+    <button id="nextBtn">Next &rarr;</button>
+  </div>
+  <div class="progress" id="progressLabel"></div>
+</div>
+
+<!-- shared SVG marker defs -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e8630a"/>
+    </marker>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a9a"/>
+    </marker>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1b2430"/>
+    </marker>
+  </defs>
+</svg>
+
+<script>
+/* ============ geometry helpers ============ */
+function hResistor(x1,y,length){
+  const lead=10, amp=9, n=6;
+  const mid=length-2*lead;
+  const seg=mid/n;
+  let d=`M${x1},${y} L${x1+lead},${y} `;
+  let x=x1+lead;
+  for(let i=0;i<n;i++){ x+=seg; const yy=y+((i%2===0)?-amp:amp); d+=`L${x.toFixed(1)},${yy} `; }
+  d+=`L${x1+length},${y}`;
+  return d;
+}
+function vResistor(x,y1,length){
+  const lead=10, amp=9, n=6;
+  const mid=length-2*lead;
+  const seg=mid/n;
+  let d=`M${x},${y1} L${x},${y1+lead} `;
+  let y=y1+lead;
+  for(let i=0;i<n;i++){ y+=seg; const xx=x+((i%2===0)?-amp:amp); d+=`L${xx},${y.toFixed(1)} `; }
+  d+=`L${x},${y1+length}`;
+  return d;
+}
+function groundSymbol(x,y){
+  return `<path d="M${x-16},${y} L${x+16},${y} M${x-10},${y+6} L${x+10},${y+6} M${x-5},${y+12} L${x+5},${y+12}" class="gnd"/>`;
+}
+function nodeDot(x,y,label,labelDx=10,labelDy=-10){
+  return `<circle cx="${x}" cy="${y}" r="4.5" class="node-dot"/>` +
+         (label? `<text x="${x+labelDx}" y="${y+labelDy}" class="term-lbl">${label}</text>`:'');
+}
+function openStub(x1,y1,x2,y2,label){
+  // dashed gray stub ending with an open circle = disconnected load terminal
+  return `<path d="M${x1},${y1} L${x2},${y2}" class="zero"/>
+          <circle cx="${x2}" cy="${y2}" r="6" fill="none" stroke="#9a9a9a" stroke-width="2.5"/>
+          <text x="${x2+10}" y="${y2+4}" class="val dimtext">${label}</text>`;
+}
+/* voltage source: vertical circle symbol, terminals at top (y1) and bottom (y2) */
+function vSource(cx,topY,botY,label,value,dim,shorted){
+  const r=23, cy=(topY+botY)/2;
+  let out='';
+  if(dim){
+    out += `<line x1="${cx}" y1="${topY}" x2="${cx}" y2="${cy-r}" class="dim"/>`;
+    out += `<line x1="${cx}" y1="${cy+r}" x2="${cx}" y2="${botY}" class="dim"/>`;
+    out += `<circle cx="${cx}" cy="${cy}" r="${r}" class="dimfill"/>`;
+    out += `<text x="${cx}" y="${cy-7}" text-anchor="middle" class="val dimtext">+</text>`;
+    out += `<text x="${cx}" y="${cy+16}" text-anchor="middle" class="val dimtext">&minus;</text>`;
+    out += `<text x="${cx-56}" y="${cy-2}" text-anchor="middle" class="lbl dimtext">${label}</text>`;
+    out += `<text x="${cx-56}" y="${cy+17}" text-anchor="middle" class="val dimtext">${value}</text>`;
+    if(shorted){
+      // bridging wire showing the short, drawn just beside the source
+      out += `<path d="M${cx+34},${topY+4} L${cx+34},${botY-4}" class="comp"/>`;
+      out += `<text x="${cx+42}" y="${cy+5}" class="answer-tag">শর্ট</text>`;
+    }
+  } else {
+    out += `<line x1="${cx}" y1="${topY}" x2="${cx}" y2="${cy-r}" class="comp"/>`;
+    out += `<line x1="${cx}" y1="${cy+r}" x2="${cx}" y2="${botY}" class="comp"/>`;
+    out += `<circle cx="${cx}" cy="${cy}" r="${r}" class="srcfill"/>`;
+    out += `<text x="${cx}" y="${cy-7}" text-anchor="middle" class="lbl">+</text>`;
+    out += `<text x="${cx}" y="${cy+16}" text-anchor="middle" class="lbl">&minus;</text>`;
+    out += `<text x="${cx-56}" y="${cy-2}" text-anchor="middle" class="lbl">${label}</text>`;
+    out += `<text x="${cx-56}" y="${cy+17}" text-anchor="middle" class="val">${value}</text>`;
+  }
+  return out;
+}
+/* current source: vertical circle with internal arrow */
+function iSource(cx,topY,botY,label,value,dim,opened,dir='up'){
+  const r=23, cy=(topY+botY)/2;
+  let out='';
+  const cls = dim? 'dim':'comp';
+  if(opened){
+    out += `<line x1="${cx}" y1="${topY}" x2="${cx}" y2="${cy-r-14}" class="dim"/>`;
+    out += `<text x="${cx+16}" y="${cy-r-6}" class="answer-tag">ওপেন</text>`;
+    out += `<line x1="${cx}" y1="${cy+r+14}" x2="${cx}" y2="${botY}" class="dim"/>`;
+    out += `<circle cx="${cx}" cy="${cy}" r="${r}" class="dimfill"/>`;
+    const ay1 = dir==='up'? cy+12: cy-12, ay2=dir==='up'? cy-12: cy+12;
+    out += `<path d="M${cx},${ay1} L${cx},${ay2}" class="dim"/>`;
+    out += `<text x="${cx-58}" y="${cy-2}" text-anchor="middle" class="lbl dimtext">${label}</text>`;
+    out += `<text x="${cx-58}" y="${cy+17}" text-anchor="middle" class="val dimtext">${value}</text>`;
+  } else {
+    out += `<line x1="${cx}" y1="${topY}" x2="${cx}" y2="${cy-r}" class="${cls}"/>`;
+    out += `<line x1="${cx}" y1="${cy+r}" x2="${cx}" y2="${botY}" class="${cls}"/>`;
+    out += `<circle cx="${cx}" cy="${cy}" r="${r}" class="srcfill"/>`;
+    const ay1 = dir==='up'? cy+13: cy-13, ay2=dir==='up'? cy-13: cy+13;
+    out += `<path d="M${cx},${ay1} L${cx},${ay2}" class="comp" marker-end="url(#arrowDark)"/>`;
+    out += `<text x="${cx-58}" y="${cy-2}" text-anchor="middle" class="lbl">${label}</text>`;
+    out += `<text x="${cx-58}" y="${cy+17}" text-anchor="middle" class="val">${value}</text>`;
+  }
+  return out;
+}
+
+/* ============ step data ============ */
+const steps = [];
+
+/* ---------- STEP 1 : CONCEPT ---------- */
+steps.push({
+  nav:"১. ধারণা",
+  title:"Thevenin's Theorem — মূল ধারণা",
+  svg:(()=>{
+    let s='';
+    // left: generic network box
+    s += `<rect x="30" y="60" width="190" height="200" rx="10" fill="#f6f8fb" stroke="#9aa6b4" stroke-width="2" stroke-dasharray="6 5"/>`;
+    s += `<text x="125" y="95" text-anchor="middle" class="lbl" font-size="14">যেকোনো Linear</text>`;
+    s += `<text x="125" y="113" text-anchor="middle" class="lbl" font-size="14">Two-Terminal</text>`;
+    s += `<text x="125" y="131" text-anchor="middle" class="lbl" font-size="14">Network</text>`;
+    // small icons inside: E source + I source + R
+    s += vSource(75,150,230,"E","",false,false).replace(/-56/g,'-34').replace('text-anchor="middle" class="lbl">E','text-anchor="middle" class="lbl" font-size="13">E');
+    s += `<circle cx="150" cy="190" r="16" class="srcfill"/><path d="M150,200 L150,180" class="comp" marker-end="url(#arrowDark)"/><text x="150" y="222" text-anchor="middle" class="lbl" font-size="13">I</text>`;
+    s += `<path d="${vResistor(195,150,70)}" class="comp"/><text x="195" y="145" text-anchor="middle" class="lbl" font-size="13">R</text>`;
+    // wires out to terminals a & b
+    s += `<path d="M220,90 L270,90" class="comp"/>`;
+    s += `<path d="M220,230 L270,230" class="comp"/>`;
+    s += nodeDot(270,90,'a',14,-8);
+    s += nodeDot(270,230,'b',14,14);
+    // RL drawn being lifted away (dashed) to show "load removed" is not relevant to the general statement -- show RL attached, still general
+    s += `<path d="${vResistor(300,90,140)}" class="comp"/>`;
+    s += `<path d="M270,90 L300,90" class="comp"/>`;
+    s += `<path d="M270,230 L300,230" class="comp"/>`;
+    s += `<text x="300" y="75" text-anchor="middle" class="lbl" font-size="13">R_L</text>`;
+    // arrow between the two halves
+    s += `<path d="M345,160 L400,160" class="comp" stroke-width="4" marker-end="url(#arrowDark)"/>`;
+    s += `<text x="372" y="145" text-anchor="middle" class="lbl" font-size="12">রূপান্তর</text>`;
+    // right: thevenin equivalent with animated loop
+    const ex=440, loopTop=90, loopBot=250;
+    s += vSource(ex,110,210,"E_Th","",false,false);
+    s += `<path d="M${ex},${110} L${ex},${loopTop}" class="flow" marker-end="url(#arrowOrange)"/>`;
+    s += `<path d="M${ex},${loopTop} L${ex+40},${loopTop}" class="flow"/>`;
+    s += `<path d="${hResistor(ex+40,loopTop,100)}" class="flow" marker-end="url(#arrowOrange)"/>`;
+    s += `<text x="${ex+90}" y="${loopTop-18}" text-anchor="middle" class="lbl" font-size="13">R_Th</text>`;
+    s += `<path d="M${ex+140},${loopTop} L${ex+190},${loopTop}" class="flow" marker-end="url(#arrowOrange)"/>`;
+    s += nodeDot(ex+190,loopTop,'a',10,-10);
+    s += `<path d="${vResistor(ex+190,loopTop,160)}" class="flow" marker-end="url(#arrowOrange)"/>`;
+    s += `<text x="${ex+228}" y="${loopTop+70}" text-anchor="middle" class="lbl" font-size="13">R_L</text>`;
+    s += nodeDot(ex+190,loopBot,'b',10,20);
+    s += `<path d="M${ex+190},${loopBot} L${ex},${loopBot}" class="flow" marker-end="url(#arrowOrange)"/>`;
+    s += `<path d="M${ex},${loopBot} L${ex},${210}" class="flow" marker-end="url(#arrowOrange)"/>`;
+    return `<svg viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+  })(),
+  explain:`
+    <h2>১. Thevenin's Theorem — ধারণা</h2>
+    <p class="step-note">যেকোনো জটিল linear two-terminal circuit-কে একটা সহজ circuit দিয়ে replace করা যায় — একটা voltage source (E<sub>Th</sub>) আর একটা series resistor (R<sub>Th</sub>)। ডান পাশের equivalent circuit-এ লোড জোড়া থাকলে বাস্তব কারেন্ট প্রবাহিত হয়, তাই সেখানে অ্যানিমেশন দেখানো হয়েছে।</p>
+    <div class="eqn">
+      E<sub>Th</sub> = a-b টার্মিনালের মাঝের <b>open-circuit voltage</b><br>
+      R<sub>Th</sub> = সব independent source বন্ধ করে (voltage source short, current source open) terminal দুটো থেকে দেখা <b>equivalent resistance</b>
+    </div>
+    <div class="eqn">
+      I<sub>L</sub> = E<sub>Th</sub> / (R<sub>Th</sub> + R<sub>L</sub>)
+    </div>
+    <div class="boxed-answer">পাঁচটা ধাপ: (১) Load সরাও (২) a,b চিহ্নিত করো (৩) R_Th বের করো (৪) E_Th বের করো (৫) Equivalent বসিয়ে I_L বের করো</div>
+    <p class="small-label">পরের ৯টা ধাপে তিনটা উদাহরণের মধ্য দিয়ে এই পাঁচটা ধাপ বাস্তব সংখ্যা দিয়ে দেখানো হয়েছে।</p>
+  `
+});
+
+/* ---------- EXAMPLE 1 ---------- */
+/* Step 3 (R_Th) : E1 shorted, R1 || R2 */
+steps.push({
+  nav:"২. Ex1: R_Th",
+  title:"Example 1 — Step 3: R_Th (E₁ শর্ট)",
+  svg:(()=>{
+    let s='';
+    const aX=380, aY=70, gY=250;
+    s += nodeDot(aX,aY,'a',14,-8);
+    // R1 branch: a -> left -> down to shorted E1 -> ground
+    s += `<path d="M${aX},${aY} L260,${aY}" class="comp"/>`;
+    s += `<path d="${hResistor(150,aY,110)}" class="comp"/>`;
+    s += `<text x="205" y="${aY-18}" class="lbl" text-anchor="middle">R1</text>`;
+    s += `<text x="205" y="${aY+28}" class="val" text-anchor="middle">3 Ω</text>`;
+    s += `<path d="M150,${aY} L150,138" class="comp"/>`;
+    s += vSource(150,138,222,"E1","9V",true,true);
+    s += `<path d="M150,222 L150,${gY}" class="comp"/>`;
+    // R2 branch: straight vertical under a
+    s += `<path d="${vResistor(aX,aY,gY-aY)}" class="comp"/>`;
+    s += `<text x="${aX+34}" y="${(aY+gY)/2}" class="lbl">R2</text>`;
+    s += `<text x="${aX+34}" y="${(aY+gY)/2+20}" class="val">6 Ω</text>`;
+    // ground rail
+    s += `<path d="M120,${gY} L480,${gY}" class="comp"/>`;
+    s += groundSymbol(300,gY);
+    s += `<text x="300" y="${gY+34}" class="lbl" text-anchor="middle" font-size="13">b (ground)</text>`;
+    // open RL stub at a
+    s += openStub(aX,aY,560,aY,'R_L অপসারিত');
+    s += `<text x="${aX}" y="300" text-anchor="middle" class="answer-tag" font-size="18">R_Th = R1 ∥ R2 = 2 Ω</text>`;
+    return `<svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+  })(),
+  explain:`
+    <h2>২. Example 1 — Step 3 (R<sub>Th</sub>)</h2>
+    <p class="step-note">E<sub>1</sub>-কে short করলে R<sub>1</sub> আর R<sub>2</sub> parallel হয়ে যায় (উপরের ছবিতে E1 ধূসর করে "শর্ট" দেখানো হয়েছে, এবং পাশে bridging wire আঁকা হয়েছে)। এই ধাপে কোনো বাস্তব excitation নেই, তাই কোনো কারেন্ট অ্যানিমেট করা হয়নি — শুধু resistor network স্থিরভাবে দেখানো হয়েছে।</p>
+    <div class="eqn">
+      R<sub>Th</sub> = R1 ∥ R2 = (R1 × R2)/(R1+R2) = (3 × 6)/(3+6) = 18/9 = 2 Ω
+    </div>
+    <div class="boxed-answer">R_Th = 2 Ω</div>
+  `
+});
+
+/* Step 4 (E_Th): voltage divider */
+steps.push({
+  nav:"৩. Ex1: E_Th",
+  title:"Example 1 — Step 4: E_Th (E₁ সক্রিয়)",
+  svg:(()=>{
+    let s='';
+    const aX=380, aY=70, gY=250;
+    s += nodeDot(aX,aY,'a',14,-8);
+    s += `<path d="M${aX},${aY} L260,${aY}" class="flow" marker-end="url(#arrowOrange)"/>`;
+    s += `<path d="${hResistor(150,aY,110)}" class="flow" marker-end="url(#arrowOrange)"/>`;
+    s += `<text x="205" y="${aY-18}" class="lbl" text-anchor="middle">R1</text>`;
+    s += `<text x="205" y="${aY+28}" class="val" text-anchor="middle">3 Ω</text>`;
+    s += `<path d="M150,${aY} L150,138" class="flow" marker-end="url(#arrowOrange)"/>`;
+    s += vSource(150,138,222,"E1","9V",false,false);
+    s += `<path d="M150,222 L150,${gY}" class="flow" marker-end="url(#arrowOrange)"/>`;
+    s += `<path d="${vResistor(aX,aY,gY-aY)}" class="flow" marker-end="url(#arrowOrange)"/>`;
+    s += `<text x="${aX+34}" y="${(aY+gY)/2}" class="lbl">R2</text>`;
+    s += `<text x="${aX+34}" y="${(aY+gY)/2+20}" class="val">6 Ω</text>`;
+    s += `<path d="M120,${gY} L480,${gY}" class="flow" marker-end="url(#arrowOrange)"/>`;
+    s += groundSymbol(300,gY);
+    s += `<text x="300" y="${gY+34}" class="lbl" text-anchor="middle" font-size="13">b (ground)</text>`;
+    s += openStub(aX,aY,560,aY,'I=0 (R_L অপসারিত)');
+    s += `<text x="${aX}" y="300" text-anchor="middle" class="answer-tag" font-size="18">E_Th = (R2/(R1+R2))·E1 = 6 V</text>`;
+    return `<svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+  })(),
+  explain:`
+    <h2>৩. Example 1 — Step 4 (E<sub>Th</sub>)</h2>
+    <p class="step-note">Source ফিরিয়ে আনলে E<sub>1</sub>, R<sub>1</sub> ও R<sub>2</sub> একটা সিরিজ লুপ তৈরি করে (যেহেতু লোড সরানো, বাইরের a-b টার্মিনাল দিয়ে কোনো কারেন্ট যায় না)। R<sub>1</sub> ও R<sub>2</sub>-এর মধ্য দিয়ে একই কারেন্ট বয়ে যায় — উপরে কমলা রঙে অ্যানিমেট করা হয়েছে — আর voltage-divider rule দিয়ে a টার্মিনালের ভোল্টেজ বের করা হয়।</p>
+    <div class="eqn">
+      E<sub>Th</sub> = (R2/(R1+R2)) × E1 = (6/9) × 9 V = 6 V
+    </div>
+    <div class="boxed-answer">E_Th = 6 V</div>
+  `
+});
+
+/* Step 5 equivalent + load */
+function equivalentSVG(ethLabel,ethVal,rthLabel,rthVal,rlVal,ilVal){
+  let s='';
+  const ex=160, loopTop=90, loopBot=260, rthX=300, aX=540;
+  s += vSource(ex,112,238,ethLabel,ethVal,false,false);
+  s += `<path d="M${ex},112 L${ex},${loopTop}" class="flow" marker-end="url(#arrowOrange)"/>`;
+  s += `<path d="M${ex},${loopTop} L${rthX},${loopTop}" class="flow"/>`;
+  s += `<path d="${hResistor(rthX,loopTop,140)}" class="flow" marker-end="url(#arrowOrange)"/>`;
+  s += `<text x="${rthX+70}" y="${loopTop-18}" class="lbl" text-anchor="middle">${rthLabel}</text>`;
+  s += `<text x="${rthX+70}" y="${loopTop+30}" class="val" text-anchor="middle">${rthVal}</text>`;
+  s += `<path d="M${rthX+140},${loopTop} L${aX},${loopTop}" class="flow" marker-end="url(#arrowOrange)"/>`;
+  s += nodeDot(aX,loopTop,'a',10,-10);
+  s += `<path d="${vResistor(aX,loopTop,loopBot-loopTop)}" class="flow" marker-end="url(#arrowOrange)"/>`;
+  s += `<text x="${aX+40}" y="${(loopTop+loopBot)/2}" class="lbl">R_L</text>`;
+  s += `<text x="${aX+40}" y="${(loopTop+loopBot)/2+20}" class="val">${rlVal}</text>`;
+  s += nodeDot(aX,loopBot,'b',10,20);
+  s += `<path d="M${aX},${loopBot} L${ex},${loopBot}" class="flow" marker-end="url(#arrowOrange)"/>`;
+  s += `<path d="M${ex},${loopBot} L${ex},238" class="flow" marker-end="url(#arrowOrange)"/>`;
+  s += `<text x="${aX+90}" y="${(loopTop+loopBot)/2-10}" class="lbl" font-size="14">I_L</text>`;
+  s += `<path d="M${aX+80},${loopTop+30} L${aX+80},${loopBot-30}" class="flow" marker-end="url(#arrowOrange)" stroke-width="3"/>`;
+  s += `<text x="${(ex+aX)/2}" y="300" text-anchor="middle" class="answer-tag" font-size="18">I_L = ${ethVal} / (${rthVal}+${rlVal}) = ${ilVal}</text>`;
+  return `<svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+}
+steps.push({
+  nav:"৪. Ex1: লোড",
+  title:"Example 1 — Step 5: Equivalent + Load",
+  svg:equivalentSVG("E_Th","6V","R_Th","2Ω","10Ω","0.5 A"),
+  explain:`
+    <h2>৪. Example 1 — Step 5 (Equivalent + Answer)</h2>
+    <p class="step-note">এবার R<sub>Th</sub> সিরিজে E<sub>Th</sub> বসিয়ে Thevenin equivalent circuit আঁকা হয়েছে এবং load R<sub>L</sub>=10 Ω আবার জুড়ে দেওয়া হয়েছে। পুরো লুপে বাস্তব কারেন্ট প্রবাহিত হচ্ছে, তাই সম্পূর্ণ পথ কমলা রঙে অ্যানিমেট করা হয়েছে।</p>
+    <div class="eqn">
+      I<sub>L</sub> = E<sub>Th</sub> / (R<sub>Th</sub> + R<sub>L</sub>) = 6 V / (2 Ω + 10 Ω) = 6/12
+    </div>
+    <div class="boxed-answer">I_L = 0.5 A</div>
+  `
+});
+
+/* ---------- EXAMPLE 2 ---------- */
+/* Step 3 (R_Th): current source opened, R1+R2 series */
+steps.push({
+  nav:"৫. Ex2: R_Th",
+  title:"Example 2 — Step 3: R_Th (I ওপেন)",
+  svg:(()=>{
+    let s='';
+    const mY=70, gY=250, srcX=260, r1X=400, aX=560;
+    s += `<path d="M${srcX},${mY} L${r1X},${mY}" class="comp"/>`;
+    s += iSource(srcX,mY,gY,"I","12A",true,true,'up');
+    s += `<path d="${vResistor(r1X,mY,gY-mY)}" class="comp"/>`;
+    s += `<text x="${r1X-40}" y="${(mY+gY)/2}" class="lbl">R1</text>`;
+    s += `<text x="${r1X-40}" y="${(mY+gY)/2+20}" class="val">4 Ω</text>`;
+    s += `<path d="M${r1X},${mY} L${aX-130},${mY}" class="comp"/>`;
+    s += `<path d="${hResistor(aX-130,mY,130)}" class="comp"/>`;
+    s += `<text x="${aX-65}" y="${mY-18}" class="lbl" text-anchor="middle">R2</text>`;
+    s += `<text x="${aX-65}" y="${mY+30}" class="val" text-anchor="middle">2 Ω</text>`;
+    s += `<path d="M${aX-130+130},${mY} L${aX},${mY}" class="comp"/>`;
+    s += nodeDot(aX,mY,'a',12,-10);
+    s += `<path d="M${srcX},${gY} L${aX},${gY}" class="comp"/>`;
+    s += groundSymbol(srcX,gY);
+    s += nodeDot(aX,gY,'b',12,20);
+    s += openStub(aX,mY,aX+50,160,'R_L অপসারিত');
+    s += `<text x="${(srcX+aX)/2}" y="300" text-anchor="middle" class="answer-tag" font-size="18">R_Th = R1 + R2 = 6 Ω</text>`;
+    return `<svg viewBox="0 0 660 330" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+  })(),
+  explain:`
+    <h2>৫. Example 2 — Step 3 (R<sub>Th</sub>)</h2>
+    <p class="step-note">Current source I-কে open করলে (উপরে ধূসর বৃত্তের লিডে ফাঁক দেখানো হয়েছে, লেবেল "ওপেন") সেই branch দিয়ে কোনো path থাকে না — ফলে R<sub>1</sub> আর R<sub>2</sub> সিরিজে পড়ে যায়। কোনো বাস্তব excitation নেই বলে কোনো কারেন্ট অ্যানিমেট করা হয়নি।</p>
+    <div class="eqn">
+      R<sub>Th</sub> = R1 + R2 = 4 + 2 = 6 Ω
+    </div>
+    <div class="boxed-answer">R_Th = 6 Ω</div>
+  `
+});
+
+/* Step 4 (E_Th): all 12A through R1, I2=0 */
+steps.push({
+  nav:"৬. Ex2: E_Th",
+  title:"Example 2 — Step 4: E_Th (I সক্রিয়)",
+  svg:(()=>{
+    let s='';
+    const mY=70, gY=250, srcX=260, r1X=400, aX=560;
+    s += `<path d="M${srcX},${mY} L${r1X},${mY}" class="flow" marker-end="url(#arrowOrange)"/>`;
+    s += iSource(srcX,mY,gY,"I","12A",false,false,'up');
+    s += `<path d="${vResistor(r1X,mY,gY-mY)}" class="flow" marker-end="url(#arrowOrange)"/>`;
+    s += `<text x="${r1X-40}" y="${(mY+gY)/2}" class="lbl">R1</text>`;
+    s += `<text x="${r1X-40}" y="${(mY+gY)/2+20}" class="val">4 Ω</text>`;
+    s += `<text x="${r1X-20}" y="${(mY+gY)/2-28}" class="answer-tag" font-size="13">সম্পূর্ণ 12A</text>`;
+    // R2 branch : zero current, dangling to open terminal a
+    s += `<path d="M${r1X},${mY} L${aX-130},${mY}" class="zero"/>`;
+    s += `<path d="${hResistor(aX-130,mY,130)}" class="zero"/>`;
+    s += `<text x="${aX-65}" y="${mY-18}" class="lbl dimtext" text-anchor="middle">R2</text>`;
+    s += `<text x="${aX-65}" y="${mY+30}" class="val dimtext" text-anchor="middle">2 Ω , I₂=0</text>`;
+    s += `<path d="M${aX-130+130},${mY} L${aX},${mY}" class="zero"/>`;
+    s += nodeDot(aX,mY,'a',12,-10);
+    s += `<path d="M${srcX},${gY} L${aX},${gY}" class="flow" marker-end="url(#arrowOrange)"/>`;
+    s += groundSymbol(srcX,gY);
+    s += nodeDot(aX,gY,'b',12,20);
+    s += openStub(aX,mY,aX+50,160,'R_L অপসারিত');
+    s += `<text x="${(srcX+aX)/2}" y="300" text-anchor="middle" class="answer-tag" font-size="18">E_Th = I·R1 = 48 V</text>`;
+    return `<svg viewBox="0 0 660 330" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+  })(),
+  explain:`
+    <h2>৬. Example 2 — Step 4 (E<sub>Th</sub>)</h2>
+    <p class="step-note">a-b open থাকায় R<sub>2</sub>-এর মধ্য দিয়ে কোনো current যায় না (I<sub>2</sub>=0, উপরে ধূসর ড্যাশড লাইন)। সম্পূর্ণ 12A current R<sub>1</sub>-এর মধ্য দিয়ে ground-এ যায় (কমলা, অ্যানিমেটেড)।</p>
+    <div class="eqn">
+      V2 = I2·R2 = (0)(2 Ω) = 0 V<br>
+      E<sub>Th</sub> = V1 = I1·R1 = I·R1 = (12 A)(4 Ω) = 48 V
+    </div>
+    <div class="boxed-answer">E_Th = 48 V</div>
+  `
+});
+
+steps.push({
+  nav:"৭. Ex2: লোড",
+  title:"Example 2 — Step 5: Equivalent + Load",
+  svg:equivalentSVG("E_Th","48V","R_Th","6Ω","10Ω","3 A"),
+  explain:`
+    <h2>৭. Example 2 — Step 5 (Equivalent + Answer)</h2>
+    <p class="step-note">R<sub>Th</sub> সিরিজে E<sub>Th</sub> বসিয়ে equivalent circuit, এবং load R<sub>L</sub>=10 Ω জুড়ে দেওয়া হয়েছে। পুরো লুপে বাস্তব কারেন্ট প্রবাহিত হচ্ছে (কমলা, অ্যানিমেটেড)।</p>
+    <div class="eqn">
+      I<sub>L</sub> = E<sub>Th</sub> / (R<sub>Th</sub> + R<sub>L</sub>) = 48 V / (6 Ω + 10 Ω) = 48/16
+    </div>
+    <div class="boxed-answer">I_L = 3 A</div>
+  `
+});
+
+/* ---------- EXAMPLE 3 ---------- */
+/* Step 3 (R_Th): E1 shorted, R3 shorted-out (no effect), R1 || R2 */
+steps.push({
+  nav:"৮. Ex3: R_Th",
+  title:"Example 3 — Step 3: R_Th (E₁ শর্ট, R3 নিষ্ক্রিয়)",
+  svg:(()=>{
+    let s='';
+    const pX=200, pY=70, qX=380, gY=250, r3X=520;
+    s += nodeDot(pX,pY,'a',-18,-10);
+    s += `<path d="${vResistor(pX,pY,gY-pY)}" class="comp"/>`;
+    s += `<text x="${pX-40}" y="${(pY+gY)/2}" class="lbl">R1</text>`;
+    s += `<text x="${pX-40}" y="${(pY+gY)/2+20}" class="val">6 Ω</text>`;
+    s += `<path d="M${pX},${pY} L${pX+70},${pY}" class="comp"/>`;
+    s += `<path d="${hResistor(pX+70,pY,130)}" class="comp"/>`;
+    s += `<text x="${pX+135}" y="${pY-18}" class="lbl" text-anchor="middle">R2</text>`;
+    s += `<text x="${pX+135}" y="${pY+30}" class="val" text-anchor="middle">4 Ω</text>`;
+    s += `<path d="M${pX+200},${pY} L${qX},${pY}" class="comp"/>`;
+    s += vSource(qX,138,222,"E1","8V",true,true);
+    s += `<path d="M${qX},222 L${qX},${gY}" class="comp"/>`;
+    // R3 shorted-out branch
+    s += `<path d="M${qX},${pY} L${r3X},${pY}" class="dim"/>`;
+    s += `<path d="${vResistor(r3X,pY,gY-pY)}" class="dim"/>`;
+    s += `<path d="M${r3X-16},${pY+8} L${r3X+16},${gY-8}" class="dim" stroke-width="2"/>`;
+    s += `<path d="M${r3X+16},${pY+8} L${r3X-16},${gY-8}" class="dim" stroke-width="2"/>`;
+    s += `<text x="${r3X+34}" y="${(pY+gY)/2}" class="lbl dimtext">R3 = 2 Ω</text>`;
+    s += `<text x="${r3X+34}" y="${(pY+gY)/2+20}" class="answer-tag" font-size="13">শর্ট সার্কিট</text>`;
+    s += `<text x="${r3X+34}" y="${(pY+gY)/2+38}" class="val dimtext">(প্রভাব নেই)</text>`;
+    s += `<path d="M${r3X},${gY} L${qX},${gY}" class="dim"/>`;
+    // ground rail
+    s += `<path d="M130,${gY} L${r3X},${gY}" class="comp"/>`;
+    s += groundSymbol(260,gY);
+    s += nodeDot(260,gY,'b',10,22);
+    // open R4 (load) stub -- routed upward/left so it clears the R1 zigzag
+    s += openStub(pX,pY,90,22,'R_L অপসারিত');
+    s += `<text x="${qX}" y="300" text-anchor="middle" class="answer-tag" font-size="18">R_Th = R1 ∥ R2 = 2.4 Ω</text>`;
+    return `<svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+  })(),
+  explain:`
+    <h2>৮. Example 3 — Step 3 (R<sub>Th</sub>)</h2>
+    <p class="step-note">E<sub>1</sub>-কে short করলে ওই node সরাসরি ground-এ চলে যায় — এর ফলে R<sub>3</sub> (উপরে ধূসর, ক্রস-চিহ্নিত) ওই short-এর সাথে parallel হয়ে পুরোপুরি শর্ট হয়ে যায় ("Short circuited"), তাই R<sub>3</sub>-এর কোনো প্রভাব থাকে না। তখন a টার্মিনাল থেকে দেখা যায় R<sub>1</sub> ও R<sub>2</sub> দুটোই ground-এর সাথে parallel।</p>
+    <div class="eqn">
+      R<sub>Th</sub> = R1 ∥ R2 = (6 × 4)/(6+4) = 24/10 = 2.4 Ω
+    </div>
+    <div class="boxed-answer">R_Th = 2.4 Ω</div>
+  `
+});
+
+/* Step 4 (E_Th) */
+steps.push({
+  nav:"৯. Ex3: E_Th",
+  title:"Example 3 — Step 4: E_Th (E₁ সক্রিয়)",
+  svg:(()=>{
+    let s='';
+    const pX=200, pY=70, qX=380, gY=250, r3X=520;
+    s += nodeDot(pX,pY,'a',-18,-10);
+    s += `<path d="${vResistor(pX,pY,gY-pY)}" class="flow" marker-end="url(#arrowOrange)"/>`;
+    s += `<text x="${pX-40}" y="${(pY+gY)/2}" class="lbl">R1</text>`;
+    s += `<text x="${pX-40}" y="${(pY+gY)/2+20}" class="val">6 Ω</text>`;
+    s += `<path d="M${pX},${pY} L${pX+70},${pY}" class="flow"/>`;
+    s += `<path d="${hResistor(pX+70,pY,130)}" class="flow" marker-end="url(#arrowOrange)"/>`;
+    s += `<text x="${pX+135}" y="${pY-18}" class="lbl" text-anchor="middle">R2</text>`;
+    s += `<text x="${pX+135}" y="${pY+30}" class="val" text-anchor="middle">4 Ω</text>`;
+    s += `<path d="M${pX+200},${pY} L${qX},${pY}" class="flow" marker-end="url(#arrowOrange)"/>`;
+    s += vSource(qX,138,222,"E1","8V",false,false);
+    s += `<path d="M${qX},222 L${qX},${gY}" class="flow" marker-end="url(#arrowOrange)"/>`;
+    // R3: independent branch, not part of this derivation -- shown neutral/static (no fabricated current value)
+    s += `<path d="M${qX},${pY} L${r3X},${pY}" class="comp"/>`;
+    s += `<path d="${vResistor(r3X,pY,gY-pY)}" class="comp"/>`;
+    s += `<text x="${r3X+34}" y="${(pY+gY)/2}" class="lbl">R3 = 2 Ω</text>`;
+    s += `<text x="${r3X+34}" y="${(pY+gY)/2+20}" class="val" font-size="12.5">(এই ধাপের হিসাবে অপ্রাসঙ্গিক)</text>`;
+    s += `<path d="M${r3X},${gY} L${qX},${gY}" class="comp"/>`;
+    s += `<path d="M130,${gY} L${r3X},${gY}" class="flow" marker-end="url(#arrowOrange)"/>`;
+    s += groundSymbol(260,gY);
+    s += nodeDot(260,gY,'b',10,22);
+    s += openStub(pX,pY,90,22,'I=0 (লোড অপসারিত)');
+    s += `<text x="${(pX+qX)/2}" y="300" text-anchor="middle" class="answer-tag" font-size="17">I = 0.8A , E_Th = I·R1 = 4.8 V</text>`;
+    return `<svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+  })(),
+  explain:`
+    <h2>৯. Example 3 — Step 4 (E<sub>Th</sub>)</h2>
+    <p class="step-note">a-b open থাকায় (লোড সরানো) a terminal দিয়ে বাইরে কোনো current যায় না, তাই R<sub>1</sub> ও R<sub>2</sub>-এর মধ্য দিয়ে একই current সিরিজে বয়, যা E<sub>1</sub> উৎস থেকে আসে (কমলা, অ্যানিমেটেড)। R<sub>3</sub> একটা আলাদা, স্বাধীন branch — এই ধাপের হিসাবে এর প্রভাব নেই বলে ধূসর/স্থির দেখানো হয়েছে।</p>
+    <div class="eqn">
+      I = E1/(R1+R2) = 8 V/(6 Ω+4 Ω) = 0.8 A<br>
+      E<sub>Th</sub> = I × R1 = 0.8 A × 6 Ω = 4.8 V
+    </div>
+    <div class="boxed-answer">E_Th = 4.8 V</div>
+  `
+});
+
+steps.push({
+  nav:"১০. Ex3: লোড",
+  title:"Example 3 — Step 5: Equivalent + Load",
+  svg:equivalentSVG("E_Th","4.8V","R_Th","2.4Ω","3Ω","0.889 A"),
+  explain:`
+    <h2>১০. Example 3 — Step 5 (Equivalent + Answer)</h2>
+    <p class="step-note">R<sub>Th</sub> সিরিজে E<sub>Th</sub> বসিয়ে equivalent circuit, এবং load R<sub>L</sub>=3 Ω জুড়ে দেওয়া হয়েছে। পুরো লুপে বাস্তব কারেন্ট প্রবাহিত হচ্ছে (কমলা, অ্যানিমেটেড)।</p>
+    <div class="eqn">
+      I<sub>L</sub> = E<sub>Th</sub> / (R<sub>Th</sub> + R<sub>L</sub>) = 4.8 V / (2.4 Ω + 3 Ω) = 4.8/5.4
+    </div>
+    <div class="boxed-answer">I_L = 0.889 A</div>
+  `
+});
+
+/* ============ render & nav logic ============ */
+let current = 0;
+let playing = true;
+
+const navEl = document.getElementById('stepNav');
+const circuitWrap = document.getElementById('circuitWrap');
+const circuitTitle = document.getElementById('circuitTitle');
+const explainPanel = document.getElementById('explainPanel');
+const playBtn = document.getElementById('playBtn');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const progressLabel = document.getElementById('progressLabel');
+
+steps.forEach((st,i)=>{
+  const b = document.createElement('button');
+  b.textContent = st.nav;
+  b.addEventListener('click',()=>{ current=i; playing=true; render(); });
+  navEl.appendChild(b);
+});
+
+function render(){
+  const st = steps[current];
+  circuitTitle.textContent = st.title;
+  circuitWrap.innerHTML = st.svg;
+  circuitWrap.classList.toggle('paused', !playing);
+  explainPanel.innerHTML = st.explain;
+  Array.from(navEl.children).forEach((b,i)=> b.classList.toggle('active', i===current));
+  prevBtn.disabled = current===0;
+  nextBtn.disabled = current===steps.length-1;
+  progressLabel.textContent = `ধাপ ${current+1} / ${steps.length}`;
+  playBtn.textContent = playing? '⏸ Pause' : '▶ Play';
+}
+
+playBtn.addEventListener('click',()=>{
+  playing = !playing;
+  circuitWrap.classList.toggle('paused', !playing);
+  playBtn.textContent = playing? '⏸ Pause' : '▶ Play';
+});
+prevBtn.addEventListener('click',()=>{ if(current>0){ current--; playing=true; render(); } });
+nextBtn.addEventListener('click',()=>{ if(current<steps.length-1){ current++; playing=true; render(); } });
+
+render();
+</script>
+</body>
+</html>
