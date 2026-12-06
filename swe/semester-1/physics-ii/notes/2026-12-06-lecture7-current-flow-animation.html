@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Lecture 7 — Norton's Theorem ও Maximum Power Transfer (Current Flow Animation)</title>
+<style>
+  :root{
+    --orange:#e8622c; --orange-dark:#c44a14; --blue:#1d6fb8; --gray:#b4b4b4;
+    --ink:#222; --bg:#fbfaf8; --panel:#ffffff; --accent-bg:#fff4ec;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:0; background:var(--bg); color:var(--ink);
+    font-family:"Nirmala UI","Noto Sans Bengali","Segoe UI",sans-serif;
+  }
+  header{
+    background:linear-gradient(135deg,#1d6fb8,#2a4d7a); color:#fff;
+    padding:18px 24px;
+  }
+  header h1{margin:0 0 4px 0; font-size:22px;}
+  header p{margin:0; font-size:14px; opacity:0.9;}
+
+  nav#stepnav{
+    display:flex; flex-wrap:wrap; gap:6px; padding:10px 16px;
+    background:#eef2f7; border-bottom:2px solid #d7dde6;
+  }
+  nav#stepnav button{
+    font-family:inherit; font-size:12.5px; padding:7px 10px; border-radius:20px;
+    border:2px solid #c7d2e0; background:#fff; color:#333; cursor:pointer;
+    transition:all .15s ease; line-height:1.3;
+  }
+  nav#stepnav button:hover{ border-color:var(--blue); }
+  nav#stepnav button.active{
+    background:var(--blue); border-color:var(--blue); color:#fff; font-weight:700;
+  }
+
+  main{
+    display:flex; flex-wrap:wrap; gap:18px; padding:18px 20px; align-items:flex-start;
+  }
+  #stage{
+    flex:1 1 560px; min-width:320px; background:var(--panel); border-radius:12px;
+    border:1px solid #e0e0e0; box-shadow:0 1px 4px rgba(0,0,0,0.06); padding:12px;
+  }
+  #stage .stage-head{
+    display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;
+  }
+  #stage .stage-head h2{font-size:16px; margin:0; color:var(--orange-dark);}
+  #playpause{
+    font-family:inherit; font-size:13px; padding:6px 14px; border-radius:8px;
+    border:2px solid var(--orange); background:var(--accent-bg); color:var(--orange-dark);
+    cursor:pointer; font-weight:700;
+  }
+  #playpause:hover{ background:var(--orange); color:#fff; }
+  #svgwrap{ width:100%; overflow:hidden; }
+  svg#circuit-svg{ width:100%; height:auto; display:block; }
+
+  #explain{
+    flex:1 1 380px; min-width:300px; background:var(--panel); border-radius:12px;
+    border:1px solid #e0e0e0; box-shadow:0 1px 4px rgba(0,0,0,0.06); padding:16px 18px;
+    font-size:15px; line-height:1.7;
+  }
+  #explain h2{ font-size:17px; color:var(--blue); margin-top:0; }
+  #explain .eq{ background:#f6f8fb; border-left:4px solid var(--blue); padding:8px 12px; margin:10px 0; border-radius:4px; font-size:15px;}
+  .hl{
+    display:inline-block; background:var(--accent-bg); color:var(--orange-dark);
+    padding:3px 10px; border:2px solid var(--orange); border-radius:7px; font-weight:700;
+    margin:2px 2px;
+  }
+  .muted{color:#888; font-size:13.5px;}
+
+  footer{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:14px 20px 26px 20px; gap:10px;
+  }
+  footer button{
+    font-family:inherit; font-size:15px; padding:10px 22px; border-radius:9px;
+    border:none; background:var(--blue); color:#fff; cursor:pointer; font-weight:700;
+  }
+  footer button:disabled{ background:#ccc; cursor:default; }
+  footer #counter{ font-size:14px; color:#555; }
+
+  /* ---- SVG element styles ---- */
+  .wire{ stroke:#333; stroke-width:2.5; fill:none; stroke-linecap:round; }
+  .wire.gray{ stroke:#c2c2c2; }
+  .res{ stroke:#222; stroke-width:2.6; fill:none; }
+  .res.gray{ stroke:#c2c2c2; }
+  .flow{ stroke:var(--orange) !important; stroke-width:4; stroke-dasharray:8 7; animation:flowmove 0.8s linear infinite; }
+  svg.anim-paused .flow{ animation-play-state:paused; }
+  @keyframes flowmove{ to{ stroke-dashoffset:-30; } }
+  .src{ fill:#fff; stroke:#222; stroke-width:2.6; }
+  .src.gray{ stroke:#c2c2c2; }
+  .lbl{ font-family:"Nirmala UI","Noto Sans Bengali","Segoe UI",sans-serif; font-size:15px; fill:#222; }
+  .lbl.small{ font-size:12.5px; fill:#888; }
+  .lbl.gray{ fill:#aaa; }
+  .term-label{ font-family:"Nirmala UI","Noto Sans Bengali","Segoe UI",sans-serif; font-size:16px; font-weight:700; fill:var(--blue); }
+  .dot{ fill:var(--blue); stroke:none; }
+  .valuebox text{ font-weight:700; }
+  .boxlbl{ font-size:16px; font-weight:700; fill:var(--orange-dark); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Physics II — Lecture 7: Norton's Theorem ও Maximum Power Transfer Theorem</h1>
+  <p>Current-flow animation দিয়ে বোঝা — Phy 4143, Islamic University of Technology</p>
+</header>
+
+<nav id="stepnav"></nav>
+
+<main>
+  <section id="stage">
+    <div class="stage-head">
+      <h2 id="stage-title"></h2>
+      <button id="playpause">⏸ Pause</button>
+    </div>
+    <div id="svgwrap">
+      <svg id="circuit-svg" viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <symbol id="res" viewBox="0 0 60 20">
+            <path d="M0,10 L8,10 L14,0 L22,20 L30,0 L38,20 L46,0 L52,10 L60,10" fill="none"/>
+          </symbol>
+          <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="7.5" refY="5" orient="auto">
+            <path d="M0,0.5 L9,5 L0,9.5 Z" fill="#e8622c"/>
+          </marker>
+          <marker id="arrowblk" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.5" refY="4.5" orient="auto">
+            <path d="M0,0.5 L8,4.5 L0,8.5 Z" fill="#222"/>
+          </marker>
+          <marker id="arrowgray" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.5" refY="4.5" orient="auto">
+            <path d="M0,0.5 L8,4.5 L0,8.5 Z" fill="#bbb"/>
+          </marker>
+        </defs>
+        <g id="scene"></g>
+      </svg>
+    </div>
+  </section>
+
+  <section id="explain">
+    <h2 id="explain-title"></h2>
+    <div id="explain-body"></div>
+  </section>
+</main>
+
+<footer>
+  <button id="prevBtn">&larr; আগের ধাপ</button>
+  <span id="counter"></span>
+  <button id="nextBtn">পরের ধাপ &rarr;</button>
+</footer>
+
+<script>
+/* ===================== SVG helper library ===================== */
+function resH(x1,y,x2,label,cls){ cls=cls||'';
+  var textCls = cls.indexOf('gray')>-1 ? 'gray' : '';
+  var len=x2-x1, midx=(x1+x2)/2;
+  return '<use href="#res" xlink:href="#res" x="'+x1+'" y="'+(y-10)+'" width="'+len+'" height="20" class="res '+cls+'"></use>'+
+         '<text x="'+midx+'" y="'+(y-16)+'" text-anchor="middle" class="lbl '+textCls+'">'+label+'</text>';
+}
+function resV(x,y1,y2,label,cls){ cls=cls||'';
+  var textCls = cls.indexOf('gray')>-1 ? 'gray' : '';
+  var len=y2-y1, midy=(y1+y2)/2;
+  return '<g transform="translate('+x+' '+y1+') rotate(90)"><use href="#res" xlink:href="#res" x="0" y="-10" width="'+len+'" height="20" class="res '+cls+'"></use></g>'+
+         '<text x="'+(x+18)+'" y="'+(midy+5)+'" text-anchor="start" class="lbl '+textCls+'">'+label+'</text>';
+}
+function wire(x1,y1,x2,y2,cls){ cls=cls||'';
+  var marker = cls.indexOf('flow')>-1 ? 'marker-end="url(#arrow)"' : '';
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="wire '+cls+'" '+marker+'/>';
+}
+function dotTerm(x,y,label,dx,dy){ dx=dx||14; dy=dy||5;
+  return '<circle cx="'+x+'" cy="'+y+'" r="5" class="dot"/><text x="'+(x+dx)+'" y="'+(y+dy)+'" class="term-label">'+label+'</text>';
+}
+function openTerm(x,y,label,dx,dy){ dx=dx===undefined?14:dx; dy=dy===undefined?5:dy;
+  return '<circle cx="'+x+'" cy="'+y+'" r="7" fill="#fff" stroke="#1d6fb8" stroke-width="2.5"/><text x="'+(x+dx)+'" y="'+(y+dy)+'" class="term-label">'+label+'</text>';
+}
+function gnd(x,y){
+  return '<line x1="'+x+'" y1="'+y+'" x2="'+x+'" y2="'+(y+9)+'" class="wire"/>'+
+  '<line x1="'+(x-12)+'" y1="'+(y+9)+'" x2="'+(x+12)+'" y2="'+(y+9)+'" stroke="#333" stroke-width="2.5"/>'+
+  '<line x1="'+(x-7)+'" y1="'+(y+15)+'" x2="'+(x+7)+'" y2="'+(y+15)+'" stroke="#333" stroke-width="2.5"/>'+
+  '<line x1="'+(x-3)+'" y1="'+(y+21)+'" x2="'+(x+3)+'" y2="'+(y+21)+'" stroke="#333" stroke-width="2.5"/>';
+}
+function vsrc(cx,cy,label,cls){ cls=cls||'';
+  return '<circle cx="'+cx+'" cy="'+cy+'" r="22" class="src '+cls+'"/>'+
+  '<text x="'+cx+'" y="'+(cy-26)+'" text-anchor="middle" class="lbl" font-weight="700">+</text>'+
+  '<text x="'+cx+'" y="'+(cy+34)+'" text-anchor="middle" class="lbl" font-weight="700">−</text>'+
+  '<text x="'+(cx+32)+'" y="'+(cy+5)+'" text-anchor="start" class="lbl">'+label+'</text>';
+}
+function vsrcH(cx,cy,label,cls){ cls=cls||'';
+  return '<circle cx="'+cx+'" cy="'+cy+'" r="18" class="src '+cls+'"/>'+
+  '<text x="'+(cx-28)+'" y="'+(cy+5)+'" text-anchor="middle" class="lbl" font-weight="700">+</text>'+
+  '<text x="'+(cx+28)+'" y="'+(cy+5)+'" text-anchor="middle" class="lbl" font-weight="700">−</text>'+
+  '<text x="'+cx+'" y="'+(cy-26)+'" text-anchor="middle" class="lbl">'+label+'</text>';
+}
+function isrcV(cx,cy,label,cls,dir){ cls=cls||''; dir=dir||1;
+  var y1=dir===1?cy+11:cy-11, y2=dir===1?cy-11:cy+11;
+  var mk = cls? 'url(#arrowgray)':'url(#arrowblk)';
+  var stroke = cls? '#c2c2c2':'#222';
+  return '<circle cx="'+cx+'" cy="'+cy+'" r="22" class="src '+cls+'"/>'+
+  '<line x1="'+cx+'" y1="'+y1+'" x2="'+cx+'" y2="'+y2+'" stroke="'+stroke+'" stroke-width="2.2" marker-end="'+mk+'"/>'+
+  '<text x="'+(cx+32)+'" y="'+(cy+5)+'" text-anchor="start" class="lbl">'+label+'</text>';
+}
+function isrcH(cx,cy,label,cls,dir){ cls=cls||''; dir=dir||1;
+  var x1=dir===1?cx-11:cx+11, x2=dir===1?cx+11:cx-11;
+  var mk = cls? 'url(#arrowgray)':'url(#arrowblk)';
+  var stroke = cls? '#c2c2c2':'#222';
+  return '<circle cx="'+cx+'" cy="'+cy+'" r="20" class="src '+cls+'"/>'+
+  '<line x1="'+x1+'" y1="'+cy+'" x2="'+x2+'" y2="'+cy+'" stroke="'+stroke+'" stroke-width="2.2" marker-end="'+mk+'"/>'+
+  '<text x="'+cx+'" y="'+(cy-28)+'" text-anchor="middle" class="lbl">'+label+'</text>';
+}
+function openGapH(cx,cy,label){
+  return '<circle cx="'+(cx-16)+'" cy="'+cy+'" r="4" fill="#bbb"/><circle cx="'+(cx+16)+'" cy="'+cy+'" r="4" fill="#bbb"/>'+
+  '<text x="'+cx+'" y="'+(cy-14)+'" text-anchor="middle" class="lbl gray">'+label+'</text>';
+}
+function bypass(x,yTop,yBot,label){
+  var midy=(yTop+yBot)/2;
+  return '<line x1="'+x+'" y1="'+yTop+'" x2="'+x+'" y2="'+yBot+'" stroke="#c2c2c2" stroke-width="3"/>'+
+  '<text x="'+(x-10)+'" y="'+midy+'" text-anchor="middle" class="lbl gray" transform="rotate(-90 '+(x-10)+' '+midy+')">'+label+'</text>';
+}
+function box(x,y,w,h,text){
+  return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="#fff4ec" stroke="#e8622c" stroke-width="2" class="valuebox"/>'+
+  '<text x="'+(x+w/2)+'" y="'+(y+h/2+6)+'" text-anchor="middle" class="boxlbl">'+text+'</text>';
+}
+function txt(x,y,s,cls,anchor){ return '<text x="'+x+'" y="'+y+'" text-anchor="'+(anchor||'middle')+'" class="'+(cls||'lbl')+'">'+s+'</text>'; }
+
+/* ===================== Step scenes ===================== */
+var STEPS = [];
+
+/* ---- STEP 1: Norton ধারণা ---- */
+STEPS.push({
+  nav:"১. Norton ধারণা",
+  title:"Norton's Theorem — মূল ধারণা",
+  viewBox:"0 0 700 320",
+  svg:function(){
+    var s='';
+    s+='<rect x="30" y="80" width="150" height="140" rx="10" fill="#eef3fb" stroke="#7a93b8" stroke-width="2"/>';
+    s+=txt(105,140,'Linear','lbl',"middle");
+    s+=txt(105,160,'Two-terminal','lbl',"middle");
+    s+=txt(105,180,'Network','lbl',"middle");
+    s+=wire(180,100,250,100);
+    s+=wire(180,220,250,220);
+    s+=openTerm(250,100,'a',14,-8);
+    s+=openTerm(250,220,'b',14,16);
+    s+=resV(250,100,220,'R_L');
+    s+='<path d="M335,160 L410,160" stroke="#1d6fb8" stroke-width="3" marker-end="url(#arrowblk)" fill="none"/>';
+    s+=txt(372,142,'Norton সমতুল্য','term-label',"middle");
+    // right panel
+    s+=wire(460,100,460,120,'flow');
+    s+=isrcV(460,160,'I_N','',1);
+    s+=wire(460,200,460,220,'flow');
+    s+=gnd(460,228);
+    s+=wire(460,100,545,100,'flow');
+    s+=resV(545,100,220,'R_N','');
+    s+=wire(545,100,545,100);
+    s+=wire(460,220,545,220,'flow');
+    s+=wire(545,100,650,100,'flow');
+    s+=wire(545,220,650,220,'flow');
+    s+=openTerm(650,100,'a',14,-8);
+    s+=openTerm(650,220,'b',14,16);
+    // relabel RL at far right conceptually same as left RL (reuse terminals)
+    return s;
+  },
+  explain:function(){
+    return '<div class="eq">যেকোনো <b>linear two-terminal network</b>-কে একটা সমতুল্য circuit দিয়ে প্রতিস্থাপন করা যায়, যেখানে একটা current source '+
+    '<span class="hl">I<sub>N</sub></span> একটা resistor <span class="hl">R<sub>N</sub></span>-এর সাথে parallel-এ থাকে।</div>'+
+    '<p><b>ধাপসমূহ (Norton\'s Theorem প্রয়োগের পদ্ধতি):</b></p>'+
+    '<ol>'+
+    '<li>Load resistor R<sub>L</sub> বাদ দিয়ে বাকি network-টা আলাদা করো।</li>'+
+    '<li>বাকি network-এর দুটো terminal a, b চিহ্নিত করো।</li>'+
+    '<li>সব independent source জিরো করে (voltage source → short, current source → open) a-b-এর মধ্যে resistance বের করো — এটাই <span class="hl">R<sub>N</sub></span>।</li>'+
+    '<li>সব source আবার বসিয়ে a-b শর্ট করলে যে current পাওয়া যায়, সেটাই <span class="hl">I<sub>N</sub></span> (short-circuit current)।</li>'+
+    '<li>Norton সমতুল্য circuit আঁকো (I<sub>N</sub> parallel R<sub>N</sub>) এবং R<sub>L</sub> জুড়ে দাও — I<sub>L</sub> = I<sub>N</sub>R<sub>N</sub>/(R<sub>N</sub>+R<sub>L</sub>)।</li>'+
+    '</ol>'+
+    '<p class="muted">পরের ধাপগুলোতে দুটো উদাহরণে এই পদ্ধতি ধাপে-ধাপে প্রয়োগ করে দেখানো হয়েছে।</p>';
+  }
+});
+
+/* ---- STEP 2: Norton Ex1 - R_N ---- */
+STEPS.push({
+  nav:"২. উদাহরণ১: R_N",
+  title:"Norton উদাহরণ ১ — ধাপ ৩: R_N বের করা",
+  viewBox:"0 0 700 340",
+  svg:function(){
+    var s='';
+    s+=bypass(65,90,270,'শর্ট');
+    s+=wire(100,90,100,270);
+    s+=vsrc(100,180,'E₁ (9V)','gray');
+    s+=wire(100,90,180,90);
+    s+=resH(180,90,280,'R₁=3Ω');
+    s+=wire(280,90,330,90);
+    s+=resV(330,90,270,'R₂=6Ω');
+    s+=wire(330,90,560,90);
+    s+=wire(100,270,560,270);
+    s+=openTerm(560,90,'a');
+    s+=openTerm(560,270,'b',14,16);
+    s+='<path d="M620,180 L562,180" stroke="#1d6fb8" stroke-width="3" marker-end="url(#arrowblk)" fill="none"/>';
+    s+=txt(620,165,'R_N','term-label','start');
+    s+=box(575,195,110,42,'R_N = 2 Ω');
+    return s;
+  },
+  explain:function(){
+    return '<p><b>E<sub>1</sub>=9V, R<sub>1</sub>=3Ω, R<sub>2</sub>=6Ω, R<sub>L</sub>=10Ω</b> — এই নেটওয়ার্কের Norton সমতুল্য বের করা হচ্ছে।</p>'+
+    '<div class="eq">E<sub>1</sub> শর্ট করলে R<sub>1</sub> ও R<sub>2</sub> parallel হয়ে যায়:<br>'+
+    'R<sub>N</sub> = R<sub>1</sub> ∥ R<sub>2</sub> = (3Ω)(6Ω)/(3Ω+6Ω)</div>'+
+    '<p>উত্তর: <span class="hl">R<sub>N</sub> = 2 Ω</span></p>'+
+    '<p class="muted">সোর্স শর্ট করা হয়েছে (ধূসর বৃত্ত + "শর্ট" লাইন) — কোনো current প্রবাহিত হচ্ছে না, শুধু resistance মাপা হচ্ছে, তাই পুরো সার্কিট static।</p>';
+  }
+});
+
+/* ---- STEP 3: Norton Ex1 - I_N ---- */
+STEPS.push({
+  nav:"৩. উদাহরণ১: I_N",
+  title:"Norton উদাহরণ ১ — ধাপ ৪: I_N বের করা (a-b শর্ট)",
+  viewBox:"0 0 700 340",
+  svg:function(){
+    var s='';
+    s+=wire(100,90,100,270,'flow');
+    s+=vsrc(100,180,'E₁=9V');
+    s+=wire(100,90,180,90,'flow');
+    s+=resH(180,90,280,'R₁=3Ω','flow');
+    s+=wire(280,90,560,90,'flow');
+    s+=resV(330,90,270,'R₂=6Ω (0A)','gray');
+    s+=wire(100,270,330,270,'gray');
+    s+=wire(330,270,560,270,'gray');
+    s+=wire(560,90,560,270,'flow');
+    s+=dotTerm(560,90,'a',-24,-10);
+    s+=dotTerm(560,270,'b',-24,20);
+    s+=box(575,160,115,45,'I_N = 3 A');
+    s+=txt(632,145,'(a-b শর্ট)','lbl small','middle');
+    return s;
+  },
+  explain:function(){
+    return '<div class="eq">a-b শর্ট করলে top node সরাসরি 0V-এ চলে যায়, তাই R<sub>2</sub>-এর মধ্য দিয়ে কোনো current যায় না — সব current R<sub>1</sub> দিয়েই শর্টে চলে যায়:<br>'+
+    'I<sub>N</sub> = E<sub>1</sub>/R<sub>1</sub> = 9V / 3Ω</div>'+
+    '<p>উত্তর: <span class="hl">I<sub>N</sub> = 3 A</span></p>'+
+    '<p class="muted"><b>R<sub>2</sub> gray/static</b> দেখানো হয়েছে কারণ এর মধ্য দিয়ে শূন্য current যায় — সব 3A current E<sub>1</sub> → R<sub>1</sub> → শর্ট-ওয়্যার পথেই (কমলা, animated) প্রবাহিত হচ্ছে।</p>';
+  }
+});
+
+/* ---- STEP 4: Norton Ex1 - I_L + conversion ---- */
+STEPS.push({
+  nav:"৪. উদাহরণ১: I_L",
+  title:"Norton উদাহরণ ১ — ধাপ ৫: I_L ও Thevenin রূপান্তর",
+  viewBox:"0 0 700 340",
+  svg:function(){
+    var s='';
+    s+=wire(150,100,150,120,'flow');
+    s+=isrcV(150,160,'I_N=3A','',1);
+    s+=wire(150,200,150,220,'flow');
+    s+=gnd(150,228);
+    s+=wire(150,100,320,100,'flow');
+    s+=resV(320,100,220,'R_N=2Ω','flow');
+    s+=wire(150,220,320,220,'flow');
+    s+=wire(320,100,520,100,'flow');
+    s+=resV(520,100,220,'R_L=10Ω','flow');
+    s+=wire(320,220,520,220,'flow');
+    s+=dotTerm(520,100,'a',14,-10);
+    s+=dotTerm(520,220,'b',14,20);
+    s+=box(540,255,150,40,'I_L = 0.5 A');
+    s+=txt(350,300,'R_Th=R_N=2Ω,  E_Th=I_NR_N=6V','lbl small','middle');
+    return s;
+  },
+  explain:function(){
+    return '<div class="eq">R<sub>L</sub>=10Ω হলে:<br>I<sub>L</sub> = I<sub>N</sub>R<sub>N</sub>/(R<sub>N</sub>+R<sub>L</sub>) = (3A)(2Ω)/(2Ω+10Ω)</div>'+
+    '<p>উত্তর: <span class="hl">I_L = 0.5 A</span></p>'+
+    '<div class="eq"><b>Norton → Thevenin রূপান্তর:</b><br>R<sub>Th</sub> = R<sub>N</sub> = 2Ω &nbsp;&nbsp; E<sub>Th</sub> = I<sub>N</sub>R<sub>N</sub> = (3A)(2Ω)</div>'+
+    '<p>উত্তর: <span class="hl">R_Th = 2 Ω</span> &nbsp; <span class="hl">E_Th = 6 V</span></p>';
+  }
+});
+
+/* ---- STEP 5: Norton Ex2 - R_N ---- */
+STEPS.push({
+  nav:"৫. উদাহরণ২: R_N",
+  title:"Norton উদাহরণ ২ — ধাপ ৩: R_N বের করা (I ওপেন)",
+  viewBox:"0 0 700 340",
+  svg:function(){
+    var s='';
+    s+=wire(250,90,420,90);
+    s+=resH(250,90,420,'R₁=5Ω');
+    s+=openGapH(335,150,'I (ওপেন)');
+    s+=wire(250,120,250,150); s+=wire(250,150,335-16,150);
+    s+=wire(335+16,150,420,150); s+=wire(420,150,420,90);
+    s+=resV(250,90,270,'R₂=4Ω');
+    s+=gnd(250,270);
+    s+=wire(420,90,560,90);
+    s+=wire(250,270,560,270);
+    s+=openTerm(560,90,'a');
+    s+=openTerm(560,270,'b',14,16);
+    s+='<path d="M620,180 L562,180" stroke="#1d6fb8" stroke-width="3" marker-end="url(#arrowblk)" fill="none"/>';
+    s+=txt(620,165,'R_N','term-label','start');
+    s+=box(575,195,110,42,'R_N = 9 Ω');
+    return s;
+  },
+  explain:function(){
+    return '<p><b>R<sub>1</sub>=5Ω, R<sub>2</sub>=4Ω, I=10A, R<sub>L</sub>=9Ω</b> — 9Ω resistor-এর বাইরে বাকি network-এর Norton সমতুল্য বের করা হচ্ছে।</p>'+
+    '<div class="eq">current source I open করে দিলে R<sub>1</sub> ও R<sub>2</sub> সিরিজে চলে আসে (a থেকে b পর্যন্ত):<br>'+
+    'R<sub>N</sub> = R<sub>1</sub> + R<sub>2</sub> = 5Ω + 4Ω</div>'+
+    '<p>উত্তর: <span class="hl">R_N = 9 Ω</span></p>'+
+    '<p class="muted">current source open (ধূসর গ্যাপ) — তাই R<sub>1</sub> branch টা শুধু R<sub>2</sub>-এর সাথে সিরিজে থাকে; কোনো current প্রবাহ নেই।</p>';
+  }
+});
+
+/* ---- STEP 6: Norton Ex2 - I_N ---- */
+STEPS.push({
+  nav:"৬. উদাহরণ২: I_N",
+  title:"Norton উদাহরণ ২ — ধাপ ৪: I_N বের করা (a-b শর্ট)",
+  viewBox:"0 0 700 340",
+  svg:function(){
+    var s='';
+    s+=wire(250,90,420,90,'flow');
+    s+=resH(250,90,420,'R₁=5Ω','flow');
+    s+=wire(250,120,250,150,'flow'); s+=wire(250,150,319,150,'flow');
+    s+=isrcH(335,150,'I=10A','',1);
+    s+=wire(351,150,420,150,'flow'); s+=wire(420,150,420,90,'flow');
+    s+=resV(250,90,270,'R₂=4Ω','flow');
+    s+=gnd(250,270);
+    s+=wire(420,90,560,90,'flow');
+    s+=wire(250,270,560,270,'flow');
+    s+=wire(560,90,560,270,'flow');
+    s+=dotTerm(560,90,'a',-24,-10);
+    s+=dotTerm(560,270,'b',-24,20);
+    s+=box(575,150,120,45,'I_N = 5.56 A');
+    return s;
+  },
+  explain:function(){
+    return '<div class="eq">a-b শর্ট করে current-divider প্রয়োগ করলে:<br>'+
+    'I<sub>N</sub> = R<sub>1</sub>I/(R<sub>1</sub>+R<sub>2</sub>) = (5Ω)(10A)/(5Ω+4Ω) = 50A/9</div>'+
+    '<p>উত্তর: <span class="hl">I_N ≈ 5.56 A</span></p>'+
+    '<p class="muted">current source সক্রিয় এবং a-b শর্ট — current R<sub>1</sub>, R<sub>2</sub> ও শর্ট-ওয়্যার দিয়ে ঘুরে চলাচল করে (current-divider অনুযায়ী বিভক্ত হয়)।</p>';
+  }
+});
+
+/* ---- STEP 7: Norton Ex2 - I_L ---- */
+STEPS.push({
+  nav:"৭. উদাহরণ২: I_L",
+  title:"Norton উদাহরণ ২ — ধাপ ৫: I_L বের করা",
+  viewBox:"0 0 700 340",
+  svg:function(){
+    var s='';
+    s+=wire(150,100,150,120,'flow');
+    s+=isrcV(150,160,'I_N=5.56A','',1);
+    s+=wire(150,200,150,220,'flow');
+    s+=gnd(150,228);
+    s+=wire(150,100,320,100,'flow');
+    s+=resV(320,100,220,'R_N=9Ω','flow');
+    s+=wire(150,220,320,220,'flow');
+    s+=wire(320,100,520,100,'flow');
+    s+=resV(520,100,220,'R_L=9Ω','flow');
+    s+=wire(320,220,520,220,'flow');
+    s+=dotTerm(520,100,'a',14,-10);
+    s+=dotTerm(520,220,'b',14,20);
+    s+=box(540,255,150,40,'I_L = 2.78 A');
+    return s;
+  },
+  explain:function(){
+    return '<div class="eq">Norton সমতুল্য (I<sub>N</sub>=5.56A, R<sub>N</sub>=9Ω) বসিয়ে R<sub>L</sub>=9Ω জুড়ে দিলে:<br>'+
+    'I<sub>L</sub> = I<sub>N</sub>R<sub>N</sub>/(R<sub>N</sub>+R<sub>L</sub>) = (5.56A)(9Ω)/(9Ω+9Ω) = I<sub>N</sub>/2</div>'+
+    '<p>উত্তর: <span class="hl">I_L ≈ 2.78 A</span></p>'+
+    '<p class="muted">R<sub>N</sub> ও R<sub>L</sub> সমান (9Ω করে) বলে I<sub>N</sub> ঠিক দুই ভাগে সমানভাবে ভাগ হয়ে যাচ্ছে — দুটো branch-ই animated।</p>';
+  }
+});
+
+/* ---- STEP 8: MPT concept + proof + graph ---- */
+STEPS.push({
+  nav:"৮. MPT ধারণা",
+  title:"Maximum Power Transfer Theorem — ধারণা ও প্রমাণ",
+  viewBox:"0 0 700 430",
+  svg:function(){
+    var s='';
+    s+=wire(110,78,110,100,'flow');
+    s+=vsrc(110,130,'E_Th');
+    s+=wire(110,160,110,182,'flow');
+    s+=wire(110,78,200,78,'flow');
+    s+=resH(200,78,340,'R_Th','flow');
+    s+=wire(340,78,560,78,'flow');
+    s+=resV(560,78,182,'R_L=R_Th','flow');
+    s+=wire(110,182,560,182,'flow');
+    s+=txt(450,60,'I','lbl','middle');
+    // graph
+    s+='<line x1="130" y1="400" x2="620" y2="400" stroke="#333" stroke-width="2" marker-end="url(#arrowblk)"/>';
+    s+='<line x1="130" y1="400" x2="130" y2="230" stroke="#333" stroke-width="2" marker-end="url(#arrowblk)"/>';
+    s+=txt(118,228,'p','lbl','middle');
+    s+=txt(635,405,'R_L','lbl','middle');
+    s+='<path d="M140,393 C200,260 265,250 330,250 C400,250 470,300 530,355 C560,375 585,388 605,394" stroke="#d6321f" stroke-width="3" fill="none"/>';
+    s+='<line x1="330" y1="250" x2="330" y2="400" stroke="#1d6fb8" stroke-width="1.6" stroke-dasharray="5 4"/>';
+    s+='<line x1="130" y1="250" x2="330" y2="250" stroke="#1d6fb8" stroke-width="1.6" stroke-dasharray="5 4"/>';
+    s+='<circle cx="330" cy="250" r="5" fill="#e8622c"/>';
+    s+=txt(95,254,'p_max','lbl small','middle');
+    s+=txt(330,418,'R_Th = R_L (বা R_N = R_L)','lbl','middle');
+    return s;
+  },
+  explain:function(){
+    return '<div class="eq">Load resistance R<sub>L</sub>, source-এর Thevenin resistance R<sub>Th</sub> (বা Norton resistance R<sub>N</sub>)-এর সমান হলে load-এ সর্বোচ্চ power transfer হয়।</div>'+
+    '<p><b>প্রমাণ (Thevenin দৃষ্টিকোণ থেকে):</b></p>'+
+    '<div class="eq">I<sub>L</sub> = E<sub>Th</sub>/(R<sub>Th</sub>+R<sub>L</sub>) = E<sub>Th</sub>/(2R<sub>Th</sub>) &nbsp;(R<sub>L</sub>=R<sub>Th</sub> বসালে)<br>'+
+    'P<sub>L</sub> = I<sub>L</sub>²R<sub>L</sub> = (E<sub>Th</sub>/2R<sub>Th</sub>)² R<sub>Th</sub></div>'+
+    '<p><span class="hl">P_Lmax = E_Th² / 4R_Th</span></p>'+
+    '<p>Norton দৃষ্টিকোণ থেকে একইভাবে (R<sub>L</sub>=R<sub>N</sub>): <span class="hl">P_Lmax = I_N²R_N / 4</span></p>'+
+    '<p class="muted">গ্রাফে দেখা যায়, R<sub>L</sub>=R<sub>Th</sub> (বা R<sub>N</sub>)-এর ঠিক ওই বিন্দুতেই power একটামাত্র সর্বোচ্চ মান (p<sub>max</sub>) পায় — আগে-পরে যেকোনো দিকে গেলে power কমে যায়।</p>';
+  }
+});
+
+/* ---- STEP 9: MPT Ex1 - R_Th ---- */
+STEPS.push({
+  nav:"৯. MPT১: R_Th",
+  title:"MPT উদাহরণ ১ — R_Th বের করা (E শর্ট)",
+  viewBox:"0 0 700 340",
+  svg:function(){
+    var s='';
+    s+=bypass(65,90,270,'শর্ট');
+    s+=wire(100,90,100,270);
+    s+=vsrc(100,180,'E=12V','gray');
+    s+=wire(100,90,160,90);
+    s+=resH(160,90,260,'R₁=6Ω');
+    s+=wire(260,90,290,90);
+    s+=resH(290,90,390,'R₃=8Ω');
+    s+=wire(390,90,560,90);
+    s+=resV(290,90,270,'R₂=3Ω');
+    s+=wire(100,270,560,270);
+    s+=openTerm(560,90,'a');
+    s+=openTerm(560,270,'b',14,16);
+    s+='<path d="M620,180 L562,180" stroke="#1d6fb8" stroke-width="3" marker-end="url(#arrowblk)" fill="none"/>';
+    s+=txt(620,165,'R_Th','term-label','start');
+    s+=box(575,195,110,42,'R_Th=10Ω');
+    return s;
+  },
+  explain:function(){
+    return '<p><b>E=12V, R<sub>1</sub>=6Ω, R<sub>2</sub>=3Ω, R<sub>3</sub>=8Ω</b> — R<sub>L</sub>-এর জন্য maximum power transfer শর্ত বের করা হচ্ছে।</p>'+
+    '<div class="eq">E শর্ট করে terminal দুটো থেকে দেখলে R<sub>3</sub> সিরিজে, আর R<sub>1</sub>∥R<sub>2</sub> তার সাথে সিরিজে:<br>'+
+    'R<sub>Th</sub> = R<sub>3</sub> + R<sub>1</sub>∥R<sub>2</sub> = 8Ω + (6Ω)(3Ω)/(6Ω+3Ω) = 8Ω+2Ω</div>'+
+    '<p>উত্তর: <span class="hl">R_Th = 10 Ω</span>, তাই <span class="hl">R_L = 10 Ω</span></p>';
+  }
+});
+
+/* ---- STEP 10: MPT Ex1 - E_Th ---- */
+STEPS.push({
+  nav:"১০. MPT১: E_Th",
+  title:"MPT উদাহরণ ১ — E_Th বের করা (R_L খোলা)",
+  viewBox:"0 0 700 340",
+  svg:function(){
+    var s='';
+    s+=wire(100,90,100,270,'flow');
+    s+=vsrc(100,180,'E=12V');
+    s+=wire(100,90,160,90,'flow');
+    s+=resH(160,90,260,'R₁=6Ω','flow');
+    s+=wire(260,90,290,90,'flow');
+    s+=resH(290,90,390,'R₃=8Ω (I=0, V₃=0)','gray');
+    s+=wire(390,90,560,90,'gray');
+    s+=resV(290,90,270,'R₂=3Ω','flow');
+    s+=wire(290,270,100,270,'flow');
+    s+=openTerm(560,90,'a');
+    s+=openTerm(560,270,'b',14,16);
+    s+='<line x1="560" y1="100" x2="560" y2="260" stroke="#1d6fb8" stroke-width="1.6" stroke-dasharray="5 4"/>';
+    s+=box(575,160,115,42,'E_Th = 4 V');
+    return s;
+  },
+  explain:function(){
+    return '<div class="eq">R<sub>L</sub> খুলে দিলে R<sub>3</sub>-এর মধ্য দিয়ে কোনো current যায় না (I=0, তাই V<sub>3</sub>=0), ফলে E<sub>Th</sub> আসলে R<sub>1</sub>-R<sub>2</sub> voltage-divider-এর ফল:<br>'+
+    'E<sub>Th</sub> = R<sub>2</sub>E/(R<sub>1</sub>+R<sub>2</sub>) = (3Ω)(12V)/(3Ω+6Ω) = 36V/9</div>'+
+    '<p>উত্তর: <span class="hl">E_Th = 4 V</span></p>'+
+    '<p class="muted">R<sub>3</sub> ও a-টার্মিনালের branch gray/static — ওখানে current নেই (dead-end, R<sub>L</sub> খোলা)। আসল current loop শুধু E–R<sub>1</sub>–R<sub>2</sub>-তে (কমলা, animated)।</p>';
+  }
+});
+
+/* ---- STEP 11: MPT Ex1 - P_Lmax ---- */
+STEPS.push({
+  nav:"১১. MPT১: P_max",
+  title:"MPT উদাহরণ ১ — Maximum Power",
+  viewBox:"0 0 700 330",
+  svg:function(){
+    var s='';
+    s+=wire(110,90,110,150,'flow');
+    s+=vsrc(110,180,'E_Th=4V');
+    s+=wire(110,210,110,250,'flow');
+    s+=wire(110,90,200,90,'flow');
+    s+=resH(200,90,320,'R_Th=10Ω','flow');
+    s+=wire(320,90,520,90,'flow');
+    s+=resV(520,90,250,'R_L=10Ω','flow');
+    s+=wire(110,250,520,250,'flow');
+    s+=box(500,275,180,40,'P_Lmax = 0.4 W');
+    return s;
+  },
+  explain:function(){
+    return '<div class="eq">P<sub>Lmax</sub> = E<sub>Th</sub>²/(4R<sub>Th</sub>) = (4V)²/(4×10Ω) = 16/40</div>'+
+    '<p>উত্তর: <span class="hl">P_Lmax = 0.4 W</span></p>'+
+    '<p class="muted">এখানে R<sub>L</sub>=R<sub>Th</sub>=10Ω বসানো হয়েছে — পুরো loop-টাই active current বহন করছে (animated)।</p>';
+  }
+});
+
+/* ---- STEP 12: MPT Ex2 - R_Th ---- */
+STEPS.push({
+  nav:"১২. MPT২: R_Th",
+  title:"MPT উদাহরণ ২ — R_Th বের করা (I ওপেন, E₁ শর্ট)",
+  viewBox:"0 0 700 340",
+  svg:function(){
+    var s='';
+    s+=openGapH(130,180,'I (ওপেন)');
+    s+=wire(130,90,130,164); s+=wire(130,196,130,270);
+    s+=wire(130,90,250,90); s+=wire(130,270,250,270);
+    s+=resV(250,90,270,'R₂=10Ω');
+    s+=wire(250,90,350,90);
+    s+=resH(250,90,350,'R₁=3Ω');
+    s+=wire(350,90,410,90);
+    s+=vsrcH(440,90,'E₁=68V(শর্ট)','gray');
+    s+=wire(470,90,560,90);
+    s+=wire(250,270,420,270);
+    s+=resH(420,270,520,'R₃=2Ω');
+    s+=wire(520,270,560,270);
+    s+=openTerm(560,90,'a');
+    s+=openTerm(560,270,'b',14,16);
+    s+='<path d="M620,180 L562,180" stroke="#1d6fb8" stroke-width="3" marker-end="url(#arrowblk)" fill="none"/>';
+    s+=txt(620,165,'R_Th','term-label','start');
+    s+=box(575,195,110,42,'R_Th=15Ω');
+    return s;
+  },
+  explain:function(){
+    return '<p><b>I=6A, R<sub>1</sub>=3Ω, R<sub>2</sub>=10Ω, R<sub>3</sub>=2Ω, E<sub>1</sub>=68V</b></p>'+
+    '<div class="eq">current source open, voltage source short করলে R<sub>1</sub>, R<sub>2</sub>, R<sub>3</sub> তিনটাই সিরিজে চলে আসে:<br>'+
+    'R<sub>Th</sub> = R<sub>1</sub>+R<sub>2</sub>+R<sub>3</sub> = 3Ω+10Ω+2Ω</div>'+
+    '<p>উত্তর: <span class="hl">R_Th = 15 Ω</span></p>';
+  }
+});
+
+/* ---- STEP 13: MPT Ex2 - E_Th ---- */
+STEPS.push({
+  nav:"১৩. MPT২: E_Th",
+  title:"MPT উদাহরণ ২ — E_Th বের করা (R_L খোলা)",
+  viewBox:"0 0 700 340",
+  svg:function(){
+    var s='';
+    s+=isrcV(130,180,'I=6A','',-1);
+    s+=wire(130,90,130,158,'flow'); s+=wire(130,202,130,270,'flow');
+    s+=wire(130,90,250,90,'flow'); s+=wire(130,270,250,270,'flow');
+    s+=resV(250,90,270,'R₂=10Ω (V₂=60V)','flow');
+    s+=wire(250,90,350,90,'gray');
+    s+=resH(250,90,350,'R₁=3Ω (I=0)','gray');
+    s+=wire(350,90,410,90,'gray');
+    s+=vsrcH(440,90,'E₁=68V','gray');
+    s+=wire(470,90,560,90,'gray');
+    s+=wire(250,270,420,270,'gray');
+    s+=resH(420,270,520,'R₃=2Ω (I=0)','gray');
+    s+=wire(520,270,560,270,'gray');
+    s+=openTerm(560,90,'a');
+    s+=openTerm(560,270,'b',14,16);
+    s+='<line x1="560" y1="100" x2="560" y2="260" stroke="#1d6fb8" stroke-width="1.6" stroke-dasharray="5 4"/>';
+    s+=box(560,150,130,52,'E_Th=V₂+E₁=128V');
+    return s;
+  },
+  explain:function(){
+    return '<div class="eq">R<sub>L</sub> খুলে দিলে R<sub>1</sub> ও R<sub>3</sub>-এর branch dead-end হয়ে যায় (I=0, V<sub>1</sub>=0, V<sub>3</sub>=0)। তাই পুরো 6A current R<sub>2</sub>-এর মধ্য দিয়েই যায়:<br>'+
+    'V<sub>2</sub> = IR<sub>2</sub> = (6A)(10Ω) = 60V</div>'+
+    '<div class="eq">redrawn equivalent circuit-এ KVL প্রয়োগ করলে:<br>'+
+    'ΣV = -V<sub>2</sub> - E<sub>1</sub> + E<sub>Th</sub> = 0 ⇒ E<sub>Th</sub> = V<sub>2</sub>+E<sub>1</sub> = 60V+68V</div>'+
+    '<p>উত্তর: <span class="hl">E_Th = 128 V</span></p>'+
+    '<p class="muted">I–R<sub>2</sub> loop-টা (বাম পাশে) animated — পুরো 6A এখানেই প্রবাহিত হচ্ছে। R<sub>1</sub>, E<sub>1</sub>, R<sub>3</sub> ও a/b-এর branch gray/static (সেখানে কোনো current নেই)।</p>';
+  }
+});
+
+/* ---- STEP 14: MPT Ex2 - P_Lmax ---- */
+STEPS.push({
+  nav:"১৪. MPT২: P_max",
+  title:"MPT উদাহরণ ২ — Maximum Power",
+  viewBox:"0 0 700 330",
+  svg:function(){
+    var s='';
+    s+=wire(110,90,110,150,'flow');
+    s+=vsrc(110,180,'E_Th=128V');
+    s+=wire(110,210,110,250,'flow');
+    s+=wire(110,90,200,90,'flow');
+    s+=resH(200,90,320,'R_Th=15Ω','flow');
+    s+=wire(320,90,520,90,'flow');
+    s+=resV(520,90,250,'R_L=15Ω','flow');
+    s+=wire(110,250,520,250,'flow');
+    s+=box(490,275,195,40,'P_Lmax ≈ 273.07 W');
+    return s;
+  },
+  explain:function(){
+    return '<div class="eq">P<sub>Lmax</sub> = E<sub>Th</sub>²/(4R<sub>Th</sub>) = (128V)²/(4×15Ω) = 16384/60</div>'+
+    '<p>উত্তর: <span class="hl">P_Lmax ≈ 273.07 W</span></p>'+
+    '<p class="muted">R<sub>L</sub>=R<sub>Th</sub>=15Ω বসানো হয়েছে — পুরো loop animated, maximum power এখানেই transfer হয়।</p>';
+  }
+});
+
+/* ===================== wiring / app logic ===================== */
+var current = 0;
+var playing = true;
+var navEl = document.getElementById('stepnav');
+var svgEl = document.getElementById('circuit-svg');
+var sceneEl = document.getElementById('scene');
+
+STEPS.forEach(function(st, i){
+  var b = document.createElement('button');
+  b.textContent = st.nav;
+  b.addEventListener('click', function(){ goTo(i); });
+  navEl.appendChild(b);
+});
+
+function goTo(i){
+  current = Math.max(0, Math.min(STEPS.length-1, i));
+  var st = STEPS[current];
+  svgEl.setAttribute('viewBox', st.viewBox);
+  sceneEl.innerHTML = st.svg();
+  document.getElementById('stage-title').textContent = st.title;
+  document.getElementById('explain-title').textContent = st.title;
+  document.getElementById('explain-body').innerHTML = st.explain();
+  Array.prototype.forEach.call(navEl.children, function(btn, idx){
+    btn.className = idx===current ? 'active' : '';
+  });
+  document.getElementById('counter').textContent = (current+1) + ' / ' + STEPS.length;
+  document.getElementById('prevBtn').disabled = current===0;
+  document.getElementById('nextBtn').disabled = current===STEPS.length-1;
+  applyPlayState();
+}
+
+function applyPlayState(){
+  if(playing){ svgEl.classList.remove('anim-paused'); }
+  else { svgEl.classList.add('anim-paused'); }
+}
+
+document.getElementById('playpause').addEventListener('click', function(){
+  playing = !playing;
+  this.textContent = playing ? '⏸ Pause' : '▶ Play';
+  applyPlayState();
+});
+document.getElementById('prevBtn').addEventListener('click', function(){ goTo(current-1); });
+document.getElementById('nextBtn').addEventListener('click', function(){ goTo(current+1); });
+
+goTo(0);
+</script>
+</body>
+</html>
