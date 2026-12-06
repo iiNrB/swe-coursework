@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecture 5 — Superposition Theorem: Current Flow Animation</title>
+<style>
+  :root{
+    --orange:#e8590c;
+    --orange-bg:#fff3e0;
+    --gray:#adb5bd;
+    --gray-bg:#eceef0;
+    --blue:#1864ab;
+    --blue-bg:#e7f5ff;
+    --green:#2b8a3e;
+    --green-bg:#ebfbee;
+    --ink:#212529;
+    --paper:#ffffff;
+    --panel:#f8f9fa;
+    --border:#dee2e6;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Nirmala UI","Noto Sans Bengali","Segoe UI",sans-serif;
+    background:#f1f3f5;
+    color:var(--ink);
+    line-height:1.55;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:16px 16px 40px;}
+  header{
+    background:linear-gradient(135deg,#1864ab,#364fc7);
+    color:#fff;
+    padding:18px 20px;
+    border-radius:12px;
+    margin-bottom:14px;
+  }
+  header h1{margin:0 0 4px;font-size:1.35rem;}
+  header p{margin:0;font-size:0.92rem;opacity:0.92;}
+
+  nav#stepNav{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-bottom:14px;
+    padding:10px;
+    background:var(--paper);
+    border-radius:10px;
+    border:1px solid var(--border);
+  }
+  .pill{
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:var(--ink);
+    padding:6px 10px;
+    border-radius:999px;
+    font-size:0.78rem;
+    cursor:pointer;
+    white-space:nowrap;
+    font-family:inherit;
+  }
+  .pill:hover{background:#e9ecef;}
+  .pill.active{
+    background:var(--blue);
+    color:#fff;
+    border-color:var(--blue);
+    font-weight:600;
+  }
+
+  main{
+    display:flex;
+    gap:14px;
+    align-items:stretch;
+    flex-wrap:wrap;
+  }
+  .panel-circuit{
+    flex:1 1 480px;
+    background:var(--paper);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:12px;
+    min-width:320px;
+  }
+  .panel-explain{
+    flex:1 1 320px;
+    background:var(--paper);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:16px 18px;
+    min-width:300px;
+    max-height:620px;
+    overflow-y:auto;
+  }
+  .toolbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:8px;
+  }
+  .toolbar h2{font-size:1rem;margin:0;color:var(--blue);}
+  #playPause{
+    border:1px solid var(--blue);
+    background:var(--blue-bg);
+    color:var(--blue);
+    padding:6px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:0.85rem;
+    font-family:inherit;
+    font-weight:600;
+  }
+  #playPause:hover{background:var(--blue);color:#fff;}
+
+  .circuitHost{width:100%;overflow:hidden;}
+  .circuitHost svg{width:100%;height:auto;display:block;}
+
+  .panel-explain h3{margin-top:0;color:var(--blue);font-size:1.05rem;}
+  .panel-explain h4{margin-bottom:4px;color:#495057;font-size:0.92rem;}
+  .eqbox{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:8px 12px;
+    margin:8px 0;
+    font-size:0.95rem;
+  }
+  .answerbox{
+    background:var(--green-bg);
+    border:2px solid var(--green);
+    border-radius:8px;
+    padding:10px 14px;
+    margin:12px 0;
+    font-size:1.05rem;
+    font-weight:700;
+    color:#1b5e20;
+  }
+  .notebox{
+    background:var(--blue-bg);
+    border:1px dashed var(--blue);
+    border-radius:8px;
+    padding:10px 14px;
+    margin:12px 0;
+    font-size:0.92rem;
+    color:#1864ab;
+  }
+  .legend{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    font-size:0.78rem;
+    margin-top:10px;
+    color:#495057;
+  }
+  .legend span{display:inline-flex;align-items:center;gap:5px;}
+  .swatch{width:18px;height:4px;border-radius:2px;display:inline-block;}
+
+  .navBtns{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:14px;
+    gap:10px;
+  }
+  .navBtns button{
+    border:1px solid var(--blue);
+    background:var(--paper);
+    color:var(--blue);
+    padding:8px 16px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:0.9rem;
+    font-family:inherit;
+    font-weight:600;
+  }
+  .navBtns button:disabled{opacity:0.4;cursor:not-allowed;}
+  .navBtns button:not(:disabled):hover{background:var(--blue);color:#fff;}
+  #stepIndicator{font-size:0.85rem;color:#495057;}
+
+  /* ---- SVG component styling ---- */
+  svg text{font-family:"Nirmala UI","Noto Sans Bengali","Segoe UI",sans-serif;}
+  .flow{fill:none;stroke:var(--orange);stroke-width:4;stroke-linecap:round;}
+  @media (prefers-reduced-motion:no-preference){
+    .flow{stroke-dasharray:9 7;animation:flowdash 0.7s linear infinite;}
+  }
+  .paused .flow{animation-play-state:paused;}
+  @keyframes flowdash{to{stroke-dashoffset:-32;}}
+  .wireOff{fill:none;stroke:var(--gray);stroke-width:3;stroke-linecap:round;}
+  .srcOn{fill:var(--orange-bg);stroke:var(--orange);stroke-width:3;}
+  .srcOnI{fill:var(--blue-bg);stroke:var(--blue);stroke-width:3;}
+  .srcOff{fill:var(--gray-bg);stroke:var(--gray);stroke-width:3;}
+  .pm{font-size:13px;fill:#495057;font-weight:700;}
+  .pmOff{font-size:13px;fill:#adb5bd;font-weight:700;}
+  .srcLbl{font-size:14px;fill:#212529;font-weight:700;}
+  .srcLblOff{font-size:12.5px;fill:#868e96;}
+  .compLbl{font-size:14px;fill:#1864ab;font-weight:700;}
+  .nodeDot{fill:#495057;}
+  .loopArrow{fill:none;stroke:var(--green);stroke-width:2.5;}
+  .loopLbl{font-size:14px;fill:var(--green);font-weight:700;}
+  .xmark{font-size:15px;fill:#868e96;font-weight:700;}
+  .capLbl{font-size:13px;fill:#495057;}
+  .bigTitle{font-size:14px;fill:#343a40;font-weight:700;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Superposition Theorem — Current Flow Animation (Lecture 5)</h1>
+    <p>Phy 4143 — প্রতিটা ধাপে current কোন দিকে, কোন branch দিয়ে প্রবাহিত হচ্ছে তা animate করে দেখানো হয়েছে। সংখ্যাগুলো সব আগের নোট থেকে নেওয়া — নতুন কোনো হিসাব করা হয়নি।</p>
+  </header>
+
+  <nav id="stepNav"></nav>
+
+  <main>
+    <section class="panel-circuit">
+      <div class="toolbar">
+        <h2 id="circuitTitle"></h2>
+        <button id="playPause">⏸ বিরতি</button>
+      </div>
+      <div class="circuitHost" id="circuitHost"></div>
+      <div class="legend">
+        <span><span class="swatch" style="background:#e8590c;"></span> active current (প্রবাহমান)</span>
+        <span><span class="swatch" style="background:#adb5bd;"></span> inactive / open (বন্ধ)</span>
+        <span><span class="swatch" style="background:#2b8a3e;"></span> loop current (সাংকেতিক)</span>
+      </div>
+    </section>
+
+    <section class="panel-explain" id="explainHost"></section>
+  </main>
+
+  <div class="navBtns">
+    <button id="prevBtn">← আগের ধাপ</button>
+    <span id="stepIndicator"></span>
+    <button id="nextBtn">পরের ধাপ →</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  const NS = "http://www.w3.org/2000/svg";
+
+  function se(tag, attrs){
+    const e = document.createElementNS(NS, tag);
+    if(attrs){ for(const k in attrs){ e.setAttribute(k, attrs[k]); } }
+    return e;
+  }
+  function stext(x,y,str,cls){
+    const t = se("text",{x:x,y:y});
+    if(cls) t.setAttribute("class",cls);
+    t.textContent = str;
+    return t;
+  }
+  function grp(children){
+    const g = se("g",{});
+    (children||[]).forEach(c=>g.appendChild(c));
+    return g;
+  }
+
+  // zigzag resistor path generator (works for horizontal or vertical runs)
+  function zigzag(x1,y1,x2,y2){
+    const horizontal = Math.abs(x2-x1) >= Math.abs(y2-y1);
+    const amp = 10, segs = 6, leadFrac = 0.18;
+    let d;
+    if(horizontal){
+      const len = x2-x1, lead = len*leadFrac;
+      const zs = x1+lead, ze = x2-lead, segLen = (ze-zs)/segs;
+      d = "M"+x1+" "+y1+" L"+zs+" "+y1+" ";
+      for(let i=0;i<segs;i++){
+        const x = zs+segLen*(i+1);
+        const y = y1 + (i%2===0? -amp: amp);
+        d += "L"+x.toFixed(1)+" "+y.toFixed(1)+" ";
+      }
+      d += "L"+ze+" "+y1+" L"+x2+" "+y2;
+    } else {
+      const len = y2-y1, lead = len*leadFrac;
+      const zs = y1+lead, ze = y2-lead, segLen = (ze-zs)/segs;
+      d = "M"+x1+" "+y1+" L"+x1+" "+zs+" ";
+      for(let i=0;i<segs;i++){
+        const y = zs+segLen*(i+1);
+        const x = x1 + (i%2===0? -amp: amp);
+        d += "L"+x.toFixed(1)+" "+y.toFixed(1)+" ";
+      }
+      d += "L"+x1+" "+ze+" L"+x2+" "+y2;
+    }
+    return d;
+  }
+
+  function resistor(x1,y1,x2,y2,active,label,labelX,labelY){
+    const g = grp();
+    const p = se("path",{d:zigzag(x1,y1,x2,y2), class: active? "flow":"wireOff"});
+    if(active) p.setAttribute("marker-end","url(#arrO)");
+    g.appendChild(p);
+    if(label) g.appendChild(stext(labelX, labelY, label, "compLbl"));
+    return g;
+  }
+
+  function wire(x1,y1,x2,y2,active,markerEnd){
+    const p = se("path",{d:"M"+x1+" "+y1+" L"+x2+" "+y2, class: active? "flow":"wireOff"});
+    if(active && markerEnd!==false) p.setAttribute("marker-end","url(#arrO)");
+    return p;
+  }
+
+  function polyWire(points, active, markerEnd){
+    let d = "M"+points[0][0]+" "+points[0][1];
+    for(let i=1;i<points.length;i++) d += " L"+points[i][0]+" "+points[i][1];
+    const p = se("path",{d:d, class: active? "flow":"wireOff"});
+    if(active && markerEnd!==false) p.setAttribute("marker-end","url(#arrO)");
+    return p;
+  }
+
+  function dot(x,y){ return se("circle",{cx:x,cy:y,r:3,class:"nodeDot"}); }
+
+  // Voltage source: vertical, cx,cy = circle center
+  function voltageSource(cx,cy,r,labelLines,active){
+    const g = grp();
+    g.appendChild(se("circle",{cx:cx,cy:cy,r:r, class: active? "srcOn":"srcOff"}));
+    g.appendChild(stext(cx, cy-r+13, "+", active? "pm":"pmOff"));
+    g.appendChild(stext(cx, cy+r-6, "−", active? "pm":"pmOff"));
+    labelLines.forEach((line,i)=>{
+      g.appendChild(stext(cx+r+8, cy-4+i*15, line, active? "srcLbl":"srcLblOff"));
+    });
+    if(!active){
+      g.appendChild(stext(cx, cy+r+16, "(short)", "xmark"));
+    }
+    return g;
+  }
+
+  // Current source: vertical, with upward arrow inside circle
+  function currentSource(cx,cy,r,labelLines,active){
+    const g = grp();
+    g.appendChild(se("circle",{cx:cx,cy:cy,r:r, class: active? "srcOnI":"srcOff"}));
+    if(active){
+      const ax = cx;
+      g.appendChild(se("path",{d:"M"+ax+" "+(cy+r-6)+" L"+ax+" "+(cy-r+8), stroke:"#1864ab","stroke-width":2.5, fill:"none","marker-end":"url(#arrBlue)"}));
+    } else {
+      g.appendChild(stext(cx, cy+4, "×", "xmark"));
+    }
+    labelLines.forEach((line,i)=>{
+      g.appendChild(stext(cx+r+8, cy-4+i*15, line, active? "srcLbl":"srcLblOff"));
+    });
+    if(!active){
+      g.appendChild(stext(cx, cy+r+16, "(open)", "xmark"));
+    }
+    return g;
+  }
+
+  // bridging wire that bypasses a shorted vertical voltage source (drawn to the right of it)
+  function shortBridge(cx,topY,botY,offset){
+    const bx = cx+offset;
+    const pts = [[cx,topY],[bx,topY],[bx,botY],[cx,botY]];
+    return polyWire(pts, true);
+  }
+
+  // gap stubs for an opened current source branch
+  function openGap(cx,topY,botY,r){
+    const g = grp();
+    g.appendChild(wire(cx,topY,cx,topY+ (r), false, false)); // not used precisely; stubs handled by caller
+    return g;
+  }
+
+  function loopArrow(cx,cy,r,label,color){
+    const g = grp();
+    // arc path (~300 degrees) with arrowhead at end
+    const a1 = -40*Math.PI/180, a2 = 230*Math.PI/180;
+    const x1 = cx+r*Math.cos(a1), y1 = cy+r*Math.sin(a1);
+    const x2 = cx+r*Math.cos(a2), y2 = cy+r*Math.sin(a2);
+    const p = se("path",{d:"M"+x1.toFixed(1)+" "+y1.toFixed(1)+" A"+r+" "+r+" 0 1 1 "+x2.toFixed(1)+" "+y2.toFixed(1), class:"loopArrow","marker-end":"url(#arrGreen)"});
+    g.appendChild(p);
+    g.appendChild(stext(cx, cy+4, label, "loopLbl"));
+    return g;
+  }
+
+  function defs(){
+    const d = se("defs",{});
+    function marker(id,color){
+      const m = se("marker",{id:id, viewBox:"0 0 10 10", refX:"8", refY:"5", markerWidth:"6.5", markerHeight:"6.5", orient:"auto-start-reverse"});
+      m.appendChild(se("path",{d:"M0,0 L10,5 L0,10 z", fill:color}));
+      return m;
+    }
+    d.appendChild(marker("arrO","#e8590c"));
+    d.appendChild(marker("arrBlue","#1864ab"));
+    d.appendChild(marker("arrGreen","#2b8a3e"));
+    return d;
+  }
+
+  function newSvg(vbW,vbH){
+    const svg = se("svg",{viewBox:"0 0 "+vbW+" "+vbH, xmlns:NS});
+    svg.appendChild(defs());
+    return svg;
+  }
+
+  /* ========================================================
+     SCENE BUILDERS
+     ======================================================== */
+
+  // ---- Scene 1: Concept ----
+  function scene1(){
+    const svg = newSvg(680,420);
+    const TOPY=40, BOTY=250;
+    const topNode=330, vCornerX=90, r2CornerX=520;
+    // bottom rail
+    svg.appendChild(wire(vCornerX,BOTY,r2CornerX,BOTY,true,false));
+    svg.appendChild(dot(topNode,BOTY));
+    // left branch: V -> up -> R1 -> topNode
+    svg.appendChild(wire(vCornerX,TOPY, 170,TOPY, true));
+    svg.appendChild(resistor(170,TOPY,topNode,TOPY,true,"R₁",230,25));
+    svg.appendChild(wire(vCornerX,TOPY,vCornerX,112,true,false));
+    svg.appendChild(voltageSource(vCornerX,150,24,["Voltage","Source"],true));
+    svg.appendChild(wire(vCornerX,188,vCornerX,BOTY,true));
+    // middle: current source branch
+    svg.appendChild(wire(topNode,TOPY,topNode,112,true,false));
+    svg.appendChild(currentSource(topNode,150,24,["Current","Source"],true));
+    svg.appendChild(wire(topNode,188,topNode,BOTY,true));
+    // right branch: topNode -> R2 -> bottom
+    svg.appendChild(wire(topNode,TOPY,r2CornerX,TOPY,true));
+    svg.appendChild(resistor(r2CornerX,TOPY,r2CornerX,BOTY,true,"R₂",r2CornerX+14,150));
+    svg.appendChild(dot(topNode,TOPY));
+
+    svg.appendChild(stext(340,310,"মূল circuit — দুই source-ই active",  "bigTitle")).setAttribute("text-anchor","middle");
+
+    // inset rule boxes
+    function ruleBox(x,title,kind){
+      const g = grp();
+      g.appendChild(se("rect",{x:x,y:330,width:300,height:80,rx:10,fill:"#f8f9fa",stroke:"#dee2e6"}));
+      g.appendChild(stext(x+150,350,title,"capLbl")).setAttribute("text-anchor","middle");
+      const cx = x+70, cy=395;
+      if(kind==="v"){
+        g.appendChild(se("circle",{cx:cx,cy:cy,r:16,class:"srcOn"}));
+        g.appendChild(stext(cx,cy+5,"E","srcLbl")).setAttribute("text-anchor","middle");
+        g.appendChild(stext(cx+45,cy+5,"→","capLbl"));
+        g.appendChild(wire(cx+75,cy,cx+150,cy,true,false));
+        g.appendChild(stext(cx+160,cy+5,"Short","capLbl"));
+      } else {
+        g.appendChild(se("circle",{cx:cx,cy:cy,r:16,class:"srcOnI"}));
+        g.appendChild(stext(cx,cy+5,"I","srcLbl")).setAttribute("text-anchor","middle");
+        g.appendChild(stext(cx+45,cy+5,"→","capLbl"));
+        g.appendChild(wire(cx+75,cy,cx+108,cy,false,false));
+        g.appendChild(wire(cx+128,cy,cx+150,cy,false,false));
+        g.appendChild(stext(cx+160,cy+5,"Open","capLbl"));
+      }
+      return g;
+    }
+    svg.appendChild(ruleBox(20,"Voltage source বন্ধ করলে","v"));
+    svg.appendChild(ruleBox(350,"Current source বন্ধ করলে","i"));
+    return svg;
+  }
+
+  // ---- Bridge template (used for scenes 2,3,10) ----
+  function bridgeScene(opts){
+    // opts: {leftLabel:[lines], rightLabel:[lines], leftActive, rightActive,
+    //         r1,r2,r3 labels, loopLeft, loopRight, showLoops}
+    const svg = newSvg(680,370);
+    const A=[80,50], B=[340,50], C=[600,50];
+    const F=[80,300], E=[340,300], D=[600,300];
+    const leftActive = opts.leftActive, rightActive = opts.rightActive;
+
+    // Both mesh loops are coupled through the shared R3 branch, so current
+    // flows through R1, R2 AND R3 (and both halves of the bottom rail)
+    // regardless of which single source is driving the network -- only the
+    // deactivated source's own symbol is "off". So every resistor/wire here
+    // is drawn as conducting whenever at least one source is active.
+    const conducting = leftActive || rightActive;
+    // top resistors
+    svg.appendChild(resistor(A[0],A[1],B[0],B[1], conducting, opts.r1, 190,32));
+    svg.appendChild(resistor(B[0],B[1],C[0],C[1], conducting, opts.r2, 455,32));
+    // middle (shared) resistor
+    svg.appendChild(resistor(B[0],B[1],E[0],E[1], conducting, opts.r3, 352,180));
+    // bottom rail
+    svg.appendChild(wire(F[0],F[1],E[0],E[1], conducting, false));
+    svg.appendChild(wire(E[0],E[1],D[0],D[1], conducting, false));
+    svg.appendChild(dot(B[0],B[1])); svg.appendChild(dot(E[0],E[1]));
+
+    // left source (V1)
+    if(leftActive){
+      svg.appendChild(wire(A[0],A[1],A[0],92,true,false));
+      svg.appendChild(voltageSource(A[0],130,24,opts.leftLabel,true));
+      svg.appendChild(wire(A[0],168,A[0],F[1],true,false));
+    } else {
+      // source shorted -- current still flows down this stub and through
+      // the bypass wire, only the source symbol itself is "off".
+      svg.appendChild(wire(A[0],A[1],A[0],92,conducting,false));
+      svg.appendChild(voltageSource(A[0],130,24,opts.leftLabel,false));
+      svg.appendChild(wire(A[0],168,A[0],F[1],conducting,false));
+      svg.appendChild(shortBridge(A[0],A[1],F[1],24));
+    }
+    // right source (V2)
+    if(rightActive){
+      svg.appendChild(wire(C[0],C[1],C[0],92,true,false));
+      svg.appendChild(voltageSource(C[0],130,24,opts.rightLabel,true));
+      svg.appendChild(wire(C[0],168,C[0],D[1],true,false));
+    } else {
+      svg.appendChild(wire(C[0],C[1],C[0],92,conducting,false));
+      svg.appendChild(voltageSource(C[0],130,24,opts.rightLabel,false));
+      svg.appendChild(wire(C[0],168,C[0],D[1],conducting,false));
+      svg.appendChild(shortBridge(C[0],C[1],D[1],24));
+    }
+
+    if(opts.showLoops){
+      svg.appendChild(loopArrow(210,185,46,opts.loopLeft,"#2b8a3e"));
+      svg.appendChild(loopArrow(470,185,46,opts.loopRight,"#2b8a3e"));
+    }
+    if(opts.caption){
+      const t = stext(340,335,opts.caption,"bigTitle");
+      t.setAttribute("text-anchor","middle");
+      svg.appendChild(t);
+    }
+    return svg;
+  }
+
+  function scene2(){
+    return bridgeScene({
+      leftLabel:["V₁"], rightLabel:["V₂","(short)"],
+      leftActive:true, rightActive:false,
+      r1:"R₁", r2:"R₂", r3:"R₃",
+      showLoops:true, loopLeft:"I₁′", loopRight:"I₂′",
+      caption:"Step 1: V₁ active, V₂ short circuited"
+    });
+  }
+  function scene3(){
+    return bridgeScene({
+      leftLabel:["V₁","(short)"], rightLabel:["V₂"],
+      leftActive:false, rightActive:true,
+      r1:"R₁", r2:"R₂", r3:"R₃",
+      showLoops:true, loopLeft:"I₁″", loopRight:"I₂″",
+      caption:"Step 2: V₂ active, V₁ short circuited"
+    });
+  }
+  function scene10(){
+    const svg = bridgeScene({
+      leftLabel:["E₁=60V","r=0.5Ω"], rightLabel:["E₂=48V"],
+      leftActive:true, rightActive:true,
+      r1:"R₁=24Ω", r2:"R₂=10Ω", r3:"R₃=12Ω",
+      showLoops:false,
+      caption:"Example 1 (practice) — উভয় source একসাথে; নিচে দুই sub-step"
+    });
+    // small badges near sources indicating sub-step roles
+    svg.appendChild(stext(80,350,"ধাপ A: শুধু E₁ active (E₂ short)","capLbl")).setAttribute("text-anchor","middle");
+    svg.appendChild(stext(600,350,"ধাপ B: শুধু E₂ active (E₁ short)","capLbl")).setAttribute("text-anchor","middle");
+    return svg;
+  }
+
+  // ---- Problem 1 scene (steps 4,5,6): three parallel branches TOP/BOTTOM ----
+  function problem1Scene(mode){
+    // mode: 'step1' (V active, I open), 'step2' (I active, V short), 'final' (both)
+    const svg = newSvg(640,360);
+    const TOPY=55, BOTY=270;
+    const topNode=300, vX=90, r2X=480;
+    const vActive = (mode==="step1"||mode==="final");
+    const iActive = (mode==="step2"||mode==="final");
+    const conducting = vActive || iActive;
+
+    // bottom rail
+    svg.appendChild(wire(vX,BOTY,r2X,BOTY, conducting, false));
+
+    // Branch A: topNode -> R1 -> corner -> V -> bottom
+    // R1 carries current whenever ANY source is active: with V active it's
+    // the series loop current; with only the current source active (V
+    // shorted) it still carries its share of the current-divider split.
+    svg.appendChild(resistor(topNode,TOPY,170,TOPY, conducting, "R₁=15Ω", 190,38));
+    svg.appendChild(wire(170,TOPY,vX,TOPY, conducting, false));
+    if(vActive){
+      svg.appendChild(wire(vX,TOPY,vX,122,true,false));
+      svg.appendChild(voltageSource(vX,160,24,["15V"],true));
+      svg.appendChild(wire(vX,198,vX,BOTY,true));
+    } else {
+      // V is shorted, but current still flows down this branch and through
+      // the bypass wire -- only the source symbol itself is "off".
+      svg.appendChild(wire(vX,TOPY,vX,122,conducting,false));
+      svg.appendChild(voltageSource(vX,160,24,["15V"],false));
+      svg.appendChild(wire(vX,198,vX,BOTY,conducting,false));
+      svg.appendChild(shortBridge(vX,TOPY,BOTY,26));
+    }
+
+    // Branch B: current source, topNode vertical
+    if(iActive){
+      svg.appendChild(wire(topNode,TOPY,topNode,126,true,false));
+      svg.appendChild(currentSource(topNode,160,24,["1A"],true));
+      svg.appendChild(wire(topNode,194,topNode,BOTY,true));
+    } else {
+      svg.appendChild(wire(topNode,TOPY,topNode,136,false,false));
+      svg.appendChild(currentSource(topNode,160,24,["1A"],false));
+      svg.appendChild(wire(topNode,184,topNode,BOTY,false,false));
+    }
+
+    // Branch C: topNode -> corner -> R2 -> bottom
+    svg.appendChild(wire(topNode,TOPY,r2X,TOPY, (vActive||iActive), false));
+    svg.appendChild(resistor(r2X,TOPY,r2X,BOTY, (vActive||iActive), "R₂=10Ω", r2X+14,165));
+    svg.appendChild(dot(topNode,TOPY));
+
+    if(mode==="final"){
+      // highlight final current through R2
+      const hl = se("rect",{x:r2X-36,y:150,width:72,height:60,rx:8,fill:"none",stroke:"#2b8a3e","stroke-width":2,"stroke-dasharray":"5 4"});
+      svg.appendChild(hl);
+      svg.appendChild(stext(r2X,230,"I=1.2A","loopLbl")).setAttribute("text-anchor","middle");
+    }
+    return svg;
+  }
+
+  // ---- Problem 2 scene (steps 7,8,9): three parallel branches with series resistors on outer legs ----
+  function problem2Scene(mode){
+    const svg = newSvg(680,360);
+    const TOPY=55, BOTY=270;
+    const leftX=90, midX=330, rightX=560;
+    const b1Active = (mode==="step1"||mode==="final");
+    const b2Active = (mode==="step2"||mode==="final");
+    const conducting = b1Active || b2Active;
+
+    svg.appendChild(wire(leftX,BOTY,rightX,BOTY,conducting,false));
+
+    // left branch: corner(leftX,TOPY) -- R1 -- midNode(top); corner down to B1
+    // R1 (and R3 on the other side) are not exclusive to their own battery --
+    // they're part of the single conducting mesh, so they carry current
+    // whenever either battery is active.
+    svg.appendChild(resistor(leftX,TOPY,midX,TOPY, conducting, "R₁=4Ω", 190,38));
+    if(b1Active){
+      svg.appendChild(wire(leftX,TOPY,leftX,122,true,false));
+      svg.appendChild(voltageSource(leftX,160,24,["28V"],true));
+      svg.appendChild(wire(leftX,198,leftX,BOTY,true));
+    } else {
+      svg.appendChild(wire(leftX,TOPY,leftX,122,conducting,false));
+      svg.appendChild(voltageSource(leftX,160,24,["28V"],false));
+      svg.appendChild(wire(leftX,198,leftX,BOTY,conducting,false));
+      svg.appendChild(shortBridge(leftX,TOPY,BOTY,26));
+    }
+
+    // middle branch: R2 vertical from midNode(top) to bottom rail
+    svg.appendChild(resistor(midX,TOPY,midX,BOTY,conducting,"R₂=2Ω", midX+14,165));
+    svg.appendChild(dot(midX,TOPY));
+
+    // right branch: midNode(top) -- R3 -- corner(rightX,TOPY); corner down to B2
+    svg.appendChild(resistor(midX,TOPY,rightX,TOPY, conducting, "R₃=1Ω", 460,38));
+    if(b2Active){
+      svg.appendChild(wire(rightX,TOPY,rightX,122,true,false));
+      svg.appendChild(voltageSource(rightX,160,24,["7V"],true));
+      svg.appendChild(wire(rightX,198,rightX,BOTY,true));
+    } else {
+      svg.appendChild(wire(rightX,TOPY,rightX,122,conducting,false));
+      svg.appendChild(voltageSource(rightX,160,24,["7V"],false));
+      svg.appendChild(wire(rightX,198,rightX,BOTY,conducting,false));
+      svg.appendChild(shortBridge(rightX,TOPY,BOTY,26));
+    }
+
+    if(mode==="final"){
+      const hl = se("rect",{x:midX-36,y:150,width:72,height:60,rx:8,fill:"none",stroke:"#2b8a3e","stroke-width":2,"stroke-dasharray":"5 4"});
+      svg.appendChild(hl);
+      svg.appendChild(stext(midX,230,"I=4A","loopLbl")).setAttribute("text-anchor","middle");
+    }
+    return svg;
+  }
+
+  // ---- Example 2 scene (step 11): unsolved practice ----
+  function scene11(){
+    const svg = newSvg(700,370);
+    const TOPY=55, BOTY=280;
+    const vX=80, n1=260, n2=440;
+    // left source
+    svg.appendChild(wire(vX,TOPY,vX,120,true,false));
+    svg.appendChild(voltageSource(vX,158,24,["10V","r=1Ω"],true));
+    svg.appendChild(wire(vX,196,vX,BOTY,true));
+    // top wire: V -> R(5) -> n1
+    svg.appendChild(resistor(vX,TOPY,n1,TOPY,true,"5Ω (I₁)",150,38));
+    // n1 -> R(4) down -> bottom
+    svg.appendChild(resistor(n1,TOPY,n1,BOTY,true,"4Ω (I₃)",n1+14,168));
+    // n1 -> R(2) -> n2
+    svg.appendChild(resistor(n1,TOPY,n2,TOPY,true,"2Ω (I₂)",350,38));
+    svg.appendChild(dot(n1,TOPY));
+    // n2 -> current source -> bottom(near n2)
+    svg.appendChild(wire(n2,TOPY,n2,120,true,false));
+    svg.appendChild(currentSource(n2,158,24,["8A"],true));
+    svg.appendChild(wire(n2,196,n2,BOTY,true));
+    // bottom rail: vX--n1 plain, n1--n2 has 2ohm resistor
+    svg.appendChild(wire(vX,BOTY,n1,BOTY,true,false));
+    svg.appendChild(resistor(n1,BOTY,n2,BOTY,true,"2Ω",350,320));
+
+    svg.appendChild(stext(350,345,"Example 2 (practice) — উভয় source সক্রিয়; সমাধান স্লাইডে নেই","bigTitle")).setAttribute("text-anchor","middle");
+    return svg;
+  }
+
+  /* ========================================================
+     STEP DATA
+     ======================================================== */
+  const titles = [
+    "১. Superposition ধারণা",
+    "২. দুই V-source — Step 1 (V₁ active)",
+    "৩. দুই V-source — Step 2 (V₂ active)",
+    "৪. Problem 1 — Step 1",
+    "৫. Problem 1 — Step 2",
+    "৬. Problem 1 — Final",
+    "৭. Problem 2 — Step 1",
+    "৮. Problem 2 — Step 2",
+    "৯. Problem 2 — Final",
+    "১০. Example 1 (practice)",
+    "১১. Example 2 (practice)"
+  ];
+
+  const sceneBuilders = [
+    scene1,
+    scene2,
+    scene3,
+    function(){ return problem1Scene("step1"); },
+    function(){ return problem1Scene("step2"); },
+    function(){ return problem1Scene("final"); },
+    function(){ return problem2Scene("step1"); },
+    function(){ return problem2Scene("step2"); },
+    function(){ return problem2Scene("final"); },
+    scene10,
+    scene11
+  ];
+
+  const explanations = [
+    // 1. Concept
+    "<h3>Superposition Theorem — ধারণা</h3>"+
+    "<p>একাধিক voltage/current source একসাথে থাকা network-এ, একটা source-এর effect বের করতে বাকি সব source সরিয়ে (deactivate করে) হিসাব করতে হয়, তারপর প্রতিটা source-এর জন্য আলাদাভাবে পাওয়া ফলাফল algebraically যোগ করতে হয়।</p>"+
+    "<div class='eqbox'>যদি কোনো network-এ একাধিক voltage ও current source একসাথে কাজ করে, তাহলে প্রতিটা source-কে আলাদাভাবে ধরে নেওয়া যায় — যেন বাকি source গুলো নেই। এভাবে প্রতিটা source-এর জন্য আলাদা effect বের করে, সবশেষে সবগুলো effect-কে algebraically যোগ (superimpose) করলেই আসল circuit-এর উত্তর পাওয়া যায়।</div>"+
+    "<h4>ধাপসমূহ</h4><div class='eqbox'>১. যে source-টার effect বের করা হচ্ছে সেটা ছাড়া বাকি সব source সরিয়ে ফেলো — voltage source → short circuit, current source → open circuit।<br>২. এই একটা source-এর কারণে branch-এ current/voltage হিসাব করো।<br>৩. বাকি source গুলোর জন্য একইভাবে repeat করো।<br>৪. সবশেষে সব source-এর current/voltage algebraically যোগ করো।</div>"+
+    "<p>এই theorem শুধু <b>linear circuit</b>-এ কাজ করে (resistor, linear source)।</p>",
+
+    // 2. Step1 symbolic
+    "<h3>দুই Voltage-source উদাহরণ — Step 1</h3>"+
+    "<p><b>V₁ active, V₂ short circuited।</b> ধরি, V₁ একা active থাকলে নেটওয়ার্কের মোট current I₁। loop 1 ও loop 2-এর loop current যথাক্রমে I₁′ ও I₂′।</p>"+
+    "<div class='eqbox'>I₁ = I₁′ + I₂′</div>"+
+    "<div class='eqbox'><b>Loop 1-এ KVL:</b> I₁′(R₁+R₃) + I₂′R₃ = V₁ &nbsp;...(1)<br><b>Loop 2-এ KVL:</b> I₁′R₃ + I₂′(R₂+R₃) = 0 &nbsp;...(2)</div>"+
+    "<p>(1) ও (2) সমাধান করে I₁′ ও I₂′ বের করলে I₁ = I₁′+I₂′ পাওয়া যায়।</p>"+
+    "<div class='notebox'>এই ধাপে কোনো সাংখ্যিক মান নেই — এটা সম্পূর্ণ symbolic derivation, নোটে যেমন আছে তেমনই।</div>",
+
+    // 3. Step2 symbolic
+    "<h3>দুই Voltage-source উদাহরণ — Step 2</h3>"+
+    "<p><b>V₂ active, V₁ short circuited।</b> একইভাবে ধরি V₂ একা active থাকলে মোট current I₂, loop current যথাক্রমে I₁″ ও I₂″।</p>"+
+    "<div class='eqbox'>I₂ = I₁″ + I₂″</div>"+
+    "<div class='eqbox'><b>Loop 1-এ KVL:</b> I₁″(R₁+R₃) + I₂″R₃ = 0 &nbsp;...(3)<br><b>Loop 2-এ KVL:</b> I₁″R₃ + I₂″(R₂+R₃) = V₂ &nbsp;...(4)</div>"+
+    "<p>(3) ও (4) সমাধান করে I₁″ ও I₂″ বের করলে I₂ = I₁″+I₂″ পাওয়া যায়।</p>"+
+    "<p>সবশেষে, V₁ ও V₂ উভয়ের কারণে মোট current = I₁ ও I₂-এর algebraic sum।</p>"+
+    "<div class='notebox'>এই ধাপেও কোনো সাংখ্যিক মান নেই — symbolic derivation।</div>",
+
+    // 4. Problem1 step1
+    "<h3>Problem 1 — Step 1</h3>"+
+    "<p>শুধু 15V voltage source active; 1A current source সরিয়ে open branch করা হয়েছে।</p>"+
+    "<div class='eqbox'>I₁ = V<sub>s</sub>/(R₁+R₂) = 15/(15+10) = 15/25 A</div>"+
+    "<div class='answerbox'>I₁ = 15/25 A = 0.6 A</div>",
+
+    // 5. Problem1 step2
+    "<h3>Problem 1 — Step 2</h3>"+
+    "<p>শুধু 1A current source active; voltage source সরিয়ে short circuit করা হয়েছে।</p>"+
+    "<div class='eqbox'>I₂ = (I × R₁)/(R₁+R₂) = (1 × 15)/(15+10) = 15/25 A</div>"+
+    "<div class='answerbox'>I₂ = 15/25 A = 0.6 A</div>",
+
+    // 6. Problem1 final
+    "<h3>Problem 1 — Final (উভয় source active)</h3>"+
+    "<p>Superposition অনুযায়ী, R₂-এর মধ্য দিয়ে মোট current:</p>"+
+    "<div class='eqbox'>I = I₁ + I₂ = 15/25 + 15/25 = 30/25 A = 1.2 A</div>"+
+    "<div class='answerbox'>10Ω resistor-এর ভোল্টেজ: V = I × R₂ = 1.2 × 10 = <u>12 V</u></div>",
+
+    // 7. Problem2 step1
+    "<h3>Problem 2 — Step 1</h3>"+
+    "<p>শুধু 28V battery active; 7V battery short circuited।</p>"+
+    "<div class='eqbox'>R<sub>e</sub> = R₁ + (R₂ ∥ R₃) = 4 + (2×1)/(2+1) = 4 + 2/3 = 14/3 Ω<br>"+
+    "I = V<sub>s</sub>/R<sub>e</sub> = 28/(14/3) = 6 A</div>"+
+    "<div class='eqbox'>R₂-এর মধ্য দিয়ে current: I₁ = (I × R₃)/(R₃+R₂) = (6 × 1)/(1+2) = 2 A</div>"+
+    "<div class='answerbox'>I₁ = 2 A</div>",
+
+    // 8. Problem2 step2
+    "<h3>Problem 2 — Step 2</h3>"+
+    "<p>শুধু 7V battery active; 28V battery short circuited।</p>"+
+    "<div class='eqbox'>R<sub>e</sub> = R₃ + (R₁ ∥ R₂) = 1 + (4×2)/(4+2) = 1 + 8/6 = 7/3 Ω<br>"+
+    "I = V<sub>s</sub>/R<sub>e</sub> = 7/(7/3) = 3 A</div>"+
+    "<div class='eqbox'>R₂-এর মধ্য দিয়ে current: I₂ = (I × R₁)/(R₁+R₂) = (3 × 4)/(4+2) = 2 A</div>"+
+    "<div class='answerbox'>I₂ = 2 A</div>",
+
+    // 9. Problem2 final
+    "<h3>Problem 2 — Final (উভয় battery active)</h3>"+
+    "<div class='eqbox'>R₂-এর মধ্য দিয়ে মোট current = I₁ + I₂ = 2 + 2 = 4 A</div>"+
+    "<div class='answerbox'>ভোল্টেজ ড্রপ: V = I × R₂ = 4 × 2 = <u>8 V</u></div>",
+
+    // 10. Example1
+    "<h3>Example 1 (Slide 9) — Practice</h3>"+
+    "<p>E₁ = 60V (internal resistance r = 0.5Ω সহ), E₂ = 48V, R₁ = 24Ω, R₂ = 10Ω, R₃ = 12Ω। Superposition theorem ব্যবহার করে প্রতিটা branch-এর current বের করতে হবে।</p>"+
+    "<div class='eqbox'><b>ধাপ A:</b> শুধু E₁ active, E₂ short circuited।<br><b>ধাপ B:</b> শুধু E₂ active, E₁ short circuited। (Step 1/2-এর মতোই পদ্ধতি — loop current I₁′,I₂′ ও I₁″,I₂″ বের করে যোগ করতে হবে)</div>"+
+    "<div class='notebox'>স্লাইডে প্রশ্নটা শুধু দেওয়া আছে, সমাধান দেখানো নেই — নিজে practice করার জন্য। তাই এখানে কোনো সাংখ্যিক উত্তর দেখানো হয়নি।</div>",
+
+    // 11. Example2
+    "<h3>Example 2 (Slide 10) — Practice</h3>"+
+    "<p>একটা 10V voltage source (internal resistance 1Ω) এবং একটা 8A current source আছে, resistor গুলো 5Ω, 2Ω (উপরে), 4Ω (মাঝে) এবং 2Ω (নিচে)। Superposition theorem ব্যবহার করে I₁, I₂, I₃ বের করতে হবে।</p>"+
+    "<div class='eqbox'><b>ধাপ A:</b> শুধু 10V source active, 8A current source open circuit।<br><b>ধাপ B:</b> শুধু 8A current source active, 10V source short circuit।</div>"+
+    "<div class='notebox'>এটাও practice প্রশ্ন, স্লাইডে সমাধান দেওয়া নেই — তাই কোনো চূড়ান্ত মান fabricate করা হয়নি।</div>"
+  ];
+
+  /* ========================================================
+     APP WIRING
+     ======================================================== */
+  const nav = document.getElementById("stepNav");
+  const circuitHost = document.getElementById("circuitHost");
+  const explainHost = document.getElementById("explainHost");
+  const circuitTitle = document.getElementById("circuitTitle");
+  const playPause = document.getElementById("playPause");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const stepIndicator = document.getElementById("stepIndicator");
+  const mainEl = document.querySelector("main");
+
+  let current = 0;
+  let playing = true;
+
+  titles.forEach((t,i)=>{
+    const b = document.createElement("button");
+    b.className = "pill";
+    b.textContent = t;
+    b.setAttribute("data-idx", i);
+    b.addEventListener("click", ()=> goTo(i));
+    nav.appendChild(b);
+  });
+
+  function render(){
+    circuitHost.innerHTML = "";
+    circuitHost.appendChild(sceneBuilders[current]());
+    circuitTitle.textContent = titles[current];
+    explainHost.innerHTML = explanations[current];
+    Array.from(nav.children).forEach((b,i)=> b.classList.toggle("active", i===current));
+    prevBtn.disabled = (current===0);
+    nextBtn.disabled = (current===titles.length-1);
+    stepIndicator.textContent = "ধাপ "+(current+1)+" / "+titles.length;
+    mainEl.classList.toggle("paused", !playing);
+  }
+
+  function goTo(i){
+    current = Math.max(0, Math.min(titles.length-1, i));
+    render();
+  }
+
+  prevBtn.addEventListener("click", ()=> goTo(current-1));
+  nextBtn.addEventListener("click", ()=> goTo(current+1));
+  playPause.addEventListener("click", ()=>{
+    playing = !playing;
+    playPause.textContent = playing? "⏸ বিরতি" : "▶ চালু";
+    mainEl.classList.toggle("paused", !playing);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
