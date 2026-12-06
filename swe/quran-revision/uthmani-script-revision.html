@@ -316,6 +316,37 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom, 0px))}
 
 footer{margin-top:48px; padding-top:18px; border-top:1px solid var(--line); font-size:11.5px; color:var(--muted); line-height:1.7}
 footer a{color:var(--accent)}
+
+/* Print / Save as PDF: always light, one Mushaf page per sheet, no controls */
+@page{size:A4; margin:12mm 11mm 14mm}
+@media print{
+  html:root:root{
+  --bg:#FAF7F0; --surface:#FFFFFF; --ink:#241F18; --muted:#6B6150; --line:#E2D9C6;
+  --accent:#0E6B5C; --accent-soft:#E3EFEC; --gold:#9C7A24; --gold-soft:#F3ECD9; --glow:rgba(14,107,92,.45); --glow-bg:rgba(156,122,36,.22); --ok:#1E7A3C; --miss:#B4541A; --miss-bg:rgba(180,84,26,.12); --shadow:rgba(36,31,24,.14); --page:#FBFBF3; --page-line:#0F766E; --mp-head:#0F766E; --tj-necessary:#B50000; --tj-obligatory:#F40000; --tj-permissible:#FF7B00; --tj-normal:#CE9E00; --tj-ghunnah:#09B000; --tj-heavy:#3F48E6; --tj-qalqalah:#2FADFF; --tj-silent:#A5A5A5;
+    color-scheme:light;
+  }
+  [class*="qp"]{font-palette:normal !important}
+  body{padding:0 !important; background:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .wrap{max-width:none}
+  #speedbar, .play-surah, .recite-btn, .recite-status, .clip-chip, .listen, .spk{display:none !important}
+  .ayah.playing, .mushaf .w.playing, .bn-ayah.playing, .end.playing{background:none !important; box-shadow:none !important; outline:none !important}
+  .w.glow, .w.ok, .w.miss, .w.next{background:none !important; box-shadow:none !important}
+  section{margin-top:22px; break-inside:auto}
+  h2, h3, .sb-head{break-after:avoid}
+  .letter-card, .hk-card, .ayah, .surah-block:not(.mushaf), .tj-legend li, .bn-ayah{break-inside:avoid}
+  .mushaf-layout{display:flex; flex-direction:column}
+  .mushaf-layout > .tj-legend{order:-1}
+  .tj-legend{position:static; max-height:none; overflow:visible; margin:0 0 14px; break-inside:avoid}
+  .tj-legend ul{display:grid; grid-template-columns:1fr 1fr; gap:8px 18px}
+  #al-hadid{break-before:page}
+  .mpage{break-before:page; box-shadow:none; max-width:142mm; margin-inline:auto}
+  #hadidMushaf .mpage:first-of-type{break-before:auto}
+  .mp-head, .mp-lines{break-inside:avoid}
+  .mp-head{break-after:avoid}
+  .mp-bn{break-inside:auto}
+  .mp-bn summary{list-style:none}
+  .mp-bn summary::-webkit-details-marker{display:none}
+}
 </style>
 
 <div class="wrap">
