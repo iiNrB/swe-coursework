@@ -25,7 +25,11 @@ Engineering: A Practitioner's Approach (R.S. Pressman & B.R. Maxim, 9th ed.).
 - [Books](books/) — Computer Fundamentals (Anita Goel)
 - [Exam Questions](exam-questions/) — [Mid-term](exam-questions/mid-term.pdf) · [Final](exam-questions/final.pdf)
 - [Syllabus, Routine & Notices](syllabus-routine-notice.md)
-- [Notes](notes/) — formatted per [note-format.md](../../templates/note-format.md); also slide-by-slide notes (odd/even page split for duplex printing):
+- [Notes](notes/) — formatted per [note-format.md](../../templates/note-format.md)
+  - **Study notes** (topic-wise, with memory tricks, exam tips, common mistakes, extras from Goel's *Computer Fundamentals*, a practice set with answers incl. the 2024 mid-term questions, and a one-page revision sheet; odd/even split for duplex printing):
+    - Lec 4 — English: [P1](notes/Lec4-study-notes-en-part1.pdf)/[P2](notes/Lec4-study-notes-en-part2.pdf) · Bangla: [P1](notes/Lec4-study-notes-bn-part1.pdf)/[P2](notes/Lec4-study-notes-bn-part2.pdf)
+    - Lec 5 — English: [P1](notes/Lec5-study-notes-en-part1.pdf)/[P2](notes/Lec5-study-notes-en-part2.pdf) · Bangla: [P1](notes/Lec5-study-notes-bn-part1.pdf)/[P2](notes/Lec5-study-notes-bn-part2.pdf)
+  - Older slide-by-slide note cards (odd/even page split for duplex printing):
   - Lec 3 — Bangla: [P1](notes/Lec3-slide-notes-part1.pdf)/[P2](notes/Lec3-slide-notes-part2.pdf)
   - Lec 4 — Bangla: [P1](notes/Lec4-slide-notes-part1.pdf)/[P2](notes/Lec4-slide-notes-part2.pdf) · English: [P1](notes/Lec4-slide-notes-en-part1.pdf)/[P2](notes/Lec4-slide-notes-en-part2.pdf)
   - Lec 5 — Bangla: [P1](notes/Lec5-slide-notes-bn-part1.pdf)/[P2](notes/Lec5-slide-notes-bn-part2.pdf) · English: [P1](notes/Lec5-slide-notes-en-part1.pdf)/[P2](notes/Lec5-slide-notes-en-part2.pdf)
