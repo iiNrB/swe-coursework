@@ -27,7 +27,7 @@ Engineering: A Practitioner's Approach (R.S. Pressman & B.R. Maxim, 9th ed.).
 - [Syllabus, Routine & Notices](syllabus-routine-notice.md)
 - [Notes](notes/) — formatted per [note-format.md](../../templates/note-format.md)
   - **Study notes** (topic-wise, with memory tricks, exam tips, common mistakes, extras from Goel's *Computer Fundamentals*, a practice set with answers, a question bank with full model answers to every Lec 4/5 question from the 2024 mid-term plus quiz-style questions from older batches' slides and the book, and a one-page revision sheet; odd/even split for duplex printing):
-    - **Lec 4 + Lec 5 in one compact PDF** (single file, 16 pages): [Bangla](notes/Lec4-5-study-notes-bn.pdf) · [English](notes/Lec4-5-study-notes-en.pdf) · [Banglish (Bangla grammar + English terms)](notes/Lec4-5-study-notes-banglish.pdf)
+    - **Lec 4 + Lec 5 in one compact PDF** (single file, 16 pages): [Bangla](notes/Lec4-5-study-notes-bn.pdf) · [English](notes/Lec4-5-study-notes-en.pdf) · [Banglish (Bangla grammar + English terms)](notes/Lec4-5-study-notes-banglish.pdf) — print split: [P1](notes/Lec4-5-study-notes-banglish-part1.pdf)/[P2](notes/Lec4-5-study-notes-banglish-part2.pdf)
     - Lec 4 — English: [P1](notes/Lec4-study-notes-en-part1.pdf)/[P2](notes/Lec4-study-notes-en-part2.pdf) · Bangla: [P1](notes/Lec4-study-notes-bn-part1.pdf)/[P2](notes/Lec4-study-notes-bn-part2.pdf)
     - Lec 5 — English: [P1](notes/Lec5-study-notes-en-part1.pdf)/[P2](notes/Lec5-study-notes-en-part2.pdf) · Bangla: [P1](notes/Lec5-study-notes-bn-part1.pdf)/[P2](notes/Lec5-study-notes-bn-part2.pdf)
   - Older slide-by-slide note cards (odd/even page split for duplex printing):
