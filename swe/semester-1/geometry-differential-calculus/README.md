@@ -13,6 +13,7 @@ Course Code: Math 4141 · Credit: 4.00 · Color: 🔵 `#1565C0` (see [colors.md]
 - [Exam Questions](exam-questions/) — [Mid-term](exam-questions/mid-term.pdf) · [Final](exam-questions/final.pdf)
 - [Syllabus, Routine & Notices](syllabus-routine-notice.md)
 - [Notes](notes/) — formatted per [note-format.md](../../templates/note-format.md)
+  - Lecture 1–12, every math from the class notes with full solutions, arranged by lecture (English, 31 pages; includes the "Lecture 4 last part" and "Lecture 5 last part" photos; slips in the handwritten notes are flagged and corrected): [Full](notes/2026-12-09-lecture1-12-all-math-full-solutions.pdf) · Print: [Part 1](notes/2026-12-09-lecture1-12-all-math-full-solutions-part1.pdf)/[Part 2](notes/2026-12-09-lecture1-12-all-math-full-solutions-part2.pdf)
   - Lecture 1–4, all math, exam style (Bangla): [Full](notes/2026-11-25-lecture1-4-all-math-exam-style.pdf) · Print: [Part 1](notes/2026-11-25-lecture1-4-all-math-exam-style-part1.pdf)/[Part 2](notes/2026-11-25-lecture1-4-all-math-exam-style-part2.pdf)
   - [Formula sheet, Lecture 1–4 (1 page)](notes/2026-11-26-formula-sheet-lecture1-4.pdf) — change of axes, pair of lines, Δ / ab−h² classification table, parabola/ellipse/hyperbola properties (e, foci, directrix, asymptote, latus rectum), Bangla↔English terms
     - [English version](notes/2026-11-26-formula-sheet-lecture1-4-english.pdf) — same sections 1–5 in English (no Bangla glossary)
