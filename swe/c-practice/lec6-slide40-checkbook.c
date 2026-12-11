@@ -12,28 +12,22 @@ int main(void)
         printf("Enter command: ");
         scanf("%d", &command);
 
-        switch (command) {
-            case 0:
-                balance = 0.0f;
-                break;
-            case 1:
-                printf("Enter amount of credit: ");
-                scanf("%f", &amount);
-                balance += amount;
-                break;
-            case 2:
-                printf("Enter amount of debit: ");
-                scanf("%f", &amount);
-                balance -= amount;
-                break;
-            case 3:
-                printf("Current balance: $%.2f\n", balance);
-                break;
-            case 4:
-                break;
-            default:
-                printf("Illegal command\n");
-                break;
+        if (command == 0) {
+            balance = 0.0f;
+        } else if (command == 1) {
+            printf("Enter amount of credit: ");
+            scanf("%f", &amount);
+            balance += amount;
+        } else if (command == 2) {
+            printf("Enter amount of debit: ");
+            scanf("%f", &amount);
+            balance -= amount;
+        } else if (command == 3) {
+            printf("Current balance: $%.2f\n", balance);
+        } else if (command == 4) {
+            /* exit: nothing to do, loop will stop */
+        } else {
+            printf("Illegal command\n");
         }
     } while (command != 4);
 
