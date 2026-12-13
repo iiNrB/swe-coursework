@@ -71,3 +71,22 @@ Full semester routine: [../class-routine.md](../class-routine.md)
 
 ## Notices
 No Google Classroom code shared for this course yet.
+
+## Exam Suggestion (Math 4141) — recorded 2026-12-13
+_Include these whenever a suggestion list for this course is asked for._
+
+### Leibnitz's theorem (successive differentiation)
+_Source: 4 problems picked by me from YouTube videos ("Leibnitz theorem in Bangla | BSc honours 1st year calculus | Successive differentiation")._
+
+1. If $x=\sin\left(\dfrac{1}{m}\ln y\right)$, show that
+   $(1-x^2)\,y_{n+2}-(2n+1)\,x\,y_{n+1}-(n^2+m^2)\,y_n=0$
+2. If $y=\sin(m\sin^{-1}x)$, show that
+   $(1-x^2)\,y_{n+2}-(2n+1)\,x\,y_{n+1}+(m^2-n^2)\,y_n=0$
+3. If $y=a\sin^{-1}x+b\cos^{-1}x$, show that
+   $(1-x^2)\,y_{n+2}-(2n+1)\,x\,y_{n+1}-n^2\,y_n=0$
+4. If $y=\ln\left(x+\sqrt{1+x^2}\right)$, show that
+   $(1+x^2)\,y_{n+2}+(2n+1)\,x\,y_{n+1}+n^2\,y_n=0$
+
+**Same method as** Lecture 10 Q1 ($y=\tan^{-1}x$): find $y_1$, clear the
+fraction, differentiate once more to get the $y_2$ equation, then apply
+Leibnitz to each product $n$ times.
