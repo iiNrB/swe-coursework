@@ -72,6 +72,7 @@ Scope is Lecture 1–7 plus Intro to AC (up to "Power in pure capacitor circuit"
 - Part 2, slide maths (Lecture 1–7) + the 2 kept problems: `exam-questions/2026-12-14-final-suggestion-solutions-2-slides.pdf` (print: `-part1.pdf` and `-part2.pdf`)
 - Part 3, Sadiku examples and practice problems (Ch 1, 2, 3, 4, 9 — 40 problems): `exam-questions/2026-12-14-final-suggestion-solutions-3-sadiku.pdf` (print: `-part1.pdf` and `-part2.pdf`)
 - Part 4, Boylestad examples (Ch 5–9, 13, 14 — 30 problems): `exam-questions/2026-12-14-final-suggestion-solutions-4-boylestad.pdf` (print: `-part1.pdf` and `-part2.pdf`)
+- All 4 parts together in one file (64 + 2 blank pages, so each part starts on a new sheet): `exam-questions/2026-12-14-final-suggestion-solutions-all.pdf` (print: `-part1.pdf` and `-part2.pdf`)
 
 ### 1. Superposition — find i (downward) in the 45 Ω resistor
 _Source: video screenshot (Animiz / LEEEB), 5-source circuit._
