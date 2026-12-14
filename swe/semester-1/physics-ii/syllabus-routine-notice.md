@@ -63,6 +63,10 @@ _RLC series circuit and resonance were **not** listed in this suggestion._
 
 ## Final Exam Suggestion (Phy 4143) — problems kept for final, added 2026-12-14
 
+**Full suggestion PDF:** `exam-questions/2026-12-14-final-suggestion-phy4143.pdf` (print: `-part1.pdf` = odd pages, `-part2.pdf` = even pages).
+It has 5 sections: previous-year questions, Sadiku, Boylestad, slide problems, and the 2 problems below.
+Scope is Lecture 1–7 plus Intro to AC (up to "Power in pure capacitor circuit"). Each problem has its figure and answer. Problems from `practice-thevenin-norton-mpt-exam-style.pdf` are left out.
+
 ### 1. Superposition — find i (downward) in the 45 Ω resistor
 _Source: video screenshot (Animiz / LEEEB), 5-source circuit._
 
