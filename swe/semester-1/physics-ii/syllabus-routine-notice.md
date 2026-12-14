@@ -60,3 +60,27 @@ _RLC series circuit and resonance were **not** listed in this suggestion._
 `notes/2026-12-05-nodal-mesh-analysis-bangla.pdf`, `notes/2026-12-06-superposition-theorem-bangla.pdf`,
 `notes/2026-12-06-thevenins-theorem-bangla.pdf`, `notes/2026-12-06-norton-maximum-power-transfer-bangla.pdf`,
 `notes/2026-12-13-introduction-to-ac-explained-bangla-compact.pdf`, `notes/2026-12-12-ac-rlc-revision-bangla.pdf`
+
+## Final Exam Suggestion (Phy 4143) — problems kept for final, added 2026-12-14
+
+### 1. Superposition — find i (downward) in the 45 Ω resistor
+_Source: video screenshot (Animiz / LEEEB), 5-source circuit._
+
+**Circuit** (node a = top rail, node b = bottom rail, open terminals on the right):
+- Left block: 30 Ω ∥ 0.5 A current source (arrow up).
+- Top branch from left block to a: −5 V source (− left, + right), then 25 Ω.
+- Bottom branch from left block to b: 15 Ω, then 8 V source (+ left, − right).
+- Middle a→b: 30 V source (+ top), then 45 Ω; i flows downward.
+- Right a→b: 30 Ω, and 0.5 A current source (arrow up, into a).
+
+**Solution sketch** (V source → short, I source → open; b = 0 V; left path = 30 + 25 + 15 = 70 Ω):
+
+| Source alone | Working | Contribution to i |
+|---|---|---|
+| −5 V | V<sub>a</sub> = −5 × 18 ÷ 88 (45 ∥ 30 = 18 Ω) | −0.023 A |
+| 8 V | V<sub>a</sub> = 8 × 18 ÷ 88 | +0.036 A |
+| left 0.5 A (= 15 V + 30 Ω) | V<sub>a</sub> = 15 × 18 ÷ 88 | +0.068 A |
+| 30 V | 30 ÷ (45 + 70 ∥ 30) = 30 ÷ 66, flows upward | −0.455 A |
+| right 0.5 A | V<sub>a</sub> = 0.5 × (70 ∥ 45 ∥ 30) = 7.16 V | +0.159 A |
+
+**Answer:** i = −47 ÷ 220 ≈ **−0.214 A** (0.214 A upward). Checked with nodal analysis: V<sub>a</sub> = 897 ÷ 44 ≈ 20.39 V.
