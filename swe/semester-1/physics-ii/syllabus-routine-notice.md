@@ -84,3 +84,16 @@ _Source: video screenshot (Animiz / LEEEB), 5-source circuit._
 | right 0.5 A | V<sub>a</sub> = 0.5 × (70 ∥ 45 ∥ 30) = 7.16 V | +0.159 A |
 
 **Answer:** i = −47 ÷ 220 ≈ **−0.214 A** (0.214 A upward). Checked with nodal analysis: V<sub>a</sub> = 897 ÷ 44 ≈ 20.39 V.
+
+### 2. Mesh analysis (supermesh) — determine the mesh currents
+_Source: video screenshot (LEEEB, "Mesh analysis with examples (in bangla)")._
+
+**Circuit:** 20 V source (+ top) on the left; top rail 6 Ω then 10 Ω; right side 4 Ω;
+middle branch (shared by both meshes) = 2 Ω in series with a 6 A current source (arrow up).
+Mesh currents i<sub>1</sub> (left), i<sub>2</sub> (right), both clockwise.
+
+**Solution:** the 6 A source sits in the shared branch → supermesh (skip the whole middle branch, 2 Ω included).
+- (i) Constraint: i<sub>2</sub> − i<sub>1</sub> = 6
+- (ii) KVL around the outer loop: −20 + 6i<sub>1</sub> + 10i<sub>2</sub> + 4i<sub>2</sub> = 0 → 6i<sub>1</sub> + 14i<sub>2</sub> = 20
+
+**Answer:** i<sub>1</sub> = **−3.2 A**, i<sub>2</sub> = **2.8 A**. Same circuit as Lecture 4, slide 12, Case 2.
