@@ -70,6 +70,7 @@ Scope is Lecture 1–7 plus Intro to AC (up to "Power in pure capacitor circuit"
 **Step-by-step solutions (with circuit pictures for every step):**
 - Part 1, previous-year questions (Mid-term Q1–Q4, Final Q1–Q2): `exam-questions/2026-12-14-final-suggestion-solutions-1-pyq.pdf` (print: `-part1.pdf` and `-part2.pdf`)
 - Part 2, slide maths (Lecture 1–7) + the 2 kept problems: `exam-questions/2026-12-14-final-suggestion-solutions-2-slides.pdf` (print: `-part1.pdf` and `-part2.pdf`)
+- Part 3, Sadiku examples and practice problems (Ch 1, 2, 3, 4, 9 — 40 problems): `exam-questions/2026-12-14-final-suggestion-solutions-3-sadiku.pdf` (print: `-part1.pdf` and `-part2.pdf`)
 
 ### 1. Superposition — find i (downward) in the 45 Ω resistor
 _Source: video screenshot (Animiz / LEEEB), 5-source circuit._
