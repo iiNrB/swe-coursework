@@ -76,6 +76,7 @@ Scope is Lecture 1–7 plus Intro to AC (up to "Power in pure capacitor circuit"
 - Next final suggestion — the 70 problems you marked (x1 kept as is, x2 redone your way, x3 with a red "বুঝিয়ে বলি" step answering your question; question list first, then solutions, 44 pages): `exam-questions/2026-12-14-next-final-suggestion-solutions.pdf` (print: `-part1.pdf` and `-part2.pdf`)
 - Next final suggestion, round 2 — the 54 problems you marked again (x1 28, x2 16, x3 10; unmarked 16 dropped; AC problems in a separate last part), shorter step-by-step working, 37 pages: `exam-questions/2026-12-15-next-final-suggestion-solutions.pdf` (print: `-part1.pdf` and `-part2.pdf`)
 - Next final suggestion, round 3 — 5 hand-drawn bridge circuits (same assumed values), all Thevenin/Norton problems in the Lecture 6 and 7 slide steps (Step 1 to 5, no 1 A test), the other marked x1/x2/x3 problems, AC formula sheet and all AC problems, 25 pages: `exam-questions/2026-12-15-next-final-suggestion-round3-solutions.pdf` (print: `-part1.pdf` and `-part2.pdf`)
+- Previous-year questions, complete — all 23 questions of the Mid-term (23 Oct 2024) and Final (8 Apr 2025) papers with question text, marks and step-by-step solutions, Final Q3 and Q4 now included, 14 pages: `exam-questions/2026-12-15-previous-year-questions-solutions.pdf` (print: `-part1.pdf` and `-part2.pdf`)
 
 ### 1. Superposition — find i (downward) in the 45 Ω resistor
 _Source: video screenshot (Animiz / LEEEB), 5-source circuit._
