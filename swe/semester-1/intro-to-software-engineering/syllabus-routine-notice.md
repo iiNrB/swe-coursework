@@ -27,7 +27,7 @@ No SWE 4101 quiz paper was found anywhere (only other courses' quizzes exist in 
 Downloads). That batch's semester-final paper was also checked — it's entirely OS/SDLC/
 testing/QR-code/malware content, none of it Lec 1–6, so it isn't used below._
 
-**Pattern seen:** 120 marks · 2 hours · 5 questions, each broken into lettered sub-parts worth
+**Pattern seen:** 120 marks · 2 hours · 4 questions (30 marks each, all compulsory), each broken into lettered sub-parts worth
 anywhere from 2 to 10 marks — a single question can mix topics from more than one lecture
 (e.g. the networking question below also had an unrelated PDLC sub-part bolted on).
 
@@ -50,8 +50,8 @@ anywhere from 2 to 10 marks — a single question can mix topics from more than 
   your own student ID to hex) — 3+6 marks
 - ★ *Why is 2's complement better than 1's complement? Represent given numbers as 8-bit
   Signed Magnitude, Signed 1's complement, Signed 2's complement* — 2+6 marks
-- ★ *Addition in a non-decimal base* (e.g. base 4) — 2+7 marks
-- ★ *List and describe the binary coding schemes* (BCD/EBCDIC/ASCII/Unicode)
+- ★ *Addition in a non-decimal base* (313 + 322 in base 4) — 7 marks
+- ★ *List and describe the three commonly used binary coding schemes* (EBCDIC, ASCII, Unicode) — 6 marks
 - **Never tested — over a third of this lecture's slides (43–76 of 76): Boolean algebra, logic
   gates, logic circuits, NAND/NOR universal gates.** Highest-risk "overdue" topic — prepare it.
 
