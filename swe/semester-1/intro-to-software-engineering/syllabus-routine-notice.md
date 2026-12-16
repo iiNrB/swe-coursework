@@ -54,6 +54,13 @@ anywhere from 2 to 10 marks — a single question can mix topics from more than 
 - ★ *List and describe the three commonly used binary coding schemes* (EBCDIC, ASCII, Unicode) — 6 marks
 - **Never tested — over a third of this lecture's slides (43–76 of 76): Boolean algebra, logic
   gates, logic circuits, NAND/NOR universal gates.** Highest-risk "overdue" topic — prepare it.
+- 📌 *Homework solved, kept here for later* (slide 52, minimize these — promote to a ★ item
+  once this appears in an actual paper):
+  - (a) x + x̄y = x + y
+  - (b) x(x̄+y) = xy
+  - (c) x̄ȳz + x̄yz + xȳ = x̄z + xȳ
+  - (d) xy + x̄z + yz = xy + x̄z (consensus theorem)
+  - (e) (x+y)(x̄+z)(y+z) = (x+y)(x̄+z) (dual of d)
 
 ### Lec 4 — Computer architecture & software concepts
 - ★ *Differentiate between compiler, interpreter, and assembler*
