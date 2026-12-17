@@ -28,6 +28,8 @@ No Google Classroom code shared for this course yet.
 ### Mid-term — Lessons 1, 2 and 3
 Source: mid-term suggestion shared by the user on 2026-12-17. Study all 20 questions from the lecture slides.
 
+Answers (slides only, English + Bangla): [2026-12-17-midterm-suggestion-qa.pdf](notes/2026-12-17-midterm-suggestion-qa.pdf)
+
 **Group 1: Islam, Iman and Tawheed** (Lesson 1)
 
 1. Differentiate between Islam and Iman with references from the Qur'an and the Hadith of Jibril.
