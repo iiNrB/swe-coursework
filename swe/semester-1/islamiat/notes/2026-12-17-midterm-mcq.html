@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Islamiat mid-term MCQ quiz</title>
+<meta name="claude:search" content="A multiple-choice quiz on the Islamiat (HUM 4145) mid-term suggestion: Islam and Iman, Tawheed, nullifiers of Iman, sources of Islamic law and Maqasid al-Shariah. Pick an answer on each card to see if it is right, with a short explanation and the suggestion question it comes from. Filter by group, track the score and retry only the questions you got wrong.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1513);--ink:light-dark(#14201c,#e6eeea);--mut:light-dark(#5a6a64,#9fb0a9);--card:light-dark(#f6f8f7,#16201d);--line:light-dark(#dfe6e3,#26332f);--hd:#0b3b2e;--hdi:#eaf6ef;--acc:#e0a82e;--ok:#1f8a4c;--okb:light-dark(#e3f4ea,#12301f);--bad:#d0473b;--badb:light-dark(#fbe7e4,#3a1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--hd);color:var(--hdi);padding:28px 16px 20px}
+.w{max-width:900px;margin:0 auto}
+h1{font:700 clamp(28px,5vw,44px)/1.05 'Inter Tight',Inter,sans-serif;margin:0 0 6px}
+.sub{opacity:.85;margin:0 0 18px;font-size:15px}
+.score{display:flex;flex-wrap:wrap;gap:18px;align-items:baseline}
+.big{font:700 40px/1 'Inter Tight',sans-serif;color:var(--acc)}
+.bar{height:10px;background:rgba(255,255,255,.15);border-radius:5px;overflow:hidden;margin-top:12px;display:flex}
+.bar i{display:block;height:100%}
+.bar .g{background:#4cc27f}.bar .r{background:var(--bad)}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+nav .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.on{background:var(--hd);color:#fff;border-color:var(--hd)}
+.sp{flex:1}
+main{padding:16px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
+.qt{font-weight:600;margin:0 0 10px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:6px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:44px;padding:9px 12px;line-height:1.4;font-weight:400;background:var(--bg)}
+.opts button.ok{background:var(--okb);border-color:var(--ok);font-weight:600}
+.opts button.bad{background:var(--badb);border-color:var(--bad)}
+.opts button:disabled{cursor:default;color:var(--ink);opacity:1}
+.ex{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--ok);background:var(--okb);border-radius:4px;font-size:15px}
+.ex.x{border-left-color:var(--bad);background:var(--badb)}
+.empty{color:var(--mut);text-align:center;padding:30px 0}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Islamiat mid-term MCQ quiz</h1>
+<p class="sub">HUM 4145 · 80 questions made only from the answers to the 20 suggestion questions (Lessons 1–3). Pick an answer to see why.</p>
+<div class="score"><span class="big" id="sc">0 / 0</span><span id="sd">answered 0 of 75 · 0 mistakes</span></div>
+<div class="bar"><i class="g" id="bg"></i><i class="r" id="br"></i></div>
+</div></header>
+<nav><div class="w" id="nav"></div></nav>
+<main><div class="w" id="list"></div></main>
+<script>
+{
+// [suggestion Q, group, question, correct, wrong1, wrong2, wrong3, explanation]
+const D=[
+[1,1,"The word Islam comes from the root s-l-m. What does this root mean?","Peace, safety and surrender","Belief of the heart","Knowledge and wisdom","Prayer and fasting","Islam means complete and willing submission to Allah; its root s-l-m carries the meaning of peace, safety and surrender."],
+[1,1,"In the Hadith of Jibril (Sahih Muslim 1), what is Ihsan?","To worship Allah as though you see Him","To believe in the six articles of faith","To perform the five pillars","To give charity in secret","Ihsan is to worship Allah as though you see Him; if you do not see Him, He sees you. It is the highest of the three levels: Islam, Iman, Ihsan."],
+[1,1,"Which verse shows that a person can have outward Islam before Iman enters the heart?","Al-Hujurat 49:14","Luqman 31:25","Ash-Shura 42:11","Al-Baqarah 2:256","In 49:14 the Bedouins are told to say “we have submitted”, because faith had not yet entered their hearts."],
+[1,1,"When Islam and Iman are mentioned together, what does Iman refer to?","The inner belief","The outward acts","Only the five pillars","Only the level of Ihsan","Mentioned together: Islam = outward acts, Iman = inner belief. Mentioned alone, each includes the other."],
+[2,1,"What does Rabb mean?","Lord, owner, nourisher and controller","The one who is worshipped, loved and obeyed","The final messenger","The one who forgives sins","Rabb describes Allah’s control over creation (Tawheed ar-Rububiyyah). “The one worshipped” is the meaning of Ilah."],
+[2,1,"Why does the Shahadah say “La ilaha illa Allah” and not “La Rabba illa Allah”?","The pagans already accepted Allah as Rabb; their error was worshipping others","Rabb is not one of Allah’s names","The pagans denied that Allah creates","Ilah and Rabb mean exactly the same thing","“No Rabb but Allah” would not correct the pagans, who already said Allah is Lord. The Shahadah denies every other object of worship."],
+[2,1,"“I created the jinn and mankind only to worship Me” is from:","Adh-Dhariyat 51:56","Al-A'raf 7:54","Yusuf 12:106","An-Nahl 16:51","51:56 shows that creation exists for worship, which is why Ilah is the key word of the Shahadah."],
+[3,1,"Which Tawheed did the pagans of Makkah believe in?","Tawheed ar-Rububiyyah","Tawheed al-Uluhiyyah","Tawheed al-Asma wa as-Sifat","None of the three","They accepted that Allah alone creates and controls (31:25), but they worshipped others, so it did not save them."],
+[3,1,"Where is the pagans’ excuse “We only worship them so that they bring us closer to Allah”?","Az-Zumar 39:3","Yusuf 12:106","Luqman 31:13","Al-Ma'idah 5:73","39:3 records their excuse for worshipping idols."],
+[3,1,"Did belief in Rububiyyah save the pagans in the hereafter?","No, because they still worshipped others besides Allah","Yes, because they said Allah is the Creator","Yes, if they also gave charity","No, because they denied Allah exists","Rububiyyah is the root of Tawheed but not enough; “most of them believe in Allah only while associating others with Him” (12:106)."],
+[4,1,"Which Tawheed is the root of all others?","Tawheed ar-Rububiyyah","Tawheed al-Uluhiyyah","Tawheed al-Asma wa as-Sifat","Tawheed al-Hakimiyyah","If Allah alone is the Lord, He alone deserves worship. That is why the Qur’an opens with “Alhamdu lillahi Rabbil 'alamin”."],
+[4,1,"Which of these is NOT one of the 8 components of Tawheed al-Uluhiyyah?","Wealth","Love","Reliance","Submission","The 8 are Love, Fear, Hope, Supplication, Reliance, Obedience, Subservience and Submission (LFH · SR · OSS)."],
+[4,1,"What is At-Tahrif?","Distorting the meaning of an attribute by false interpretation","Comparing Allah with His creation","Denying Allah’s attributes completely","Asking how an attribute is","Tahrif = twisting the meaning, e.g. reinterpreting “Allah spoke directly to Musa” (4:164)."],
+[4,1,"Claiming that Isa or Uzair is the son of Allah is an example of:","At-Tashbih","At-Tahrif","At-Ta'til","At-Takyif","Tashbih compares Allah with His creation, giving Him a “twin”."],
+[4,1,"Which error is “deciding how an attribute of Allah is”?","At-Takyif","At-Ta'til","At-Tashbih","At-Tahrif","Takyif asks “how”. The correct way is to affirm what revelation affirms: “There is nothing like Him” (42:11)."],
+[5,1,"What is promised to the one who memorises, understands and acts on Allah’s 99 names?","Paradise","Wealth in this world","Freedom from all tests","Long life","“Allah has ninety-nine names. Whoever memorises them, understands them and acts upon them will enter Paradise.” (Bukhari & Muslim)"],
+[5,1,"A student worried about his future and provision should remember which name?","Ar-Razzaq","Ar-Raqib","Al-Hakim","Al-Basir","Ar-Razzaq is the Provider. Remembering it, he works hard and trusts Allah, and his heart is calm."],
+[5,1,"Which verse commands us to call upon Allah by His names?","Al-A'raf 7:180","Ta-Ha 20:8","Al-Baqarah 2:186","Al-Hashr 59:7","“To Allah belong the best names, so call upon Him by them.” (7:180)"],
+[6,2,"The root k-f-r of the word Kufr means:","To cover","To share","To submit","To break","Kufr is rejecting or covering the truth after it has reached a person. “Shirk = share, Kufr = cover.”"],
+[6,2,"Technically, Shirk is:","Making an equal (nidd) to Allah in Lordship, worship, or Names and Attributes","Committing any major sin","Missing an obligatory prayer","Doubting a weak hadith","Shirk comes from sharika (to share): giving someone a share in what belongs to Allah alone."],
+[6,2,"Which of these is MINOR Shirk?","Showing off in worship (riya)","Praying to the dead","Sacrificing for a jinn","Worshipping idols","Minor Shirk (riya, swearing by other than Allah, trusting an amulet) weakens Iman; the other three are major Shirk."],
+[6,2,"“Indeed, Shirk is a great injustice” is from:","Luqman 31:13","An-Nisa 4:48","Az-Zumar 39:65","At-Tawbah 9:31","31:13 calls Shirk the greatest injustice. 4:48 says it is not forgiven without repentance; 39:65 says it cancels deeds."],
+[6,2,"Major Shirk differs from minor Shirk because major Shirk:","Takes a person out of Islam and cancels all deeds","Only spoils the one deed it touches","Is always forgiven","Has no effect on Iman","Major = out of Islam; minor = spoils (mars) the deed."],
+[7,2,"What does the Trinity teach?","One God in three persons: the Father, the Son and the Holy Spirit","Three separate gods of equal rank","That Isa is only a prophet","That Allah has no attributes","Most churches teach one God in three persons, and Christians say they worship one God."],
+[7,2,"Why does Islam consider the Trinity to be Shirk?","It gives divinity to Isa and to the Holy Spirit","Christians do not pray","It denies the Day of Judgment","It rejects all prophets","Islam judges the doctrine itself: it shares Allah’s divinity with others. “They have disbelieved who say, Allah is the third of three” (5:73)."],
+[7,2,"How does the Qur’an invite Christians in 3:64?","To come to a common word: worship none but Allah","To leave their homes","To fight until they accept Islam","To stop reading their scripture","3:64 invites kindly and with evidence to the pure worship of one God."],
+[8,2,"Which is NOT one of the four conditions before any ruling of takfir (KIFA)?","The accuser is older than the person","Knowledge: the proof reached him","Intention: it was deliberate","Freedom: he was not forced","KIFA = Knowledge, Intention, Freedom (16:106) and qualified Authority."],
+[8,2,"According to Bukhari 6104, if a man calls his brother a disbeliever wrongly:","The charge returns to the one who said it","Nothing happens to anyone","The brother becomes a disbeliever","Both must repeat the Shahadah","“If a man says to his brother, O disbeliever, then one of them has earned it.” So a false accusation returns to the speaker."],
+[8,2,"How should you deal with a teammate whose belief you think is wrong?","Keep loving him as a believer and dislike only the wrong act","Stop speaking to him forever","Declare him a kafir in front of the team","Never mention the issue at all","Al-Wala: love and support him as a believer. Al-Bara: dislike the wrong act, not the person. Verify (49:6) and ask scholars (16:43)."],
+[8,2,"The ten nullifiers of Iman should be used as:","A shield for our own Iman, not a weapon against others","A checklist for judging people","A reason to avoid other Muslims","A test for job interviews","Saying an act is Kufr is not the same as saying a person is a kafir. Only qualified scholars and courts can judge persons."],
+[9,2,"What is Istidraj?","Allah gives a wrongdoer apparent success while leading him step by step to ruin","A reward given for patience","A type of allowed Tawassul","Repentance after a sin","“We will lead them on step by step from where they do not know” (7:182)."],
+[9,2,"The ropes of Pharaoh’s magicians that seemed to move are an example of:","False magic (illusion)","True magic","A miracle","Istidraj","False magic is tricks and illusions (20:66). True magic works through jinn and devils (113:4). Both are forbidden."],
+[9,2,"Which is an example of Fard Kifayah?","Medicine and engineering","Daily prayer","Fasting in Ramadan","Purification for prayer","Fard Kifayah is on the community: if enough people do it, the rest are freed. Prayer, fasting and purification are Fard Ayn."],
+[9,2,"Taghut is:","Anything other than Allah that is worshipped, obeyed or followed beyond its limits","A pious scholar","A type of charity","The Preserved Tablet","Taghut is anything worshipped or obeyed beyond its proper limits besides Allah."],
+[9,2,"What does Al-Mumtahanah 60:8 teach about Al-Bara?","It never allows harming or insulting non-Muslims who do not fight us","It forbids all contact with non-Muslims","It allows taking their wealth","It means hating every person of another faith","Allah allows kindness and justice to those who did not fight us over religion."],
+[9,2,"“Seeking knowledge is an obligation on every Muslim” (Ibn Majah 224) supports:","Fard Ayn of basic knowledge","Fard Kifayah only","Istidraj","Taghut","Every Muslim must know the basics of belief and worship for his own life."],
+[10,2,"Verse 2:62 speaks about:","People who truly followed their own prophet before Muhammad was sent","Every religion leading to Paradise after Islam came","Only the Arabs of Makkah","The hypocrites of Madinah","After his message reaches a person, belief in Allah includes belief in him (3:85; Sahih Muslim 153)."],
+[10,2,"“Whoever seeks a Din other than Islam, it will never be accepted from him” is:","Aal Imran 3:85","Al-Baqarah 2:62","Aal Imran 3:67","Al-Baqarah 2:186","3:85 answers the “unity of faiths” claim."],
+[10,2,"Which of these is ALLOWED Tawassul?","Asking a living, present, righteous person to make dua for you","Calling a dead saint for help","Saying “Ya Ghaus ul-A'zam” to fulfil a need","Believing dua cannot reach Allah without a go-between","Allowed Tawassul (N-D-L): Allah’s Names, one’s own good Deeds, a Living person’s dua, e.g. Umar asked Abbas to pray for rain (Bukhari 1010)."],
+[10,2,"Praying FOR the dead at their graves is ___, while asking the dead for help is ___.","Sunnah; Shirk","Shirk; Sunnah","Bid'ah; allowed","Allowed; allowed","Allah is near and answers the caller directly (2:186)."],
+[11,3,"What is the correct order of the four sources of Islamic rulings?","Qur’an, Sunnah, Ijma, Qiyas","Sunnah, Qur’an, Qiyas, Ijma","Qur’an, Ijma, Sunnah, Qiyas","Ijma, Qur’an, Sunnah, Qiyas","Q-S-I-Q: two revealed (Qur’an, Sunnah), two derived (Ijma, Qiyas)."],
+[11,3,"Which describes Fiqh?","Human understanding of the detailed rulings, which may differ and grow","The divine and fixed path of Allah","The chain of hadith narrators","The five aims of the Shariah","Shariah = fixed, divine. Fiqh = human understanding, flexible. Usul al-Fiqh = the method (formula)."],
+[11,3,"The first systematic book on Usul al-Fiqh was:","Al-Shafi'i’s Al-Risala","Sahih al-Bukhari","Al-Muwatta","Ibn Majah’s Sunan","Usul al-Fiqh is the principles and methods to derive Fiqh; Al-Risala was its first systematic book."],
+[11,3,"In the Hadith of Mu'adh, what would he do if he found nothing in the Book and the Sunnah?","Strive with his own reasoning (ijtihad)","Refuse to judge","Ask the people of Yemen to vote","Follow the custom of his tribe","Order: Book → Sunnah → Brain (ijtihad). Abu Dawud 3592, Tirmidhi 1327."],
+[12,3,"“He does not speak from desire. It is only a revelation revealed to him” (53:3-4) proves that:","The Prophet’s word is revelation, so the Sunnah has authority","The Qur’an has no need of the Sunnah","Only the Qur’an is binding","Ijma is the first source","The Sunnah is binding; also “Whatever the Messenger gives you, take it” (59:7)."],
+[12,3,"Khalid ate lizard meat at the Prophet’s table and he did not object. Which kind of Sunnah is this?","Taqririyyah (approval)","Qawliyyah (saying)","Fi'liyyah (action)","Mutawatir","Say · Do · OK: what he said, what he did, what he OK’d by silence (Bukhari 5391)."],
+[12,3,"“Pray as you have seen me pray” (Bukhari 631) is linked to which kind of Sunnah?","Fi'liyyah (actions)","Qawliyyah (sayings)","Taqririyyah (approvals)","Ijma","It points to his actions in prayer."],
+[12,3,"The ban on marrying a woman and her aunt together shows that the Sunnah:","Adds rulings not stated in the Qur’an","Contradicts the Qur’an","Only repeats the Qur’an","Has no legal value","C-E-A: the Sunnah Confirms, Explains and Adds, but never contradicts the Qur’an."],
+[13,3,"What is Ijma?","Agreement of the qualified scholars (mujtahids) of one era on a religious ruling","A vote of all Muslims","The opinion of one great scholar","Reasoning by analogy","Ijma must rest on the Qur’an or Sunnah, and once all qualified scholars accept it, it is binding (4:115)."],
+[13,3,"Which hadith supports Ijma?","“My Ummah will not agree upon misguidance” (Ibn Majah 3950)","“Actions are judged by intentions” (Bukhari 1)","“Tie your camel and then trust in Allah” (Tirmidhi 2517)","“Whoever cheats us is not one of us” (Muslim 101)","Ijma types: Explicit, Silent, Modern (OIC Fiqh Academy)."],
+[13,3,"In the Qiyas on an online betting app, what is the Illa (shared cause)?","Money staked on chance, one side gains what the other loses, causing harm and addiction","The app is new technology","It runs on a phone","It is popular among young people","Because the cause is the same as gambling (5:90), the ruling (haram) passes to the app."],
+[13,3,"Which verse is the evidence for Qiyas?","Al-Hashr 59:2 “So take a lesson, O people of insight”","Al-Hashr 59:7","An-Nisa 4:115","Al-Hujurat 49:6","59:2 calls for reasoning and taking lessons, the basis of analogy."],
+[13,3,"Which statement about Qiyas is correct?","It can never overrule a clear text","It can replace the Qur’an when needed","It works even when the cause is unclear","It is the first source of law","Qiyas works only when the cause is clear and truly shared, and never against a text."],
+[14,3,"What is the Isnad of a hadith?","The chain of narrators going back to the Prophet","The text of the hadith","The book that collects it","The grade of the hadith","Scholars check two parts: Isnad (chain) and Matn (text)."],
+[14,3,"In the conditions of a Sahih hadith, dabt means:","Every narrator has a strong, accurate memory","The chain has no gap","There is no hidden defect","The narrator is upright","5 C’s: Connected chain, Character (adl), Capacity (dabt), Clean of hidden defect, Consistent (no shudhudh)."],
+[14,3,"A Hasan hadith is:","Slightly lighter in a narrator’s memory, but used for rulings","Fabricated","Not used for anything","Stronger than Sahih","Sure · Helpful · Doubtful · Made-up = Sahih · Hasan · Da'if · Mawdu'."],
+[14,3,"What must be done with a Mawdu' hadith?","Reject it and never share it","Use it for rulings","Use it only for belief","Share it with a warning-free caption","It is fabricated. “Whoever lies about me on purpose, let him take his seat in the Fire” (Bukhari 1291)."],
+[14,3,"A Matn (text) is rejected when:","It contradicts the Qur’an or a stronger authentic hadith","It is too short","It was narrated in Madinah","It mentions a number","Allah commands verification of news (49:6)."],
+[15,3,"In Qiyas, what is the Far'?","The new case that has no text","The original case with a text","The shared cause","The final ruling","A-F-I-H: Asl = old case, Far' = new case, Illa = same reason, Hukm = same ruling."],
+[15,3,"In the example “khamr → a new intoxicating drug”, what is the Illa?","It clouds the mind and harms the intellect (Aql)","It is expensive","It is sold in shops","It is made in a factory","Both share the same cause, so the new drug is haram like khamr (5:90)."],
+[15,3,"In Qiyas, the Hukm is:","The ruling of the original case, which passes to the new case","The name of the scholar","The text of the verse","The new case itself","Old has text, New has none, Same reason → Same ruling."],
+[16,4,"What are Maqasid al-Shariah?","The aims and purposes of Islamic law: benefit for people and removal of harm","The four sources of law","The grades of hadith","The levels of Qadar","Base texts: “We sent you only as a mercy to all the worlds” (21:107) and “No harm shall be done or returned” (Ibn Majah 2340)."],
+[16,4,"“There is no compulsion in religion” (2:256) is the evidence for protecting:","Din (faith)","Mal (wealth)","Nasl (family)","Aql (mind)","DNA + NM: Din 2:256, Nafs 5:32, Aql 5:90, Nasl 17:32, Mal 2:188."],
+[16,4,"“Do not go near adultery” (17:32) protects:","Nasl (family and lineage)","Nafs (life)","Din (faith)","Mal (wealth)","Nasl protects family and lineage."],
+[16,4,"“Do not consume one another’s wealth through falsehood” (2:188) protects:","Mal (wealth)","Aql (mind)","Nafs (life)","Din (faith)","Mal protects wealth and fair trade."],
+[16,4,"Which sixth aim do some scholars add to the five Maqasid?","Honour (Ird)","Beauty","Language","Time","“Every Muslim’s blood, wealth and honour are sacred to another Muslim” (Muslim 2564)."],
+[17,4,"In the factory case, the polluted river mainly harms which maqsad?","Nafs (life and health)","Din (faith)","Nasl (lineage)","Aql (mind)","Jobs help Mal (wealth), but pollution harms Nafs. Life before livelihood."],
+[17,4,"What is the correct decision about the factory?","Build only with waste treatment, river protection and monitoring; if harm to life cannot be removed, do not build","Build it because jobs are more important","Never build any factory near a village","Let the villagers vote and ignore the risk","Maxims: remove harm, a lesser harm is accepted to remove a greater one, public benefit before private."],
+[17,4,"An engineer who hides known risks of the factory goes against:","“Whoever cheats us is not one of us” (Muslim 101)","“Pray as you have seen me pray” (Bukhari 631)","“Seeking knowledge is an obligation” (Ibn Majah 224)","“Actions are judged by intentions” (Bukhari 1)","He must report every known risk in writing and take the question to qualified scholars with full facts."],
+[18,4,"In the four levels of Qadar, Kitabah means:","Allah wrote everything in the Preserved Tablet","Allah knows everything","Nothing happens unless Allah wills","Allah creates all actions","Know · Write · Will · Make = Ilm, Kitabah, Mashi'ah, Khalq."],
+[18,4,"“Tie your camel and then trust in Allah” (Tirmidhi 2517) teaches:","Make full effort, then rely on Allah","Effort is not needed if you trust Allah","Animals should always be tied","Trust is only for travellers","This is true Tawakkul: an engineer calculates, tests and adds safety margins, then relies on Allah."],
+[18,4,"How does belief in Qadar help an engineer after a failed project?","He does not despair; he reviews the cause honestly and tries again","He blames Qadar and stops working","He hides the failure","He decides effort is useless","Qadar teaches humility (success is by Allah’s permission) and that failure is not the end."],
+[18,4,"“Indeed, We created everything by a measure” is from:","Al-Qamar 54:49","Al-Ma'idah 5:32","Al-Hashr 59:2","Ta-Ha 20:8","54:49 is the verse for Al-Qadaa wal Qadar."],
+[19,4,"The permission to shorten prayers while travelling belongs to which level?","Hajiyyat (needs)","Daruriyyat (necessities)","Tahsiniyyat (refinements)","None of them","Hajiyyat remove hardship: “Allah wants ease for you” (2:185)."],
+[19,4,"Cleanliness, good manners and neat dress belong to:","Tahsiniyyat (refinements)","Daruriyyat (necessities)","Hajiyyat (needs)","Qiyas","Tahsiniyyat make life better and more beautiful: “Take your adornment at every mosque” (7:31)."],
+[19,4,"What is the order of priority among the three levels?","Daruriyyat, then Hajiyyat, then Tahsiniyyat","Tahsiniyyat, then Hajiyyat, then Daruriyyat","Hajiyyat, then Daruriyyat, then Tahsiniyyat","All three are equal","Must · Need · Nice, in that order."],
+[20,4,"In the audit, a social media app in itself is:","Mubah (permissible), but its design and use can make it harmful","Always haram","Fard Kifayah","Always halal without conditions","The verdict is halal with conditions."],
+[20,4,"Endless scrolling that weakens focus is a problem for which maqsad?","Aql (mind)","Mal (wealth)","Nasl (family)","Din (faith)","Aql: the app should inform, not trap the mind; verify news (49:6)."],
+[20,4,"“And do not spy on one another” (49:12) is used in the audit to require:","Keeping user data private by collecting only what is needed","Honest ads and pricing","Parental controls","No mocking of religion","Verdict checklist: No traps, Verified, Child-safe, Private, Honest."],
+[20,4,"Bukhari 6412 mentions two blessings many people lose. They are:","Health and free time","Wealth and children","Knowledge and power","Food and sleep","This hadith supports protecting Nafs and time from attention-trapping apps."]
+];
+const G={0:"All",1:"Group 1 · Tawheed",2:"Group 2 · Nullifiers",3:"Group 3 · Sources",4:"Group 4 · Maqasid",9:"My mistakes"};
+const $=i=>document.getElementById(i);
+let st={f:0,a:{},m:{}};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem('isl-mid-mcq')||'{}'))}catch(e){}
+const h=window.claude?.hot;
+// seeded shuffle so the options stay in the same place between visits
+const perm=n=>{let s=n*9301+49297,a=[0,1,2,3];for(let i=3;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const save=()=>{try{localStorage.setItem('isl-mid-mcq',JSON.stringify(st))}catch(e){}};
+h?.snapshot(()=>st);
+function nav(){
+  const nm=Object.keys(st.m).length;
+  $('nav').innerHTML=Object.keys(G).map(k=>`<button data-f="${k}" class="${+k===st.f?'on':''}">${G[k]}${k==='9'?' ('+nm+')':''}</button>`).join('')+'<span class="sp"></span><button id="rs">Reset</button>';
+}
+function score(){
+  const ks=Object.keys(st.a),ok=ks.filter(k=>st.a[k]===0).length,bad=ks.length-ok;
+  $('sc').textContent=ok+' / '+ks.length;
+  $('sd').textContent='answered '+ks.length+' of '+D.length+' · '+bad+' wrong now · '+Object.keys(st.m).length+' in My mistakes';
+  $('bg').style.width=ok/D.length*100+'%';$('br').style.width=bad/D.length*100+'%';
+}
+function card(i){
+  const d=D[i],p=perm(i+1),ch=st.a[i];
+  const opts=p.map(o=>{let c='';if(ch!==undefined){if(o===0)c='ok';else if(o===ch)c='bad'}
+    return `<button data-q="${i}" data-o="${o}" class="${c}" ${ch!==undefined?'disabled':''}>${d[3+o]}</button>`}).join('');
+  const ex=ch===undefined?'':`<div class="ex ${ch===0?'':'x'}"><b>${ch===0?'Correct.':'Not quite. Answer: '+d[3]+'.'}</b> ${d[7]}</div>`;
+  return `<div class="q"><span class="tag">From suggestion Q${d[0]} · ${G[d[1]]}</span><p class="qt">${i+1}. ${d[2]}</p><div class="opts">${opts}</div>${ex}</div>`;
+}
+function draw(){
+  let idx=D.map((_,i)=>i);
+  if(st.f===9)idx=idx.filter(i=>st.m[i]);
+  else if(st.f)idx=idx.filter(i=>D[i][1]===st.f);
+  $('list').innerHTML=idx.length?idx.map(card).join(''):'<p class="empty">'+(st.f===9?'No mistakes saved. Questions you get wrong appear here to retry.':'Nothing here.')+'</p>';
+  nav();score();
+}
+$('nav').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='rs'){st={f:0,a:{},m:{}}}
+  else{st.f=+b.dataset.f;
+    // opening My mistakes clears those answers so they can be tried again
+    if(st.f===9)Object.keys(st.m).forEach(k=>delete st.a[k]);}
+  save();draw();scrollTo(0,0);
+});
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-q]');if(!b||b.disabled)return;
+  const q=+b.dataset.q,o=+b.dataset.o;
+  st.a[q]=o;
+  if(o!==0)st.m[q]=1;else if(st.f===9)delete st.m[q];
+  save();
+  const t=document.createElement('div');t.innerHTML=card(q);b.closest('.q').replaceWith(t.firstChild);
+  nav();score();
+});
+draw();
+}
+</script>
+</body>
+</html>
