@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Islamiat one-line meanings quiz</title>
+<meta name="claude:search" content="A multiple-choice quiz on the one-line meanings of 68 Islamiat (HUM 4145) mid-term terms: Kufr, Shirk, Istidraj, Taghut, Tawassul, Rabb, Ilah, Shariah, Fiqh, Ijma, Isnad, Sahih, Asl, Illa, the five Maqasid and the levels of Qadar. Pick the meaning, see the answer, filter by lesson, shuffle, and retry your mistakes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1513);--ink:light-dark(#14201c,#e6eeea);--mut:light-dark(#5a6a64,#9fb0a9);--card:light-dark(#f6f8f7,#16201d);--line:light-dark(#dfe6e3,#26332f);--hd:#0b3b2e;--hdi:#eaf6ef;--acc:#e0a82e;--ok:#1f8a4c;--okb:light-dark(#e3f4ea,#12301f);--bad:#d0473b;--badb:light-dark(#fbe7e4,#3a1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--hd);color:var(--hdi);padding:28px 16px 20px}
+.w{max-width:900px;margin:0 auto}
+h1{font:700 clamp(28px,5vw,44px)/1.05 'Inter Tight',Inter,sans-serif;margin:0 0 6px}
+.sub{opacity:.85;margin:0 0 18px;font-size:15px}
+.score{display:flex;flex-wrap:wrap;gap:18px;align-items:baseline}
+.big{font:700 40px/1 'Inter Tight',sans-serif;color:var(--acc)}
+.bar{height:10px;background:rgba(255,255,255,.15);border-radius:5px;overflow:hidden;margin-top:12px;display:flex}
+.bar i{display:block;height:100%}
+.bar .g{background:#4cc27f}.bar .r{background:var(--bad)}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+nav .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.on{background:var(--hd);color:#fff;border-color:var(--hd)}
+.sp{flex:1}
+main{padding:16px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
+.qt{font-weight:600;margin:0 0 10px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:6px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:44px;padding:9px 12px;line-height:1.4;font-weight:400;background:var(--bg)}
+.opts button.ok{background:var(--okb);border-color:var(--ok);font-weight:600}
+.opts button.bad{background:var(--badb);border-color:var(--bad)}
+.opts button:disabled{cursor:default;color:var(--ink);opacity:1}
+.ex{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--ok);background:var(--okb);border-radius:4px;font-size:15px}
+.ex.x{border-left-color:var(--bad);background:var(--badb)}
+.empty{color:var(--mut);text-align:center;padding:30px 0}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Islamiat one-line meanings quiz</h1>
+<p class="sub">HUM 4145 · <span id="nq"></span> questions from the handwritten mid-term list of one-line meanings (Lessons 1–3). Wrong options are meanings of nearby terms, so read carefully.</p>
+<div class="score"><span class="big" id="sc">0 / 0</span><span id="sd"></span></div>
+<div class="bar"><i class="g" id="bg"></i><i class="r" id="br"></i></div>
+</div></header>
+<nav><div class="w" id="nav"></div></nav>
+<main><div class="w" id="list"></div></main>
+<script>
+{
+// [suggestion Q, group, term, correct meaning, wrong1, wrong2, wrong3, note]
+const D=[
+[1, 1, "Nawaqid al-Iman", "Beliefs, words or actions that cancel a person's Iman and take him out of Islam.", "Covering or rejecting the truth after it has reached you (root word: “to cover”).", "Kufr that takes a person out of Islam, e.g. denying the Messenger or refusing out of pride.", "A big sin called kufr that does not take a person out of Islam, e.g. being ungrateful.", "List no. 1."],
+[2, 1, "Kufr", "Covering or rejecting the truth after it has reached you (root word: “to cover”).", "Kufr that takes a person out of Islam, e.g. denying the Messenger or refusing out of pride.", "Beliefs, words or actions that cancel a person's Iman and take him out of Islam.", "A big sin called kufr that does not take a person out of Islam, e.g. being ungrateful.", "List no. 2."],
+[3, 1, "Major Kufr", "Kufr that takes a person out of Islam, e.g. denying the Messenger or refusing out of pride.", "A big sin called kufr that does not take a person out of Islam, e.g. being ungrateful.", "Covering or rejecting the truth after it has reached you (root word: “to cover”).", "Making someone equal to Allah in something that belongs only to Allah.", "List no. 3."],
+[4, 1, "Minor Kufr", "A big sin called kufr that does not take a person out of Islam, e.g. being ungrateful.", "Making someone equal to Allah in something that belongs only to Allah.", "Kufr that takes a person out of Islam, e.g. denying the Messenger or refusing out of pride.", "Giving worship to other than Allah (e.g. praying to the dead); it cancels Iman and all deeds.", "List no. 4."],
+[5, 1, "Shirk", "Making someone equal to Allah in something that belongs only to Allah.", "Giving worship to other than Allah (e.g. praying to the dead); it cancels Iman and all deeds.", "A big sin called kufr that does not take a person out of Islam, e.g. being ungrateful.", "Hidden shirk like showing off (riya) or swearing by other than Allah; it weakens Iman, does not cancel it.", "List no. 5."],
+[6, 1, "Major Shirk", "Giving worship to other than Allah (e.g. praying to the dead); it cancels Iman and all deeds.", "Hidden shirk like showing off (riya) or swearing by other than Allah; it weakens Iman, does not cancel it.", "Making someone equal to Allah in something that belongs only to Allah.", "The Christian belief in three in one God (Father, Son, Holy Spirit); it is shirk (Al-Ma'idah 5:73).", "List no. 6."],
+[7, 1, "Minor Shirk", "Hidden shirk like showing off (riya) or swearing by other than Allah; it weakens Iman, does not cancel it.", "The Christian belief in three in one God (Father, Son, Holy Spirit); it is shirk (Al-Ma'idah 5:73).", "Giving worship to other than Allah (e.g. praying to the dead); it cancels Iman and all deeds.", "Calling a dead saint (“O greatest helper”) for help; this is a forbidden intermediary and shirk.", "List no. 7."],
+[8, 1, "Trinity", "The Christian belief in three in one God (Father, Son, Holy Spirit); it is shirk (Al-Ma'idah 5:73).", "Calling a dead saint (“O greatest helper”) for help; this is a forbidden intermediary and shirk.", "Hidden shirk like showing off (riya) or swearing by other than Allah; it weakens Iman, does not cancel it.", "Loving and supporting the believers because of their Iman.", "List no. 8."],
+[9, 1, "Ya Ghaus-ul-A'zam", "Calling a dead saint (“O greatest helper”) for help; this is a forbidden intermediary and shirk.", "Loving and supporting the believers because of their Iman.", "The Christian belief in three in one God (Father, Son, Holy Spirit); it is shirk (Al-Ma'idah 5:73).", "Disliking kufr and shirk as acts and not following them; never a reason to harm people (60:8).", "List no. 9."],
+[10, 1, "Al-Wala", "Loving and supporting the believers because of their Iman.", "Disliking kufr and shirk as acts and not following them; never a reason to harm people (60:8).", "Calling a dead saint (“O greatest helper”) for help; this is a forbidden intermediary and shirk.", "True magic works through jinn and can really harm; false magic is only tricks and illusions; both are haram.", "List no. 10."],
+[11, 1, "Wal-Bara", "Disliking kufr and shirk as acts and not following them; never a reason to harm people (60:8).", "True magic works through jinn and can really harm; false magic is only tricks and illusions; both are haram.", "Loving and supporting the believers because of their Iman.", "Allah keeps giving more blessings to a person who keeps sinning, slowly leading him to ruin (6:44).", "List no. 11."],
+[12, 1, "True / False Magic", "True magic works through jinn and can really harm; false magic is only tricks and illusions; both are haram.", "Allah keeps giving more blessings to a person who keeps sinning, slowly leading him to ruin (6:44).", "Disliking kufr and shirk as acts and not following them; never a reason to harm people (60:8).", "Anything worshipped, obeyed or followed beyond its limit instead of Allah.", "List no. 12."],
+[13, 1, "Istidraj", "Allah keeps giving more blessings to a person who keeps sinning, slowly leading him to ruin (6:44).", "Anything worshipped, obeyed or followed beyond its limit instead of Allah.", "True magic works through jinn and can really harm; false magic is only tricks and illusions; both are haram.", "Knowledge every Muslim must learn himself, like belief, prayer and halal-haram in his own work.", "List no. 13."],
+[14, 1, "Taghut", "Anything worshipped, obeyed or followed beyond its limit instead of Allah.", "Knowledge every Muslim must learn himself, like belief, prayer and halal-haram in his own work.", "Allah keeps giving more blessings to a person who keeps sinning, slowly leading him to ruin (6:44).", "A duty that is enough if some people do it for all, like medicine and engineering.", "List no. 14."],
+[15, 1, "Fard Ayn", "Knowledge every Muslim must learn himself, like belief, prayer and halal-haram in his own work.", "A duty that is enough if some people do it for all, like medicine and engineering.", "Anything worshipped, obeyed or followed beyond its limit instead of Allah.", "The false idea that all religions lead to Paradise; 2:62 means people before Prophet Muhammad, and after him only Islam (3:85).", "List no. 15."],
+[16, 1, "Fard Kifayah", "A duty that is enough if some people do it for all, like medicine and engineering.", "The false idea that all religions lead to Paradise; 2:62 means people before Prophet Muhammad, and after him only Islam (3:85).", "Knowledge every Muslim must learn himself, like belief, prayer and halal-haram in his own work.", "A group named in 2:62 among earlier believers; the verse praises those who truly believed before the final message.", "List no. 16."],
+[17, 1, "Unity of faiths", "The false idea that all religions lead to Paradise; 2:62 means people before Prophet Muhammad, and after him only Islam (3:85).", "A group named in 2:62 among earlier believers; the verse praises those who truly believed before the final message.", "A duty that is enough if some people do it for all, like medicine and engineering.", "The pure Tawheed of Prophet Ibrahim, who was “neither a Jew nor a Christian, but a Hanif, a Muslim” (3:67).", "List no. 17."],
+[18, 1, "Sabeans", "A group named in 2:62 among earlier believers; the verse praises those who truly believed before the final message.", "The pure Tawheed of Prophet Ibrahim, who was “neither a Jew nor a Christian, but a Hanif, a Muslim” (3:67).", "The false idea that all religions lead to Paradise; 2:62 means people before Prophet Muhammad, and after him only Islam (3:85).", "A Christian monk in Syria who saw the signs of prophethood in the young Muhammad (peace be upon him).", "List no. 18."],
+[19, 1, "Din al-Hanif", "The pure Tawheed of Prophet Ibrahim, who was “neither a Jew nor a Christian, but a Hanif, a Muslim” (3:67).", "A Christian monk in Syria who saw the signs of prophethood in the young Muhammad (peace be upon him).", "A group named in 2:62 among earlier believers; the verse praises those who truly believed before the final message.", "Getting close to Allah in allowed ways: by His names, your own good deeds, or a living good person's dua.", "List no. 19."],
+[20, 1, "Buhaira the monk", "A Christian monk in Syria who saw the signs of prophethood in the young Muhammad (peace be upon him).", "Getting close to Allah in allowed ways: by His names, your own good deeds, or a living good person's dua.", "The pure Tawheed of Prophet Ibrahim, who was “neither a Jew nor a Christian, but a Hanif, a Muslim” (3:67).", "Calling the dead or absent saints to ask Allah for you, as if your dua cannot reach Him directly.", "List no. 20."],
+[21, 1, "Tawassul", "Getting close to Allah in allowed ways: by His names, your own good deeds, or a living good person's dua.", "Calling the dead or absent saints to ask Allah for you, as if your dua cannot reach Him directly.", "A Christian monk in Syria who saw the signs of prophethood in the young Muhammad (peace be upon him).", "Tawheed is the “1” that gives value to all the “0”s (deeds); without it, everything is zero (39:65).", "List no. 21."],
+[23, 1, "Forbidden intermediaries", "Calling the dead or absent saints to ask Allah for you, as if your dua cannot reach Him directly.", "Tawheed is the “1” that gives value to all the “0”s (deeds); without it, everything is zero (39:65).", "Getting close to Allah in allowed ways: by His names, your own good deeds, or a living good person's dua.", "A Christian monk in Syria who saw the signs of prophethood in the young Muhammad (peace be upon him).", "List no. 23."],
+[24, 1, "Zero and One analogy", "Tawheed is the “1” that gives value to all the “0”s (deeds); without it, everything is zero (39:65).", "Calling the dead or absent saints to ask Allah for you, as if your dua cannot reach Him directly.", "Getting close to Allah in allowed ways: by His names, your own good deeds, or a living good person's dua.", "A Christian monk in Syria who saw the signs of prophethood in the young Muhammad (peace be upon him).", "List no. 24."],
+[25, 2, "Hadith of Jibril", "The hadith where Jibril asked the Prophet about Islam, Iman, Ihsan and the Hour (Muslim 8).", "“We believed” / “We submitted”: the Bedouins said they believed, but Allah said, say “we submitted” (49:14).", "The Lord who creates, owns, provides for and controls everything.", "The one who alone deserves to be worshipped; this is the word in “La ilaha illa Allah”.", "List no. 25."],
+[26, 2, "Amanna / Aslamna", "“We believed” / “We submitted”: the Bedouins said they believed, but Allah said, say “we submitted” (49:14).", "The Lord who creates, owns, provides for and controls everything.", "The hadith where Jibril asked the Prophet about Islam, Iman, Ihsan and the Hour (Muslim 8).", "The one who alone deserves to be worshipped; this is the word in “La ilaha illa Allah”.", "List no. 26."],
+[27, 2, "Rabb", "The Lord who creates, owns, provides for and controls everything.", "The one who alone deserves to be worshipped; this is the word in “La ilaha illa Allah”.", "“We believed” / “We submitted”: the Bedouins said they believed, but Allah said, say “we submitted” (49:14).", "Comparing Allah with His creation, e.g. saying He has a son.", "List no. 27."],
+[28, 2, "Ilah", "The one who alone deserves to be worshipped; this is the word in “La ilaha illa Allah”.", "Comparing Allah with His creation, e.g. saying He has a son.", "The Lord who creates, owns, provides for and controls everything.", "Changing the meaning of Allah's names or attributes by false interpretation.", "List no. 28."],
+[29, 2, "At-Tashbih", "Comparing Allah with His creation, e.g. saying He has a son.", "Changing the meaning of Allah's names or attributes by false interpretation.", "The one who alone deserves to be worshipped; this is the word in “La ilaha illa Allah”.", "Denying or emptying Allah's names and attributes.", "List no. 29."],
+[30, 2, "At-Tahrif", "Changing the meaning of Allah's names or attributes by false interpretation.", "Denying or emptying Allah's names and attributes.", "Comparing Allah with His creation, e.g. saying He has a son.", "Asking or saying how Allah's attributes are, which no one can know.", "List no. 30."],
+[31, 2, "At-Ta'til", "Denying or emptying Allah's names and attributes.", "Asking or saying how Allah's attributes are, which no one can know.", "Changing the meaning of Allah's names or attributes by false interpretation.", "The Provider: the one who gives every creature its food and needs.", "List no. 31."],
+[32, 2, "At-Takyif", "Asking or saying how Allah's attributes are, which no one can know.", "The Provider: the one who gives every creature its food and needs.", "Denying or emptying Allah's names and attributes.", "The one who accepts repentance again and again.", "List no. 32."],
+[33, 2, "Ar-Razzaq", "The Provider: the one who gives every creature its food and needs.", "The one who accepts repentance again and again.", "Asking or saying how Allah's attributes are, which no one can know.", "The one who forgives sins again and again.", "List no. 33."],
+[34, 2, "At-Tawwab", "The one who accepts repentance again and again.", "The one who forgives sins again and again.", "The Provider: the one who gives every creature its food and needs.", "Belief that nothing happens unless Allah knows it, wrote it, wills it and creates it (54:49).", "List no. 34."],
+[35, 2, "Al-Ghaffar", "The one who forgives sins again and again.", "Belief that nothing happens unless Allah knows it, wrote it, wills it and creates it (54:49).", "The one who accepts repentance again and again.", "The Provider: the one who gives every creature its food and needs.", "List no. 35."],
+[36, 2, "Al-Qadaa wal-Qadar", "Belief that nothing happens unless Allah knows it, wrote it, wills it and creates it (54:49).", "The one who forgives sins again and again.", "The one who accepts repentance again and again.", "The Provider: the one who gives every creature its food and needs.", "List no. 36."],
+[37, 3, "Shariah", "The way of life Allah has given: belief, worship, manners and law; it does not change.", "Scholars' understanding of the Shariah's detailed rules; it can differ and grow.", "The rules scholars use to get Fiqh from the sources.", "When all qualified scholars of one time agree on a religious ruling.", "List no. 37."],
+[38, 3, "Fiqh", "Scholars' understanding of the Shariah's detailed rules; it can differ and grow.", "The rules scholars use to get Fiqh from the sources.", "The way of life Allah has given: belief, worship, manners and law; it does not change.", "When all qualified scholars of one time agree on a religious ruling.", "List no. 38."],
+[39, 3, "Usul al-Fiqh", "The rules scholars use to get Fiqh from the sources.", "When all qualified scholars of one time agree on a religious ruling.", "Scholars' understanding of the Shariah's detailed rules; it can differ and grow.", "The goals of the Shariah: to bring good to people and keep harm away.", "List no. 39."],
+[40, 3, "Ijma", "When all qualified scholars of one time agree on a religious ruling.", "The goals of the Shariah: to bring good to people and keep harm away.", "The rules scholars use to get Fiqh from the sources.", "A qualified scholar's full effort to find a ruling when there is no clear text.", "List no. 40."],
+[41, 3, "Maqasid", "The goals of the Shariah: to bring good to people and keep harm away.", "A qualified scholar's full effort to find a ruling when there is no clear text.", "When all qualified scholars of one time agree on a religious ruling.", "Sunnah of sayings: what the Prophet said.", "List no. 41."],
+[42, 3, "Ijtihad", "A qualified scholar's full effort to find a ruling when there is no clear text.", "Sunnah of sayings: what the Prophet said.", "The goals of the Shariah: to bring good to people and keep harm away.", "Sunnah of actions: what the Prophet did.", "List no. 42."],
+[43, 3, "Qawliyyah", "Sunnah of sayings: what the Prophet said.", "Sunnah of actions: what the Prophet did.", "A qualified scholar's full effort to find a ruling when there is no clear text.", "Sunnah of approval: what was done in front of the Prophet and he did not stop it.", "List no. 43."],
+[44, 3, "Fi'liyyah", "Sunnah of actions: what the Prophet did.", "Sunnah of approval: what was done in front of the Prophet and he did not stop it.", "Sunnah of sayings: what the Prophet said.", "The chain of people who passed a hadith on, back to the Prophet.", "List no. 44."],
+[45, 3, "Taqririyyah", "Sunnah of approval: what was done in front of the Prophet and he did not stop it.", "The chain of people who passed a hadith on, back to the Prophet.", "Sunnah of actions: what the Prophet did.", "The actual words (text) of a hadith.", "List no. 45."],
+[46, 3, "Isnad", "The chain of people who passed a hadith on, back to the Prophet.", "The actual words (text) of a hadith.", "Sunnah of approval: what was done in front of the Prophet and he did not stop it.", "A hidden fault in a hadith that makes it weak.", "List no. 46."],
+[47, 3, "Matn", "The actual words (text) of a hadith.", "A hidden fault in a hadith that makes it weak.", "The chain of people who passed a hadith on, back to the Prophet.", "When a hadith goes against a stronger report.", "List no. 47."],
+[48, 3, "Illa (hadith)", "A hidden fault in a hadith that makes it weak.", "When a hadith goes against a stronger report.", "The actual words (text) of a hadith.", "A sound hadith that meets all five conditions; used for belief and rulings.", "List no. 48."],
+[49, 3, "Shudhudh", "When a hadith goes against a stronger report.", "A sound hadith that meets all five conditions; used for belief and rulings.", "A hidden fault in a hadith that makes it weak.", "A good hadith with a slightly weaker memory in the chain; used for rulings.", "List no. 49."],
+[50, 3, "Sahih", "A sound hadith that meets all five conditions; used for belief and rulings.", "A good hadith with a slightly weaker memory in the chain; used for rulings.", "When a hadith goes against a stronger report.", "A weak hadith that misses a condition; not used for rulings.", "List no. 50."],
+[51, 3, "Hasan", "A good hadith with a slightly weaker memory in the chain; used for rulings.", "A weak hadith that misses a condition; not used for rulings.", "A sound hadith that meets all five conditions; used for belief and rulings.", "A fake, made-up hadith; rejected and never shared.", "List no. 51."],
+[52, 3, "Da'if", "A weak hadith that misses a condition; not used for rulings.", "A fake, made-up hadith; rejected and never shared.", "A good hadith with a slightly weaker memory in the chain; used for rulings.", "In Qiyas: the old case that has a clear text (e.g. gambling).", "List no. 52."],
+[53, 3, "Mawdu'", "A fake, made-up hadith; rejected and never shared.", "In Qiyas: the old case that has a clear text (e.g. gambling).", "A weak hadith that misses a condition; not used for rulings.", "In Qiyas: the new case with no text (e.g. a betting app).", "List no. 53."],
+[54, 3, "Asl", "In Qiyas: the old case that has a clear text (e.g. gambling).", "In Qiyas: the new case with no text (e.g. a betting app).", "A fake, made-up hadith; rejected and never shared.", "In Qiyas: the common reason that links the old and new case.", "List no. 54."],
+[55, 3, "Far'", "In Qiyas: the new case with no text (e.g. a betting app).", "In Qiyas: the common reason that links the old and new case.", "In Qiyas: the old case that has a clear text (e.g. gambling).", "In Qiyas: the ruling of the old case that passes to the new case.", "List no. 55."],
+[56, 3, "Illa (Qiyas)", "In Qiyas: the common reason that links the old and new case.", "In Qiyas: the ruling of the old case that passes to the new case.", "In Qiyas: the new case with no text (e.g. a betting app).", "First Maqsad: protecting faith and the freedom to worship (2:256).", "List no. 56."],
+[57, 3, "Hukm", "In Qiyas: the ruling of the old case that passes to the new case.", "First Maqsad: protecting faith and the freedom to worship (2:256).", "In Qiyas: the common reason that links the old and new case.", "Protecting life and the body (5:32).", "List no. 57."],
+[58, 3, "Din", "First Maqsad: protecting faith and the freedom to worship (2:256).", "Protecting life and the body (5:32).", "In Qiyas: the ruling of the old case that passes to the new case.", "Protecting the mind, so alcohol and drugs are haram (5:90).", "List no. 58."],
+[59, 3, "Nafs", "Protecting life and the body (5:32).", "Protecting the mind, so alcohol and drugs are haram (5:90).", "First Maqsad: protecting faith and the freedom to worship (2:256).", "Protecting family and children, so adultery is haram (17:32).", "List no. 59."],
+[60, 3, "Aql", "Protecting the mind, so alcohol and drugs are haram (5:90).", "Protecting family and children, so adultery is haram (17:32).", "Protecting life and the body (5:32).", "Protecting wealth, so theft, cheating and Riba are haram (2:188).", "List no. 60."],
+[61, 3, "Nasl", "Protecting family and children, so adultery is haram (17:32).", "Protecting wealth, so theft, cheating and Riba are haram (2:188).", "Protecting the mind, so alcohol and drugs are haram (5:90).", "Qadar level 1: Allah knows everything before it happens.", "List no. 61."],
+[62, 3, "Mal", "Protecting wealth, so theft, cheating and Riba are haram (2:188).", "Qadar level 1: Allah knows everything before it happens.", "Protecting family and children, so adultery is haram (17:32).", "Qadar level 2: Allah wrote everything in the Preserved Tablet.", "List no. 62."],
+[63, 3, "Ilm", "Qadar level 1: Allah knows everything before it happens.", "Qadar level 2: Allah wrote everything in the Preserved Tablet.", "Protecting wealth, so theft, cheating and Riba are haram (2:188).", "Qadar level 3: nothing happens unless Allah wills it.", "List no. 63."],
+[64, 3, "Kitabah", "Qadar level 2: Allah wrote everything in the Preserved Tablet.", "Qadar level 3: nothing happens unless Allah wills it.", "Qadar level 1: Allah knows everything before it happens.", "Qadar level 4: Allah creates all things, even our actions.", "List no. 64."],
+[65, 3, "Mashi'ah", "Qadar level 3: nothing happens unless Allah wills it.", "Qadar level 4: Allah creates all things, even our actions.", "Qadar level 2: Allah wrote everything in the Preserved Tablet.", "Must-haves: without them life and religion fall apart (e.g. protecting life).", "List no. 65."],
+[66, 3, "Khalq", "Qadar level 4: Allah creates all things, even our actions.", "Must-haves: without them life and religion fall apart (e.g. protecting life).", "Qadar level 3: nothing happens unless Allah wills it.", "Needs: things that remove hardship (e.g. shortening prayer on a journey).", "List no. 66."],
+[67, 3, "Daruriyyat", "Must-haves: without them life and religion fall apart (e.g. protecting life).", "Needs: things that remove hardship (e.g. shortening prayer on a journey).", "Qadar level 4: Allah creates all things, even our actions.", "Extras: things that make life nicer (e.g. cleanliness, good manners).", "List no. 67."],
+[68, 3, "Hajiyyat", "Needs: things that remove hardship (e.g. shortening prayer on a journey).", "Extras: things that make life nicer (e.g. cleanliness, good manners).", "Must-haves: without them life and religion fall apart (e.g. protecting life).", "Qadar level 4: Allah creates all things, even our actions.", "List no. 68."],
+[69, 3, "Tahsiniyyat", "Extras: things that make life nicer (e.g. cleanliness, good manners).", "Needs: things that remove hardship (e.g. shortening prayer on a journey).", "Must-haves: without them life and religion fall apart (e.g. protecting life).", "Qadar level 4: Allah creates all things, even our actions.", "List no. 69."]
+];
+const G={0:"All",1:"Nos. 1–24 · Lesson 2",2:"Nos. 25–36 · Lesson 1",3:"Nos. 37–69 · Lesson 3",9:"My mistakes"};
+const $=i=>document.getElementById(i);
+let st={f:0,a:{},m:{},o:null};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem('isl-oneline-quiz')||'{}'))}catch(e){}
+const h=window.claude?.hot;
+// seeded shuffle so the options stay in the same place between visits
+const perm=n=>{let s=n*9301+49297,a=[0,1,2,3];for(let i=3;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const save=()=>{try{localStorage.setItem('isl-oneline-quiz',JSON.stringify(st))}catch(e){}};
+h?.snapshot(()=>st);
+function nav(){
+  const nm=Object.keys(st.m).length;
+  $('nav').innerHTML=Object.keys(G).map(k=>`<button data-f="${k}" class="${+k===st.f?'on':''}">${G[k]}${k==='9'?' ('+nm+')':''}</button>`).join('')+'<span class="sp"></span><button id="sh">Shuffle questions</button>'+(st.o?'<button id="or">Original order</button>':'')+'<button id="rs">Reset</button>';
+}
+function score(){
+  const ks=Object.keys(st.a),ok=ks.filter(k=>st.a[k]===0).length,bad=ks.length-ok;
+  $('sc').textContent=ok+' / '+ks.length;
+  $('sd').textContent='answered '+ks.length+' of '+D.length+' · '+bad+' wrong now · '+Object.keys(st.m).length+' in My mistakes';
+  $('bg').style.width=ok/D.length*100+'%';$('br').style.width=bad/D.length*100+'%';
+}
+function card(i,k){
+  const d=D[i],p=perm(i+1),ch=st.a[i];
+  const opts=p.map(o=>{let c='';if(ch!==undefined){if(o===0)c='ok';else if(o===ch)c='bad'}
+    return `<button data-q="${i}" data-o="${o}" class="${c}" ${ch!==undefined?'disabled':''}>${d[3+o]}</button>`}).join('');
+  const ex=ch===undefined?'':`<div class="ex ${ch===0?'':'x'}"><b>${ch===0?'Correct.':'Not quite. Answer: '+d[3]}</b></div>`;
+  return `<div class="q"><span class="tag">List no. ${d[0]} · ${G[d[1]].split("· ")[1]}</span><p class="qt">${(k??pos(i))+1}. What does <b>${d[2]}</b> mean?</p><div class="opts">${opts}</div>${ex}</div>`;
+}
+const pos=i=>i;
+function draw(){
+  let idx=st.o&&st.o.length===D.length?st.o.slice():D.map((_,i)=>i);
+  if(st.f===9)idx=idx.filter(i=>st.m[i]);
+  else if(st.f)idx=idx.filter(i=>D[i][1]===st.f);
+  $('list').innerHTML=idx.length?idx.map((i,k)=>card(i,k)).join(''):'<p class="empty">'+(st.f===9?'No mistakes saved. Questions you get wrong appear here to retry.':'Nothing here.')+'</p>';
+  nav();score();
+}
+$('nav').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='rs'){st={f:0,a:{},m:{},o:null}}
+  else if(b.id==='sh'){const o=D.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}st.o=o}
+  else if(b.id==='or'){st.o=null}
+  else{st.f=+b.dataset.f;
+    // opening My mistakes clears those answers so they can be tried again
+    if(st.f===9)Object.keys(st.m).forEach(k=>delete st.a[k]);}
+  save();draw();scrollTo(0,0);
+});
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-q]');if(!b||b.disabled)return;
+  const q=+b.dataset.q,o=+b.dataset.o;
+  st.a[q]=o;
+  if(o!==0)st.m[q]=1;else if(st.f===9)delete st.m[q];
+  save();
+  const t=document.createElement('div');t.innerHTML=card(q,[...$('list').children].indexOf(b.closest('.q')));b.closest('.q').replaceWith(t.firstChild);
+  nav();score();
+});
+$('nq').textContent=D.length;
+draw();
+}
+</script>
+</body>
+</html>
