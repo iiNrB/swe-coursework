@@ -131,11 +131,13 @@ try{st=Object.assign(st,JSON.parse(localStorage.getItem('isl-oneline-quiz')||'{}
 const h=window.claude?.hot;
 // seeded shuffle so the options stay in the same place between visits
 const perm=n=>{let s=n*9301+49297,a=[0,1,2,3];for(let i=3;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mix=()=>{const o=D.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o};
+if(!st.o||st.o.length!==D.length)st.o=mix();
 const save=()=>{try{localStorage.setItem('isl-oneline-quiz',JSON.stringify(st))}catch(e){}};
 h?.snapshot(()=>st);
 function nav(){
   const nm=Object.keys(st.m).length;
-  $('nav').innerHTML=Object.keys(G).map(k=>`<button data-f="${k}" class="${+k===st.f?'on':''}">${G[k]}${k==='9'?' ('+nm+')':''}</button>`).join('')+'<span class="sp"></span><button id="sh">Shuffle questions</button>'+(st.o?'<button id="or">Original order</button>':'')+'<button id="rs">Reset</button>';
+  $('nav').innerHTML=Object.keys(G).map(k=>`<button data-f="${k}" class="${+k===st.f?'on':''}">${G[k]}${k==='9'?' ('+nm+')':''}</button>`).join('')+'<span class="sp"></span><button id="sh">Shuffle again</button><button id="rs">Reset</button>';
 }
 function score(){
   const ks=Object.keys(st.a),ok=ks.filter(k=>st.a[k]===0).length,bad=ks.length-ok;
@@ -160,9 +162,8 @@ function draw(){
 }
 $('nav').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.id==='rs'){st={f:0,a:{},m:{},o:null}}
-  else if(b.id==='sh'){const o=D.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}st.o=o}
-  else if(b.id==='or'){st.o=null}
+  if(b.id==='rs'){st={f:0,a:{},m:{},o:mix()}}
+  else if(b.id==='sh'){st.o=mix()}
   else{st.f=+b.dataset.f;
     // opening My mistakes clears those answers so they can be tried again
     if(st.f===9)Object.keys(st.m).forEach(k=>delete st.a[k]);}
