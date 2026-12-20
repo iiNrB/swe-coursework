@@ -19,6 +19,7 @@ Course Code: Math 4141 · Credit: 4.00 · Color: 🔵 `#1565C0` (see [colors.md]
   - [Similar and harder math from Anton and Thomas, Lecture 1–12 (10 pages)](notes/2026-12-19-book-similar-and-harder-math-lecture1-12.pdf) — 79 similar + 47 harder problems with book, exercise number and page; short solutions at the end
   - [Full step-by-step solutions of those 126 problems (15 pages)](notes/2026-12-19-book-similar-and-harder-math-full-solutions.pdf) — each question with its solution right below it
   - [Reduce to standard form, step by step (2 pages)](notes/2026-12-20-reduce-to-standard-form-steps.pdf) — Bangla steps for parabola (with and without k), hyperbola and ellipse (with and without xy), one worked example each
+  - [Extra problems from the slides, with solutions (3 pages)](notes/2026-12-20-slide-extra-problems-solutions.pdf) — 18 problems in the Lecture 1, 5 and 6 slides that are not among the 80 questions
   - [Formula cheat sheet, Lecture 1–12 (1 page)](notes/2026-12-11-formula-cheat-sheet-lecture1-12.pdf) — all formulas in one page: change of axes, pair of lines, conics, tangent/normal, limits, continuity, derivatives, Leibniz, Rolle, MVT
   - [Formula sheet, Lecture 1–4 (1 page)](notes/2026-11-26-formula-sheet-lecture1-4.pdf) — change of axes, pair of lines, Δ / ab−h² classification table, parabola/ellipse/hyperbola properties (e, foci, directrix, asymptote, latus rectum), Bangla↔English terms
     - [English version](notes/2026-11-26-formula-sheet-lecture1-4-english.pdf) — same sections 1–5 in English (no Bangla glossary)
