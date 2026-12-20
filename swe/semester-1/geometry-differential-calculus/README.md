@@ -24,6 +24,7 @@ Course Code: Math 4141 · Credit: 4.00 · Color: 🔵 `#1565C0` (see [colors.md]
   - [Question 70, 3 methods side by side with step explanations (2 pages)](notes/2026-12-20-question-70-leibnitz-3-methods.pdf)
   - [Question 70, class-note method, step-by-step video in Bangla (5 min 30 s, no sound)](notes/2026-12-20-question-70-leibnitz-video-bangla.mp4)
   - [Question 70, exam answer in the class-note method (1 page)](notes/2026-12-20-question-70-leibnitz-exam-answer-slide-method.pdf)
+  - [Questions 77–80, Leibnitz's theorem, exam answers in the class-note method (4 pages)](notes/2026-12-20-question-77-80-leibnitz-exam-answers.pdf)
   - [Formula cheat sheet, Lecture 1–12 (1 page)](notes/2026-12-11-formula-cheat-sheet-lecture1-12.pdf) — all formulas in one page: change of axes, pair of lines, conics, tangent/normal, limits, continuity, derivatives, Leibniz, Rolle, MVT
   - [Formula sheet, Lecture 1–4 (1 page)](notes/2026-11-26-formula-sheet-lecture1-4.pdf) — change of axes, pair of lines, Δ / ab−h² classification table, parabola/ellipse/hyperbola properties (e, foci, directrix, asymptote, latus rectum), Bangla↔English terms
     - [English version](notes/2026-11-26-formula-sheet-lecture1-4-english.pdf) — same sections 1–5 in English (no Bangla glossary)
