@@ -50,6 +50,17 @@ Wed, Period 1 (8:00–9:15) · Room R-510 · Teacher BS (TVE)
 Full semester routine: [../class-routine.md](../class-routine.md)
 
 ## Notices
+
+### Mid-term exam topics (written on the board in class, photo shared 2026-12-21)
+1. Ecology & Ecosystem — [Topic 1: Ecology](slides/Topic-1-Ecology.pdf)
+2. Climatic Changes — [Topic 3: Climate Change](slides/Topic-3-Climate-Change.pdf)
+3. Acid Rain & Air Pollution — [Acid Rain](slides/Acid-Rain.pdf) · [Topic 4: Air Pollution](slides/Topic-4-Air-Pollution.pdf)
+4. Water Resources — [Topic 5: Water Resource](slides/Topic-5-Water-Resource.pdf)
+5. Ozone Layer Depletion — [Ozone Layer Depletion](slides/Ozone-Layer-Depletion.pdf)
+
+Board corner also says "Q4 a,b | 90" — most likely 4 questions with
+parts (a), (b), total 90 marks (not confirmed).
+
 - Google Classroom code: `tyus3bo`
 - If joining with the IUT-provided email fails, join with your personal
   email for the time being (per class group notice).
