@@ -72,6 +72,7 @@ teacher's Classroom slides for those topics, and the Winter 2023-24 mid and
 final papers. This is a prediction, not a leaked paper.
 
 Answers to all 18 ★★★ questions (slides only, English, with diagrams): [2026-12-21-midterm-suggestion-qa.pdf](notes/2026-12-21-midterm-suggestion-qa.pdf)
+Study pack for the 4 non-Topic-1 mid topics (all slide notes → previous year questions → answers): [2026-12-21-midterm-study-pack.pdf](notes/2026-12-21-midterm-study-pack.pdf)
 
 Priority: ★★★ = study first (came before or the slide is built for it),
 ★★ = likely, ★ = short note / part (b) material.
