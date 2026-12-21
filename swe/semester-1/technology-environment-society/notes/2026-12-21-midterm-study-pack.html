@@ -36,137 +36,255 @@ svg text { font-family: "Segoe UI", Arial, sans-serif; }
 .toc div { break-inside: avoid; margin: 1pt 0; }
 .toc b { color: var(--ad); }
 
-.bigpart { background: #3E2723; color: #fff; padding: 7pt 11pt; margin: 6pt 0 8pt; font-size: 15pt; font-weight: bold; break-after: avoid; break-inside: avoid; }
-.bigpart small { display: block; font-size: 9.5pt; font-weight: normal; opacity: .85; }
-.newpage { break-before: page; }
-h3 { color: var(--ad); font-size: 11.3pt; margin: 9pt 0 2pt; border-bottom: 0.75pt solid var(--line); padding-bottom: 1pt; break-after: avoid; }
-h3 .src { float: right; font-size: 8.5pt; font-weight: normal; font-style: italic; color: #8a6d62; }
-.lead { color: var(--mut); font-style: italic; }
+.bigpart { background: #3E2723; color: #fff; padding: 6pt 11pt; margin: 6pt 0 8pt; font-size: 14.5pt; font-weight: bold; break-after: avoid; break-inside: avoid; }
+.bigpart small { display: block; font-size: 9.3pt; font-weight: normal; opacity: .85; }
+h3 { color: var(--ad); font-size: 11pt; margin: 8pt 0 3pt; border-bottom: 0.75pt solid var(--line); padding-bottom: 1pt; break-after: avoid; }
+h3 .src { float: right; font-size: 8.3pt; font-weight: normal; font-style: italic; color: #8a6d62; }
 .pyq td:first-child { text-align: center; }
 .meta { break-after: auto; }
 .part { break-after: avoid; }
-.bigpart + .part { break-before: avoid; }
+.small { font-size: 8.8pt; color: var(--mut); }
+.def { background: #F1F6FC; border-color: var(--blue); }
+.glance { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt; font-size: 9.4pt; }
+.gcell { border: 0.9pt solid var(--a); padding: 3pt 7pt 4pt; break-inside: avoid; }
+.gh { background: var(--ad); color: #fff; font-weight: bold; margin: -3pt -7pt 3pt; padding: 2pt 7pt; font-size: 10pt; }
+.gcell ul { margin: 0 0 2pt; padding-left: 13pt; } .gcell li { margin: 0.5pt 0; }
+.mnl { background: #F8F4FB; border-left: 2.5pt solid #7B5EA7; padding: 1pt 5pt; font-size: 9pt; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5pt; margin: 3pt 0 6pt; }
+.tile { border: 0.75pt solid var(--line); border-top: 2.5pt solid var(--a); background: var(--soft); padding: 3pt 6pt; text-align: center; break-inside: avoid; }
+.tile .n { font-size: 14pt; font-weight: bold; color: var(--ad); line-height: 1.15; }
+.tile .t { font-size: 8.5pt; color: var(--mut); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9pt; align-items: start; break-inside: avoid; }
+.row2 table { margin-top: 0; }
+.flow { display: flex; gap: 0; margin: 4pt 0 6pt; break-inside: avoid; }
+.flow.h { flex-direction: row; align-items: stretch; }
+.flow.h span { flex: 1; background: var(--soft); border: 0.75pt solid var(--a); padding: 3pt 5pt; font-size: 9pt; text-align: center; position: relative; margin-right: 11pt; display: flex; align-items: center; justify-content: center; }
+.flow.h span:not(:last-child)::after { content: "→"; position: absolute; right: -10pt; color: var(--ad); font-weight: bold; }
+.flow.h span:last-child { margin-right: 0; background: #EFE3DC; font-weight: bold; }
+.flow.v { flex-direction: column; }
+.flow.v span { background: var(--soft); border: 0.75pt solid var(--a); padding: 2.5pt 7pt; font-size: 9.3pt; margin-bottom: 9pt; position: relative; }
+.flow.v span::before { counter-increment: st; content: counter(st); display: inline-block; background: var(--ad); color: #fff; width: 13pt; text-align: center; border-radius: 7pt; margin-right: 5pt; font-size: 8.5pt; }
+.flow.v span:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: -10pt; color: var(--ad); font-size: 9pt; }
+.flow.v span:last-child { margin-bottom: 0; }
+.flow.v { counter-reset: st; }
+.tl { display: flex; border-top: 2pt solid var(--a); margin: 9pt 0 6pt; break-inside: avoid; }
+.tl div { flex: 1; font-size: 8.6pt; text-align: center; position: relative; padding: 5pt 2pt 0; color: var(--mut); }
+.tl div::before { content: ""; position: absolute; top: -5.5pt; left: 50%; margin-left: -4pt; width: 7pt; height: 7pt; border-radius: 50%; background: var(--ad); }
+.tl b { display: block; color: var(--ad); font-size: 10.5pt; }
+.chips { display: flex; flex-wrap: wrap; gap: 4pt; margin: 3pt 0 6pt; }
+.chips span { border: 0.75pt solid var(--a); border-radius: 9pt; padding: 1pt 8pt; font-size: 9pt; background: var(--soft); }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4pt; margin: 4pt 0 6pt; break-inside: avoid; }
+.steps div { border: 0.75pt solid var(--line); background: var(--soft); padding: 3pt 5pt; font-size: 8.8pt; }
+.steps b { display: inline-block; background: var(--ad); color: #fff; width: 13pt; text-align: center; border-radius: 7pt; margin-right: 4pt; }
+.flowbox { display: flex; align-items: center; gap: 4pt; margin: 2pt 0 5pt; }
+.flowbox > div { border: 0.9pt solid var(--a); padding: 4pt 5pt; text-align: center; font-size: 9.5pt; font-weight: bold; background: var(--soft); }
+.flowbox .fmid { background: #EFE3DC; } .flowbox small { font-weight: normal; font-size: 8pt; color: var(--mut); }
+.flowbox .farr { border: none; background: none; color: var(--ad); font-size: 13pt; padding: 0; }
+.bar { display: flex; height: 19pt; margin: 2pt 0 1pt; border: 0.75pt solid var(--a); }
+.bar div { display: flex; align-items: center; justify-content: center; font-size: 7.6pt; color: #fff; overflow: hidden; white-space: nowrap; border-right: 0.75pt solid #fff; }
+.barlbl { font-size: 8.8pt; font-weight: bold; color: var(--ad); margin-top: 4pt; }
+.barwrap { margin: 2pt 0 6pt; break-inside: avoid; }
 </style></head><body>
-<div class="banner"><h1>Hum 4147 — Mid-term Study Pack: Notes → Previous Year Questions → Answers</h1>
-<div class="sub">Technology, Environment and Society · Climatic Changes, Acid Rain &amp; Air Pollution, Water Resources, Ozone Layer Depletion · built only from the teacher's slides · 21 December 2026</div></div>
-<table class="legend"><tr><td><b>How to read.</b> Part A covers every slide of the 5 decks, in slide order. Part B lists the previous year questions on these topics. Part C gives full exam answers to the ★★★ suggestion questions. <b>Topic 1 (Ecology &amp; Ecosystem)</b> is not repeated here: read it in the 15-page <i>Topic 1 &amp; 2 notes with past-paper answers</i>. Words in <span class="k">blue</span> are key terms. Marks in Part C are <b>assumed</b> (about 11 per part, from the board's "Q4 a,b | 90").</td></tr></table>
-<div class="toc">
-<div><b>Part A · Slide notes</b></div>
-<div>A1. Climate Change (29 slides)</div><div>A2. Air Pollution (24 slides)</div><div>A3. Acid Rain (17 slides)</div><div>A4. Water Resource (27 slides)</div><div>A5. Ozone Layer Depletion (20 slides)</div>
-<div><b>Part B · Previous year questions</b></div><div>Questions 1–4 (Final 23-24)</div>
-<div><b>Part C · Answers</b></div>
-<div>5. Greenhouse gases and effect</div><div>6. Weather vs climate; climate change vs global warming</div><div>7. Anthropogenic causes of global warming</div><div>8. Impacts of climate change</div>
-<div>9. Acid rain and its formation</div><div>10. Effects and prevention of acid rain</div><div>11. Air pollution and 5 major pollutants</div>
-<div>12. Point, non-point, groundwater pollution</div><div>13. BOD, eutrophication, dead zone</div><div>14. Water pollutants, causes, impacts</div>
-<div>15. Ozone: formation and importance</div><div>16. Ozone depletion with equations</div><div>17. Ozone hole and its effects</div>
+<div class="banner"><h1>Hum 4147 — Mid-term Study Pack</h1>
+<div class="sub">Glance sheet → slide notes → previous year questions → answers · Climatic Changes, Acid Rain &amp; Air Pollution, Water Resources, Ozone Layer Depletion · from the teacher's slides · 21 December 2026</div></div>
+<table class="legend"><tr><td><b>How to read.</b> Part 0 is a one-page summary of every topic. Part A covers every slide with tables, triangles, flows and mnemonics (purple boxes). Part B lists the previous year questions. Part C gives full exam answers. <span class="k">Blue</span> = key term. <b>Topic 1 (Ecology)</b> is in the 15-page <i>Topic 1 &amp; 2 notes</i>. Marks in Part C are <b>assumed</b> (about 11 per part).</td></tr></table>
+<div class="bigpart">PART 0 · One-Page Glance Sheet <small>Read this last, five minutes before the exam</small></div>
+<div class="glance">
+<div class="gcell"><div class="gh">Climate Change</div>
+<ul><li>Climate = average weather over <b>30 yrs</b></li><li>Slide: climate change = <b>cause</b>, global warming = <b>result</b></li><li>GHG: CO₂, CH₄, N₂O, H₂O</li><li>Sectors: <b>E-T-M-A</b> = 30-16-12-11%</li><li>Kyoto: base <b>1990</b> · adopted <b>1997</b> · in force <b>2005</b></li><li>CO₂: <b>314 → 418 ppm</b> (1958 → 2022)</li></ul>
+<div class="mnl">7 theories: "<b>A</b> <b>H</b>ot <b>B</b>ird <b>C</b>an't <b>O</b>utfly <b>P</b>lanet <b>S</b>un"</div></div>
+<div class="gcell"><div class="gh">Air Pollution</div>
+<ul><li>5 pollutants: <b>C-S-N-P-O</b> (CO, SO₂, NO₂, PM, O₃)</li><li>Primary: VOCs, CO, NOₓ, SO₂, PM, lead</li><li>Secondary: HNO₃, O₃, H₂SO₄ → acid deposition, smog</li><li>AQI <b>0–500</b>; above 300 = hazardous</li><li>Converter: Pt, Pd, Rh; CO + HC → CO₂ + H₂O</li></ul>
+<div class="mnl">"<b>C</b>ars <b>S</b>pread <b>N</b>asty <b>P</b>articles <b>O</b>utside"</div></div>
+<div class="gcell"><div class="gh">Acid Rain</div>
+<ul><li>pH below <b>5.6</b></li><li>S → H₂SO₄ · N → HNO₃ · C → H₂CO₃</li><li>Dry and wet deposition</li><li>Effects: <b>T-W-B-H</b> (trees, water, buildings, health); Al released in soil</li><li>Cure: <b>liming</b> (Norway, Sweden), costly, short-term</li></ul>
+<div class="mnl">"<b>5.6</b> = the acid line"</div></div>
+<div class="gcell"><div class="gh">Water Resource</div>
+<ul><li>Oceans <b>97%</b>, fresh <b>3%</b> (ice 79, ground 20, surface 1)</li><li>Use: agri <b>70</b> · industry <b>22</b> · domestic <b>8</b></li><li>Pollution: point · non-point · groundwater</li><li>BOD high = dirty; fish need <b>4 ppm</b> O₂</li><li>Pollutants: <b>S-I-A-R</b></li></ul>
+<div class="mnl">"<b>N</b>utrients → <b>A</b>lgae → <b>D</b>ecay → <b>B</b>OD up → <b>D</b>ead zone"</div></div>
+<div class="gcell"><div class="gh">Ozone</div>
+<ul><li>3O₂ → 2O₃ (UV, tropical stratosphere)</li><li>Hole = below <b>220 DU</b>; fell to ~<b>100 DU</b></li><li>Cl + O₃ → ClO + O₂; ClO + O → Cl + O₂</li><li>Sources: solvent <b>36.1</b> · AC <b>29.6</b> · foam <b>14.3</b> · halons <b>12</b> · aerosols <b>5</b></li><li>Vienna <b>1985</b> → Montreal <b>1987</b> → Kigali <b>2016</b></li></ul>
+<div class="mnl">Melanoma "<b>19 men, 16 women</b>"; deaths 2019 = <b>365,000</b></div></div>
+<div class="gcell"><div class="gh">Always in the answer</div>
+<ul><li>Start with the <b>definition</b> word for word</li><li>Draw the <b>diagram</b>: greenhouse, acid rain, eutrophication, ozone cycle</li><li>Write the <b>equations</b> for acid rain and ozone</li><li>Quote one <b>number</b> per answer</li><li>End with a one-line <b>conclusion</b></li></ul></div>
 </div>
-<div class="bigpart">PART A · Slide Notes <small>Every slide of the 5 remaining mid decks (Topic 1 is in the 15-page Topic 1 &amp; 2 notes), in slide order. Read this first.</small></div>
 
-<!-- ============ A2 CLIMATE ============ -->
-<div class="part">A1 · Climate Change <small>Climate Change deck · 29 slides</small></div>
-<p class="lead">The slide topics are what climate change means, global warming and its causes, climate change and its causes, the impact on the environment, and the measures to be taken.</p>
+<div class="bigpart">PART A · Slide Notes <small>Every slide of the 4 non-Topic-1 mid topics · Topic 1 is in the 15-page Topic 1 &amp; 2 notes</small></div>
 
-<h3>1. Weather, climate, climate change, global warming <span class="src">slides 3–5</span></h3>
-<p><span class="k">Weather</span> is the overall condition of a place over a short time (temperature, rainfall and so on). <span class="k">Climate</span> is the average weather of a region measured over a long time, for example 30 years, over a huge area such as a country or a continent, and it does not change frequently. <span class="k">Climate change</span> is a significant change in climate that affects rainfall, temperature and humidity, lasts a long time, hampers the natural balance and slowly destroys biodiversity. <span class="k">Global warming</span> is the long-term heating of the earth's surface due to human activities. The slide says the two are different: climate change is the cause and global warming is the result.</p>
+<!-- ================= CLIMATE ================= -->
+<div class="part">A1 · Climate Change <small>29 slides</small></div>
+<div class="tiles">
+<div class="tile"><div class="n">30 yrs</div><div class="t">climate is averaged over</div></div>
+<div class="tile"><div class="n">418 ppm</div><div class="t">CO₂ in 2022 (314 in 1958)</div></div>
+<div class="tile"><div class="n">30%</div><div class="t">emissions from electricity</div></div>
+<div class="tile"><div class="n">1997</div><div class="t">Kyoto adopted (force 2005)</div></div>
+</div>
 
-<h3>2. Greenhouse effect <span class="src">slides 6–8</span></h3>
-<p>The <span class="k">greenhouse effect</span> is the way heat is trapped close to the earth's surface by greenhouse gases (CO₂, CH₄, N₂O, water vapour). It happens in five steps: sunlight arrives and part is reflected; land and oceans absorb heat; at night the earth radiates heat upward but the gases trap it; the trapped heat raises the temperature; and human activities add more gases, so the effect grows. The diagram is in question 5 in Part C.</p>
+<h3>1. Four words, four meanings <span class="src">slides 3–5</span></h3>
+<table><tr><th>Term</th><th>Meaning</th><th>Key point</th></tr>
+<tr><td><span class="k">Weather</span></td><td>Condition of a place over a <b>short</b> time (temperature, rainfall)</td><td>One place, changes often</td></tr>
+<tr><td><span class="k">Climate</span></td><td><b>Average</b> of the weather of a region over a long time</td><td>~30 years, huge area, rarely changes</td></tr>
+<tr><td><span class="k">Climate change</span></td><td>Significant, long-lasting change in rainfall, temperature, humidity</td><td>Hampers natural balance, destroys biodiversity</td></tr>
+<tr><td><span class="k">Global warming</span></td><td>Long-term heating of the earth's surface by human activities</td><td>Slide: climate change = <b>cause</b>, warming = <b>result</b></td></tr></table>
 
-<h3>3. Emissions in numbers <span class="src">slides 9–11</span></h3>
-<table><tr><th>GHG emissions by sector (slide 9)</th><th>CO₂ by country, 2011 (slide 10)</th></tr>
-<tr><td>Electricity 30% · Transportation 16% · Manufacturing 12% · Agriculture 11% · Other 8% · Forestry 6% · Fugitive emissions 6% · Industrial processes 5% · Building 5%</td><td>China 27% · United States 17% · India 5% · Russia 5% · Japan 4% · Germany, Korea, Iran, Canada, Saudi Arabia about 2% each · rest of the world 20%</td></tr></table>
-<p>The graph on slide 11 shows the yearly average CO₂ rising steadily from about 314 ppm in 1958 to about 418 ppm in 2022.</p>
+<h3>2. Greenhouse effect in 5 steps <span class="src">slides 6–8</span></h3>
+<div class="row2">
+<div>
+<div class="flow v"><span>Sunlight arrives, part reflected</span><span>Land and oceans absorb heat</span><span>At night heat rises, GHGs trap it</span><span>Earth's temperature rises</span><span>Fossil fuels add more GHG → faster</span></div>
+</div>
+<div><figure style="margin:0"><svg width="250" height="168" viewBox="0 0 250 168">
+<polygon points="125,22 26,140 224,140" fill="#F6F2EF" stroke="#6D4C41" stroke-width="1.6"/>
+<text x="125" y="92" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1F5FA8">heat trap</text><text x="125" y="105" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1F5FA8">(+ water vapour)</text>
+<rect x="72" y="3" width="106" height="20" rx="3" fill="#4E342E"/><text x="125" y="17" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">CO₂</text>
+<rect x="2" y="138" width="100" height="20" rx="3" fill="#4E342E"/><text x="52" y="152" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">CH₄</text>
+<rect x="148" y="138" width="100" height="20" rx="3" fill="#4E342E"/><text x="198" y="152" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">N₂O</text>
+</svg><figcaption style="font-weight:normal;font-size:8.6pt;color:#6b625c">Main greenhouse gases (slides 7, 19)</figcaption></figure></div>
+</div>
+<div class="box mn"><span class="lbl">Mnemonic</span>5 steps = "<b>S</b>un <b>A</b>bsorbed, <b>T</b>rapped, <b>R</b>ises, <b>H</b>umans add" (S-A-T-R-H, "SATuRn's Heat").</div>
 
-<h3>4. Kyoto Protocol <span class="src">slides 12–13</span></h3>
-<p>The <span class="k">UNFCCC</span> (United Nations Framework Convention on Climate Change) is an international treaty. Its goal, carried into the Kyoto Protocol, is the "stabilization of greenhouse gas concentrations in the atmosphere at a level that would prevent dangerous anthropogenic interference with the climate system". Under the <span class="k">Kyoto Protocol</span>, industrialised nations agreed to cut their emissions to a certain percentage below 1990 levels. The year 1990 was chosen because the UN first launched climate negotiations that year. The protocol was adopted in <b>1997</b> and entered into force in <b>2005</b>. It recognises that developed countries are mainly responsible for today's high GHG levels because of more than 150 years of industrial activity, so it places a heavier burden on them under the principle of <b>"common but differentiated responsibilities"</b>.</p>
+<h3>3. Who emits? <span class="src">slides 9–11</span></h3>
+<div class="barwrap"><div class="barlbl">GHG emissions by sector (slide 9)</div><div class="bar"><div style="width:30%;background:#4E342E;color:#fff">Electricity 30</div><div style="width:16%;background:#6D4C41;color:#fff">Transport 16</div><div style="width:12%;background:#8D6E63;color:#fff">Manuf. 12</div><div style="width:11%;background:#A1887F;color:#2b211c">Agri 11</div><div style="width:8%;background:#BCAAA4;color:#2b211c">Other 8</div><div style="width:6%;background:#7B6A60;color:#fff">For. 6</div><div style="width:6%;background:#5D4E46;color:#fff">Fug. 6</div><div style="width:5%;background:#9C8B80;color:#2b211c">Ind. 5</div><div style="width:6%;background:#B5A79E;color:#2b211c">Bldg 5</div></div></div>
+<table><tr><th>CO₂ by country, 2011 (slide 10)</th><th>Trend (slide 11)</th></tr>
+<tr><td>China <b>27%</b> · USA <b>17%</b> · India 5% · Russia 5% · Japan 4% · rest of world 20%</td><td>Yearly CO₂: <b>314 ppm (1958) → 418 ppm (2022)</b>, rising every year</td></tr></table>
+<div class="box mn"><span class="lbl">Mnemonic</span>Top 4 sectors "<b>E</b>very <b>T</b>ruck <b>M</b>akes <b>A</b>ir dirty" = 30-16-12-11. Countries "China twenty-seven, America seventeen".</div>
 
-<h3>5. Carbon footprint, carbon trading, ecological footprint <span class="src">slides 14–17</span></h3>
+<h3>4. Kyoto Protocol timeline <span class="src">slides 12–13</span></h3>
+<div class="tl"><div><b>1990</b>Baseline year (UN first started climate talks)</div><div><b>1997</b>Protocol adopted under the UNFCCC</div><div><b>2005</b>Entered into force</div></div>
 <ul>
-<li><span class="k">Carbon footprint</span> is shorthand for the carbon (usually in tonnes) emitted by an organisation.</li>
-<li><span class="k">Carbon trading</span> is a scheme where firms or countries buy and sell carbon permits to reduce emissions. Each firm gets a quota. A firm that pollutes more must buy extra permits, and a firm that pollutes less can sell its spare permits, so there is an incentive to cut pollution. The <b>EU Emission Trading Scheme (EU ETS)</b> is the largest multinational scheme and a central EU tool for meeting its Kyoto target. Carbon trading runs through carbon markets, business-to-business, regional and country-to-country trade.</li>
-<li><span class="k">Ecological footprint</span> is the amount of bio-productive land and sea needed to support a person's lifestyle: land to grow food, dispose of waste and absorb carbon emissions. It counts personal spending and the business and government spending on the person's behalf. Climate change, deforestation, overgrazing, fisheries collapse, food insecurity and species extinction are parts of one problem: humanity demands more from the earth than it can provide.</li>
+<li><b>Goal (UNFCCC):</b> stabilise GHG levels so they do not cause "dangerous anthropogenic interference" with the climate.</li>
+<li><b>Deal:</b> industrialised nations cut emissions to a set % <b>below 1990</b> levels.</li>
+<li><b>Why rich countries pay more:</b> 150+ years of industry → <b>"common but differentiated responsibilities"</b>.</li>
 </ul>
 
-<h3>6. The seven theories of climate change <span class="src">slides 18–21</span></h3>
-<table><tr><th>Theory</th><th>Main idea on the slide</th></tr>
-<tr><td>1. Anthropogenic Global Warming (AGW)</td><td>Human emissions of CO₂, methane and nitrous oxide cause a catastrophic temperature rise through the enhanced greenhouse effect: non-renewable energy, fertilisers and insecticides, general pollution</td></tr>
-<tr><td>2. Human forcing besides GHGs</td><td>Humans change the earth's surface directly: cities, deforestation, coastal development, jet contrails</td></tr>
-<tr><td>3. Bio-thermostat</td><td>More CO₂ makes plants grow better and store more carbon ("sequestration"), which has a cooling effect</td></tr>
-<tr><td>4. Cloud formation and albedo</td><td>Changes in clouds and their albedo cancel much of the warming. Albedo = reflected light ÷ incoming light; earth's albedo is about 31%. Tropical clouds keep sea surface temperature at about 28–30 °C (Sud, NASA, 1999)</td></tr>
-<tr><td>5. Ocean currents</td><td>A slowdown of the thermohaline circulation (THC) changes heat, salt content and density in the upper ocean</td></tr>
-<tr><td>6. Planetary motion</td><td>The earth's tilt, orbit and other planets cause gravitational and magnetic oscillations that drive climate change</td></tr>
-<tr><td>7. Solar variability</td><td>Sunspot cycles of about 11, 87 and 210 years change the solar wind reaching the earth and so change the climate</td></tr></table>
-<p>The slides stress that scientists have studied both natural and human causes and concluded that <b>without human contribution, modern-era climate change could not have occurred</b> (slide 22). Slide 23 quotes Matt Gaetz: climate change is not something people choose to believe; it is happening.</p>
+<h3>5. Three "footprint and trade" ideas <span class="src">slides 14–17</span></h3>
+<table><tr><th>Idea</th><th>One-line meaning</th><th>Remember</th></tr>
+<tr><td><span class="k">Carbon footprint</span></td><td>Carbon (tonnes) emitted by an organisation</td><td>"How much CO₂ I leave"</td></tr>
+<tr><td><span class="k">Carbon trading</span></td><td>Firms get a quota; over-polluters <b>buy</b> permits, under-polluters <b>sell</b> spare ones</td><td>Largest: <b>EU ETS</b></td></tr>
+<tr><td><span class="k">Ecological footprint</span></td><td>Bio-productive land and sea needed for one person's lifestyle (food, waste, carbon)</td><td>"Humanity demands more than the earth can give"</td></tr></table>
 
-<h3>7. Impacts and measures <span class="src">slides 24–28</span></h3>
-<p><b>Impacts on the environment:</b> rise in temperature, season shift, and more extreme disasters (floods from heavy rain, droughts that hamper farming, powerful cyclones and tsunamis). <b>Impacts on the elements:</b> water (temperature, level and chemistry change), soil (less fertile, polluted), living organisms (many going extinct), food (contaminated, lower production) and human health (more disease; ozone depletion raises skin cancer risk).</p>
-<p><b>What we can do:</b> follow the 3Rs, save energy at home, change transport (public transport or bicycle), plant more trees and educate people. <b>Main focus areas:</b> reduce greenhouse gas production and use renewable energy, because fossil fuels produce GHGs and will run out. Slide 28 quotes Greta Thunberg: we already have the facts and solutions; we only need to wake up and change.</p>
+<h3>6. The seven theories <span class="src">slides 18–22</span></h3>
+<table><tr><th>#</th><th>Theory</th><th>Idea in one line</th><th>Type</th></tr>
+<tr><td>1</td><td><b>A</b>nthropogenic Global Warming</td><td>Human CO₂, CH₄, N₂O → enhanced greenhouse effect</td><td>Human</td></tr>
+<tr><td>2</td><td><b>H</b>uman forcing (non-GHG)</td><td>Cities, deforestation, coasts, jet contrails change the surface</td><td>Human</td></tr>
+<tr><td>3</td><td><b>B</b>io-thermostat</td><td>More CO₂ → plants grow and store carbon ("sequestration") → cooling</td><td>Natural</td></tr>
+<tr><td>4</td><td><b>C</b>loud formation &amp; albedo</td><td>Clouds reflect light; earth's albedo ~<b>31%</b>; tropical sea kept at 28–30 °C</td><td>Natural</td></tr>
+<tr><td>5</td><td><b>O</b>cean currents</td><td>Thermohaline circulation (THC) slows → heat, salt, density change</td><td>Natural</td></tr>
+<tr><td>6</td><td><b>P</b>lanetary motion</td><td>Tilt, orbit and other planets cause oscillations</td><td>Natural</td></tr>
+<tr><td>7</td><td><b>S</b>olar variability</td><td>Sunspot cycles of <b>11, 87, 210 yrs</b> change the solar wind</td><td>Natural</td></tr></table>
+<div class="box mn"><span class="lbl">Mnemonic</span>"<b>A H</b>ot <b>B</b>ird <b>C</b>an't <b>O</b>utfly <b>P</b>lanet <b>S</b>un" = A-H-B-C-O-P-S. The first two are human; the last five are natural. Slide verdict: <b>without humans, modern climate change could not have happened.</b></div>
 
-<!-- ============ A3 AIR ============ -->
-<div class="part">A2 · Air Pollution <small>Air Pollution deck · 24 slides</small></div>
+<h3>7. Impacts and actions <span class="src">slides 24–28</span></h3>
+<div class="row2">
+<div><table><tr><th colspan="2">Impacts on the elements</th></tr>
+<tr><td><b>W</b>ater</td><td>Temperature, level, chemistry change</td></tr>
+<tr><td><b>S</b>oil</td><td>Less fertile, polluted</td></tr>
+<tr><td><b>L</b>iving things</td><td>Many going extinct</td></tr>
+<tr><td><b>F</b>ood</td><td>Contaminated, less produced</td></tr>
+<tr><td><b>H</b>ealth</td><td>More disease, skin cancer</td></tr></table>
+<p class="small">Plus: temperature rise, season shift, floods, droughts, cyclones, tsunamis.</p></div>
+<div><table><tr><th>What we can do</th></tr>
+<tr><td>3Rs: reduce, reuse, recycle</td></tr>
+<tr><td>Save energy at home</td></tr>
+<tr><td>Public transport or bicycle</td></tr>
+<tr><td>Plant more trees</td></tr>
+<tr><td>Educate people</td></tr>
+<tr><td>Cut GHGs, use renewable energy</td></tr></table></div>
+</div>
+<div class="box mn"><span class="lbl">Mnemonic</span>Impacts "<b>W</b>e <b>S</b>hould <b>L</b>ive <b>F</b>or <b>H</b>ealth". Quotes: <b>Matt Gaetz</b> ("it's happening") and <b>Greta Thunberg</b> ("wake up and change").</div>
 
-<h3>1. Meaning and sources <span class="src">slides 4–5</span></h3>
-<p><span class="k">Air pollution</span> is any visible or invisible particle or gas in the air that is not part of its original, normal composition. Sources are <b>natural</b> (forest fires, pollen, dust storms) or <b>unnatural / man-made</b> (coal, wood and other fuels burnt in cars, homes and factories).</p>
+<!-- ================= AIR ================= -->
+<div class="part">A2 · Air Pollution <small>24 slides</small></div>
+<div class="box def"><span class="k">Air pollution</span> = any visible or invisible particle or gas in the air that is <b>not part of its normal composition</b>.</div>
 
-<h3>2. The air pollution concept map <span class="src">slide 6</span></h3>
-<p>The map links five ideas. <b>Sources</b> are natural or man-made, and man-made sources are stationary (factories) or mobile (vehicles). <b>Primary pollutants</b> come straight from the source: VOCs, CO, NOₓ, SO₂, particulate matter (PM) and lead. <b>Secondary pollutants</b> form in the air from primary ones: HNO₃, O₃ and H₂SO₄, which lead to acid deposition, and smog, which is made worse by temperature inversion. <b>Health effects</b> are lung disease, heart disease and cancer. <b>Controls</b> are laws such as the Clean Air Act and technology.</p>
-<div class="box warn"><span class="lbl">Slide typo</span>The map writes "H2SO2". The acid is <b>H₂SO₄</b> (sulphuric acid).</div>
+<h3>1. Sources and the concept map <span class="src">slides 4–6</span></h3>
+<div class="row2">
+<div><figure style="margin:0"><svg width="250" height="168" viewBox="0 0 250 168">
+<polygon points="125,22 26,140 224,140" fill="#F6F2EF" stroke="#6D4C41" stroke-width="1.6"/>
+<text x="125" y="92" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1F5FA8">3 kinds of</text><text x="125" y="105" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1F5FA8">source</text>
+<rect x="72" y="3" width="106" height="20" rx="3" fill="#4E342E"/><text x="125" y="17" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Natural</text>
+<rect x="2" y="138" width="100" height="20" rx="3" fill="#4E342E"/><text x="52" y="152" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Stationary</text>
+<rect x="148" y="138" width="100" height="20" rx="3" fill="#4E342E"/><text x="198" y="152" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Mobile</text>
+</svg><figcaption style="font-weight:normal;font-size:8.6pt;color:#6b625c">Fires, pollen, dust · factories, homes · vehicles</figcaption></figure></div>
+<div><table><tr><th>Primary (straight from source)</th><th>Secondary (formed in air)</th></tr>
+<tr><td>VOCs · CO · NOₓ · SO₂ · PM · Lead</td><td>HNO₃ · O₃ · H₂SO₄ → acid deposition; smog (worse with inversion)</td></tr></table>
+<table><tr><th>Health effects</th><th>Controls</th></tr>
+<tr><td>Lung disease · heart disease · cancer</td><td>Clean Air Act · technology</td></tr></table></div>
+</div>
+<div class="box warn"><span class="lbl">Slide typo</span>The map writes "H2SO2". Write <b>H₂SO₄</b>.</div>
 
-<h3>3. The five major pollutants <span class="src">slides 7–12</span></h3>
-<p>The five are <b>carbon monoxide, sulphur dioxide, nitrogen dioxide, particulate matter and ground-level ozone</b>. Their sources and health effects are explained in question 11 in Part C.</p>
+<h3>2. The five major pollutants <span class="src">slides 7–12</span></h3>
+<table><tr><th>Pollutant</th><th>Looks like</th><th>Comes from</th><th>Does to the body</th></tr>
+<tr><td><b>C</b>O</td><td>Colourless, odourless</td><td>Incomplete burning; car exhaust</td><td>Steals O₂: headache, fatigue, poor vision</td></tr>
+<tr><td><b>S</b>O₂</td><td>Gas</td><td>Coal, fuel oil; power plants</td><td>Narrows airways, wheezing, asthma</td></tr>
+<tr><td><b>N</b>O₂</td><td>Reddish-brown</td><td>NO + O₂; cars, power plants</td><td>Wheezing, respiratory infection</td></tr>
+<tr><td><b>P</b>M</td><td>Particles of all sizes</td><td>Fuels, dust, smoke, fog</td><td>Builds up in lungs; heart and lung disease</td></tr>
+<tr><td><b>O</b>₃ (ground)</td><td>Gas</td><td>Car, power, chemical plant exhaust</td><td>Inflames lung lining, asthma</td></tr></table>
+<div class="box mn"><span class="lbl">Mnemonic</span>"<b>C</b>ars <b>S</b>pread <b>N</b>asty <b>P</b>articles <b>O</b>utside". Ozone: <b>up high = shield, down low = poison</b>.</div>
 
-<h3>4. Smog and other problems <span class="src">slides 13–14</span></h3>
-<p><span class="k">Smog</span> is a combination of gases with water vapour and dust, a mix of smoke and fog. <b>Photochemical smog</b> forms when heat and sunlight react with the gases, often with heavy traffic, high temperatures and calm winds. Air pollution also leads to the greenhouse effect, global warming, thinning of the upper ozone layer, acid rain and indoor air pollution.</p>
+<h3>3. Smog and other problems <span class="src">slides 13–14</span></h3>
+<ul>
+<li><span class="k">Smog</span> = <b>sm</b>oke + f<b>og</b>: gases + water vapour + dust.</li>
+<li><b>Photochemical smog</b> = heat + sunlight react with the gases; worst with heavy traffic, high temperature, calm wind.</li>
+<li>Air pollution also leads to: greenhouse effect · global warming · thinning ozone · acid rain · indoor air pollution.</li>
+</ul>
 
-<h3>5. Air Quality Index (AQI) <span class="src">slides 15–16</span></h3>
-<p>The <span class="k">AQI</span> reports daily air quality. It shows how clean or polluted the air is and which health effects may follow within hours or days of breathing it. It runs from 0 (least concern) to 500 (greatest concern).</p>
-<table><tr><th>AQI</th><th>Level</th><th>Meaning</th></tr>
-<tr><td>0–50</td><td>Good</td><td>Satisfactory; little or no risk</td></tr>
-<tr><td>51–100</td><td>Moderate</td><td>Acceptable; a small risk for unusually sensitive people</td></tr>
-<tr><td>101–150</td><td>Unhealthy for sensitive groups</td><td>Sensitive groups may be affected; the public is unlikely to be</td></tr>
-<tr><td>151–200</td><td>Unhealthy</td><td>Everyone may begin to feel effects</td></tr>
-<tr><td>201–300</td><td>Very unhealthy</td><td>Health alert; everyone may have serious effects</td></tr>
-<tr><td>Above 300</td><td>Hazardous</td><td>Emergency warning for the whole population</td></tr></table>
+<h3>4. Air Quality Index <span class="src">slides 15–16</span></h3>
+<div class="barwrap"><div class="barlbl">AQI levels (slide 16)</div><div class="bar"><div style="width:16.66%;background:#8FA77A;color:#fff">0–50 Good</div><div style="width:16.66%;background:#C9B458;color:#fff">51–100 Moderate</div><div style="width:16.66%;background:#C99A5B;color:#fff">101–150 Sensitive</div><div style="width:16.66%;background:#B8735E;color:#fff">151–200 Unhealthy</div><div style="width:16.66%;background:#8E5E78;color:#fff">201–300 V. unhealthy</div><div style="width:16.66%;background:#6B3B3B;color:#fff">300+ Hazardous</div></div></div>
+<ul><li>Reports <b>daily</b> air quality and the health effects expected within hours or days.</li><li>Scale <b>0 (least concern) to 500 (greatest concern)</b>.</li></ul>
+<div class="box mn"><span class="lbl">Mnemonic</span>Every <b>50</b> up to 200, then <b>100</b>, then "300+ = hazard": <b>G-M-S-U-V-H</b>, "<b>G</b>ood <b>M</b>orning, <b>S</b>ensitive <b>U</b>ncle, <b>V</b>ery <b>H</b>azardous".</div>
 
-<h3>6. What we can do <span class="src">slides 17–18</span></h3>
-<p>Ride a bike or the school bus, tell friends and family about pollution, get pollution checks for cars, learn more and stay up to date, join a group against pollution, carpool to work, and switch off lights and fans when leaving a room.</p>
+<h3>5. What we can do <span class="src">slides 17–18</span></h3>
+<div class="chips"><span>Ride a bike</span><span>School bus</span><span>Car pollution checks</span><span>Carpool</span><span>Switch off lights, fans</span><span>Tell friends, join a group</span><span>Stay up to date</span></div>
 
-<h3>7. Mechanical filter <span class="src">slides 19–22</span></h3>
-<p>A <span class="k">mechanical filter</span> is designed mainly to remove suspended solid particles. It keeps a system clean and protects it from abrasive wear and corrosion, for example in industrial cooling systems, and it is used in air-purifying respirators. It is often a fine mesh of synthetic polymer fibres. It removes particles in seven ways:</p>
-<ol>
-<li><b>Interception:</b> a particle following the airflow comes within one radius of a fibre and sticks to it.</li>
-<li><b>Impaction:</b> a large particle cannot follow the curving airflow and hits a fibre directly.</li>
-<li><b>Diffusion:</b> gas molecules knock the smallest particles (below 100 nm) about, like Brownian motion, so they are more likely to be caught.</li>
-<li><b>Electret material:</b> charged fibres attract or repel charged particles.</li>
-<li><b>Coatings</b> on the fibres that kill or deactivate infectious particles (such as salt).</li>
-<li><b>Gravity:</b> particles settle into the filter (usually a small effect).</li>
-<li><b>Caught particles</b> themselves act as a filter for new particles.</li>
-</ol>
+<h3>6. Two control technologies <span class="src">slides 19–24</span></h3>
+<div class="row2">
+<div><table><tr><th>Mechanical filter: 7 ways to catch particles</th></tr>
+<tr><td>1. <b>I</b>nterception: passes within one radius of a fibre, sticks</td></tr>
+<tr><td>2. <b>I</b>mpaction: big particle can't turn, hits a fibre</td></tr>
+<tr><td>3. <b>D</b>iffusion: tiny (&lt; 100 nm) particles bounce like Brownian motion</td></tr>
+<tr><td>4. <b>E</b>lectret: charged fibres attract particles</td></tr>
+<tr><td>5. <b>C</b>oatings kill germs (e.g. salt)</td></tr>
+<tr><td>6. <b>G</b>ravity: particles settle (small effect)</td></tr>
+<tr><td>7. <b>P</b>articles already caught filter new ones</td></tr></table>
+<p class="small">Used in cooling systems and respirators; fine mesh of polymer fibres; protects against wear and corrosion.</p></div>
+<div><div class="flowbox"><div class="fin">CO · NOₓ · HC<br><small>toxic exhaust</small></div><div class="farr">→</div><div class="fmid">Catalyst<br><small>Pt · Pd · Rh + alumina + rare earths</small></div><div class="farr">→</div><div class="fout">CO₂ · H₂O<br><small>less toxic</small></div></div>
+<ul><li><span class="k">Catalytic converter</span>: in the front part of the exhaust; works by a <b>redox reaction</b>.</li><li>"Two-way" type: O₂ + CO + unburnt HC → CO₂ + H₂O.</li><li>Used on cars, generators, forklifts, trucks, buses, locomotives, ships, wood stoves.</li></ul></div>
+</div>
+<div class="box mn"><span class="lbl">Mnemonic</span>Filter: "<b>I I D E C G P</b>" = "<b>I</b>ndia <b>I</b>s <b>D</b>oing <b>E</b>xtra <b>C</b>lean <b>G</b>reen <b>P</b>rojects". Converter metals: "<b>P</b>lease <b>P</b>ass <b>R</b>ice" = Platinum, Palladium, Rhodium.</div>
 
-<h3>8. Catalytic converter <span class="src">slides 23–24</span></h3>
-<p>A <span class="k">catalytic converter</span> fits into the front part of an engine's exhaust system. It converts toxic gases such as carbon monoxide (CO), nitrogen oxides (NOₓ) and hydrocarbons (HCs) into less toxic ones by catalysing a <b>redox reaction</b>. The catalyst contains precious metals (platinum, palladium, rhodium), alumina and rare-earth materials. A "two-way" converter combines oxygen with CO and unburnt HCs to make CO₂ and water. Converters are used on cars, generators, forklifts, mining equipment, trucks, buses, locomotives, motorcycles, ships and even some wood stoves, usually because of government regulation.</p>
+<!-- ================= ACID ================= -->
+<div class="part">A3 · Acid Rain <small>17 slides</small></div>
+<div class="box def"><span class="k">Acid rain</span> = precipitation with <b>pH below 5.6</b> (natural rain) because of dissolved oxides of <b>S, N and C</b>; falls as rain, snow or fog. The eggy smell is sulphur.</div>
+<h3>1. Formation <span class="src">slides 3–9</span></h3>
+<div class="flow h"><span>Fuel burns (factory, car)</span><span>SO₂, NOₓ, CO₂ released</span><span>Wind carries them</span><span>Dissolve in cloud water</span><span>Fall as acid (wet or dry)</span></div>
+<div class="row2">
+<div><figure style="margin:0"><svg width="250" height="168" viewBox="0 0 250 168">
+<polygon points="125,22 26,140 224,140" fill="#F6F2EF" stroke="#6D4C41" stroke-width="1.6"/>
+<text x="125" y="92" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1F5FA8">pH below 5.6</text>
+<rect x="72" y="3" width="106" height="20" rx="3" fill="#4E342E"/><text x="125" y="17" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">S → H₂SO₄</text>
+<rect x="2" y="138" width="100" height="20" rx="3" fill="#4E342E"/><text x="52" y="152" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">N → HNO₃</text>
+<rect x="148" y="138" width="100" height="20" rx="3" fill="#4E342E"/><text x="198" y="152" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">C → H₂CO₃</text>
+</svg><figcaption style="font-weight:normal;font-size:8.6pt;color:#6b625c">Each oxide gives one acid</figcaption></figure></div>
+<div><table><tr><th>Equation (slide 9)</th></tr>
+<tr><td>H₂O + CO₂ ⇌ H₂CO₃</td></tr>
+<tr><td>2SO₂ + O₂ + 2H₂O → 2H₂SO₄</td></tr>
+<tr><td>4NO₂ + O₂ + 2H₂O → 4HNO₃</td></tr></table>
+<table><tr><th>Dry deposition</th><th>Wet deposition</th></tr><tr><td>Particles and gases settle directly</td><td>Rain, snow, fog carry the acid</td></tr></table></div>
+</div>
+<h3>2. Effects and cure <span class="src">slides 10–16</span></h3>
+<table><tr><th><b>T</b>rees &amp; soil</th><th><b>W</b>ater life</th><th><b>B</b>uildings</th><th><b>H</b>ealth</th></tr>
+<tr><td>Damaged trees, yellow leaves; <b>aluminium released</b> → roots can't take water</td><td>Acid lakes; insects and fish die</td><td>Paint peels, steel bridges corrode, stone statues weather</td><td>Impacts on human health</td></tr></table>
+<div class="box def"><b>Cure on the slide: Liming</b> · powdered limestone or limewater neutralises acid in water and soil · used in <b>Norway and Sweden</b> · <b>expensive, short-term</b>.</div>
+<div class="box mn"><span class="lbl">Mnemonic</span>Acids: "<b>S</b>-<b>S</b>, <b>N</b>-<b>N</b>, <b>C</b>-<b>C</b>" (sulphur-sulphuric, nitrogen-nitric, carbon-carbonic). Effects "<b>T</b>rees, <b>W</b>ater, <b>B</b>uildings, <b>H</b>ealth". Cure "<b>Lime</b> it like Sweden".</div>
 
-<!-- ============ A4 ACID ============ -->
-<div class="part">A3 · Acid Rain <small>Acid Rain deck · 17 slides</small></div>
-<h3>1. Meaning <span class="src">slides 2–4</span></h3>
-<p>When a fuel burns, it produces poisonous gases such as sulphur dioxide, which dissolve in the clouds and fall as rain; this is acid rain, and the eggy smell sometimes noticed is sulphur. Formally, <span class="k">acid rain</span> is precipitation with a pH lower than natural rainwater (<b>about 5.6</b>) because of dissolved oxides of sulphur, nitrogen and carbon. It forms when these oxides, as gases or fine particles, combine with water vapour and fall as sulphuric, carbonic or nitric acid in rain, snow or fog.</p>
-<h3>2. Formation and deposition <span class="src">slides 5–9</span></h3>
-<p>The diagrams show SOₓ and NOₓ rising from factories and vehicles. Wind carries them, sometimes far from the source. They reach the ground in two ways: <b>dry deposition</b> (particles and gases settle directly) and <b>wet deposition</b> (rain, snow and fog). As water vapour condenses or rain falls, the gases dissolve and form H₂SO₄ and HNO₃. The three equations and the formation diagram are in question 9 in Part C.</p>
-<h3>3. Effects <span class="src">slides 10–14</span></h3>
-<p>The picture slides show a dried-out maize field, a fir branch yellowed by acid next to a healthy green one, and a dead tree in a damaged forest. Acid rain harms trees, fresh water and soil, kills insects and aquatic life, peels paint, corrodes steel bridges, weathers stone buildings and sculptures, and affects human health. It also releases aluminium into the soil, which makes it hard for trees to take up water.</p>
-<h3>4. Preventive measure <span class="src">slides 15–16</span></h3>
-<p><span class="k">Liming</span>: powdered limestone or limewater is added to water and soil to neutralise the acid. It is used widely in Norway and Sweden, but it is an expensive, short-term remedy.</p>
+<!-- ================= WATER ================= -->
+<div class="part">A4 · Water Resource <small>27 slides</small></div>
+<h3>1. Where is the water? <span class="src">slide 2</span></h3>
+<div class="barwrap"><div class="barlbl">All water</div><div class="bar"><div style="width:92%;background:#4E342E;color:#fff">Oceans 97%</div><div style="width:8%;background:#6D4C41;color:#fff">Fresh 3%</div></div></div><div class="barwrap"><div class="barlbl">Fresh water</div><div class="bar"><div style="width:79%;background:#4E342E;color:#fff">Ice caps and glaciers 79%</div><div style="width:20%;background:#6D4C41;color:#fff">Ground 20%</div><div style="width:1%;background:#8D6E63;color:#fff">1</div></div></div><div class="barwrap"><div class="barlbl">Accessible surface fresh water</div><div class="bar"><div style="width:52%;background:#4E342E;color:#fff">Lakes 52%</div><div style="width:38%;background:#6D4C41;color:#fff">Soil moisture 38%</div><div style="width:8%;background:#8D6E63;color:#fff">Vapour 8%</div><div style="width:2%;background:#A1887F;color:#2b211c"></div></div></div>
+<div class="box warn"><span class="lbl">Check</span>Slide prints groundwater "29%", but 79 + 20 + 1 = 100, so write <b>20%</b>.</div>
+<div class="box mn"><span class="lbl">Mnemonic</span>"<b>97 salt, 3 fresh</b>; of fresh: <b>79 ice, 20 ground, 1 surface</b>; of surface: <b>lakes 52, soil 38</b>".</div>
 
-<!-- ============ A5 WATER ============ -->
-<div class="part">A4 · Water Resource <small>Water Resource deck · 27 slides</small></div>
-<h3>1. Distribution of global water <span class="src">slide 2</span></h3>
-<table><tr><th>Level</th><th>Split shown on the slide</th></tr>
-<tr><td>All water</td><td>Oceans 97% · Fresh water 3%</td></tr>
-<tr><td>Fresh water</td><td>Ice caps and glaciers 79% · Groundwater (printed "29%") · Accessible surface fresh water 1%</td></tr>
-<tr><td>Accessible surface fresh water</td><td>Lakes 52% · Soil moisture 38% · Water vapour 8% · Rivers 1% · Water within living organisms 1%</td></tr></table>
-<div class="box warn"><span class="lbl">Check</span>The slide prints groundwater as 29%, but 79 + 20 + 1 = 100, so the usual figure is <b>20%</b>. Write 20% unless the teacher insists on the slide's number.</div>
-<h3>2. Hydrological cycle and fresh water <span class="src">slides 3–5</span></h3>
-<p>The <span class="k">hydrological (water) cycle</span> is the continuous movement of water. Water <b>evaporates</b> from seas and lakes and plants give off water by <b>evapotranspiration</b>; the vapour <b>condenses</b> into clouds; it returns as <b>precipitation</b>; on land it flows as <b>runoff</b> and <b>streamflow</b> into surface water, or soaks in by <b>infiltration</b> to become <b>groundwater</b> below the water table. People also use it for irrigation and store it behind dams.</p>
+<h3>2. Hydrological cycle and aquifers <span class="src">slides 3–5</span></h3>
 <figure><svg width="560" height="200" viewBox="0 0 560 200">
 <defs><marker id="ha" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1F5FA8"/></marker></defs>
 <rect width="560" height="200" fill="#F4F9FD"/>
@@ -191,60 +309,118 @@ h3 .src { float: right; font-size: 8.5pt; font-weight: normal; font-style: itali
 <text x="120" y="140" font-size="10.5" fill="#fff">Runoff</text>
 <text x="236" y="172" font-size="10" fill="#fff">Infiltration</text>
 </svg><figcaption>Figure 1. The hydrological cycle (redrawn from slide 4)</figcaption></figure>
-<p>The fresh water slide shows the ground in layers: the <b>unsaturated zone</b> near the surface, the <b>water table</b>, an <b>unconfined aquifer</b> below it and a deeper <b>confined aquifer</b> between rock layers. Rain refills the aquifer by <b>recharge</b>, and wells draw water from it.</p>
-<h3>3. Water use and storage <span class="src">slides 6–7</span></h3>
-<p>Water use is <b>agriculture 70%, industry 22% and domestic 8%</b>.</p>
-<table><tr><th>Storage</th><th>Helps</th><th>Concerns</th></tr>
-<tr><td>Groundwater (aquifer)</td><td>Potable water to drink</td><td>Groundwater depletion; untreated groundwater. Remedy: reduce, reuse, recycle (3R)</td></tr>
-<tr><td>Surface water (reservoir)</td><td>Energy production, flood reduction, irrigation, reclaimed water</td><td>Destruction of land, less evaporation (slide wording), wildlife hampered, eviction of people and communities</td></tr></table>
-<h3>4. Water pollution: meaning and categories <span class="src">slides 8–10</span></h3>
-<p><span class="k">Water pollution</span> is the contamination of surface water or groundwater with substances from human activity and natural phenomena that harm organisms. Its categories are <b>point sources</b> (distinct locations you can point to), <b>non-point sources</b> (diffuse areas such as a farming region) and <b>groundwater pollution or depletion</b> (long-term fall in level or quality from pumping or contamination). The concept map also links pollution to the Clean Water Act, water quality, wastewater, BOD, dead zones, nutrients, diseases, cultural eutrophication, septic systems and purification, and to pollutants such as metals, acids, synthetics, oil, solid waste, sediment and heat.</p>
-<h3>5. Causes, impacts and quality <span class="src">slides 11–13</span></h3>
-<p><b>Causes:</b> sewage, nutrients, wastewater, chemical waste, radioactive waste and oil. <b>Impacts:</b> death of aquatic animals, disrupted food chains, diseases and destroyed ecosystems.</p>
-<p><span class="k">Water quality</span> is the suitability of water to sustain various uses or processes (UNEP/WHO, 1996). Its parameters are <b>physical</b> (colour, odour, turbidity, taste, temperature, electrical conductivity), <b>chemical</b> (carbonates, sulphates, chlorides, fluorides, nitrates, metal ions) and <b>biological</b> (algae, fungi, viruses, protozoa, bacteria). Only a few fish species survive in water with less than <b>4 ppm</b> of dissolved oxygen at 20 °C.</p>
-<h3>6. Pollutants, BOD and eutrophication <span class="src">slides 14–21</span></h3>
-<p>The four types of water pollutants are sewage (domestic and municipal), industrial, agricultural, and radioactive and thermal. Scientists worry about <b>human wastewater</b> for three reasons: oxygen-demanding waste (such as E. coli), nutrients that cause eutrophication, and disease-causing organisms. <span class="k">BOD</span> is the oxygen a quantity of water uses over a period at a set temperature; higher BOD means more pollution. Decomposers feeding on waste use up dissolved oxygen and create a <b>dead zone</b>. <span class="k">Eutrophication</span> is an excess of nutrients (nitrogen, phosphorus) that causes algal blooms. Diseases from wastewater are cholera, typhoid fever, stomach flu, diarrhoea and hepatitis. One-sixth of the world's people lack enough drinking water, and half of diarrhoea and malaria deaths could be prevented with safe water, sanitation and hygiene. Slide 21 shows <b>chemical pollutants</b> (lead Pb, arsenic As, mercury Hg) and <b>non-chemical pollutants</b> (plastic inside a dead bird). These are answered in full in questions 12–14 in Part C.</p>
-<h3>7. Water treatment technology <span class="src">slides 22–25</span></h3>
-<p><b>Potable water reuse train:</b> wastewater → primary treatment → secondary treatment → ultrafiltration (UF) → reverse osmosis (RO) → ultraviolet (UV) → potable water, with a concentrated waste stream removed. <b>Desalination:</b> seawater → primary treatment → UF → RO → post-treatment → potable water. The desalination plant slide shows seawater intake, filtration, reverse osmosis, remineralisation, storage and the water outlet.</p>
-<p><b>Sewage treatment plant (8 steps):</b></p>
-<ol>
-<li>Underground pipes carry waste to the treatment plant.</li>
-<li>Large debris is filtered out by screens and sent to landfill.</li>
-<li>Solid waste (sludge) settles to the bottom of the tanks (primary treatment).</li>
-<li>Bacteria break down organic material into CO₂ and inorganic nutrients; settled particles are added to the sludge (secondary treatment).</li>
-<li>The sludge is thickened by removing water.</li>
-<li>Thickened sludge is taken to landfill, burnt or used as fertiliser.</li>
-<li>Exposure to chemicals or ultraviolet light kills pathogens.</li>
-<li>Treated water is released into a river or lake.</li>
-</ol>
-<p><b>Septic system:</b> a large container receives a house's wastewater. Floating matter is "scum", settled matter is "sludge", and the clear middle layer is "septage", which still carries bacteria, pathogens, nitrogen and phosphorus. The water flows through pipes into a lawn area called the leach field. Advantage: it uses no electricity. Disadvantage: it must be pumped out every 5–10 years.</p>
-<h3>8. Water conservation <span class="src">slide 26</span></h3>
-<p>The last map links <b>water movement</b> (natural saturated flow, groundwater recharge) and <b>water conservation</b> (low-cost water through subsidies and incentives, water-saving devices, better irrigation, potable water supply and desalination).</p>
+<table><tr><th>Layer (fresh water slide)</th><th>What it is</th></tr>
+<tr><td>Unsaturated zone</td><td>Soil above the water table, not full of water</td></tr>
+<tr><td>Water table</td><td>Top of the saturated ground</td></tr>
+<tr><td>Unconfined aquifer</td><td>Water layer open to the surface above</td></tr>
+<tr><td>Confined aquifer</td><td>Water layer trapped between rock layers</td></tr>
+<tr><td>Recharge</td><td>Rain refilling the aquifer; wells draw from it</td></tr></table>
+<div class="box mn"><span class="lbl">Mnemonic</span>Cycle "<b>E</b>very <b>C</b>loud <b>P</b>ours, <b>R</b>ivers <b>I</b>nfiltrate <b>G</b>round" = Evaporation, Condensation, Precipitation, Runoff, Infiltration, Groundwater.</div>
 
-<!-- ============ A6 OZONE ============ -->
-<div class="part">A5 · Ozone Layer Depletion <small>Ozone deck · 20 slides</small></div>
-<h3>1. Ozone, its formation and importance <span class="src">slides 2–4</span></h3>
-<p><span class="k">Ozone (O₃)</span> is a pale blue gas with a pungent smell, the trioxygen allotrope of oxygen, much less stable than O₂. It forms mostly in the <b>tropical stratosphere</b>, where UV light splits O₂ and the free O atoms join O₂ (overall 3O₂ → 2O₃). The stratospheric ozone layer controls the entry of UVB and so protects humans, plants, marine life, biogeochemical cycles and materials. Details are in question 15 in Part C.</p>
-<h3>2. Ground-level (tropospheric) ozone <span class="src">slide 5</span></h3>
-<p>Ozone near the ground is harmful. It makes deep breathing painful, inflames the airway lining, makes the lungs more prone to infection, aggravates asthma, emphysema and chronic bronchitis, raises the frequency of asthma attacks, and makes the airway muscles constrict, causing wheezing and shortness of breath.</p>
-<h3>3. Human actions behind ozone loss <span class="src">slides 6–8</span></h3>
-<p>Human civilisation has prioritised comfort over environmental balance. Industrial emissions, household refrigerators that produce CFCs, and engines produce gases (CFCs and HCFCs) that form chlorine and bromine free radicals, which break O₃ down to O₂.</p>
-<table><tr><th>Source of ozone-depleting substances (slide 6)</th><th>Share</th></tr>
-<tr><td>Solvent cleaning products</td><td>36.1%</td></tr>
-<tr><td>Refrigeration and AC</td><td>29.6%</td></tr>
-<tr><td>Foam products</td><td>14.3%</td></tr>
-<tr><td>Other products including halons</td><td>12%</td></tr>
-<tr><td>Aerosols</td><td>5%</td></tr></table>
-<p>The <span class="k">Dobson Unit (DU)</span> measures the thickness of ozone in an air column from the ground to the top of the atmosphere. An <span class="k">ozone hole</span> is an area with less than <b>220 DU</b>. From 1979–1980 to the early 1990s, ozone fell to about 100 DU and stayed around that level for decades; the graph compares the southern-hemisphere hole from 1980 to 2010. The main cause is ozone-depleting substances (ODS): CFCs, HCFCs and halons from refrigerants, AC equipment, fire extinguishers, aerosol propellants, solvents and foam-blowing agents.</p>
-<h3>4. Depletion process and cycles <span class="src">slides 9–10</span></h3>
-<p>Halogen source gases containing chlorine and bromine reach the stratosphere, where UV light breaks them apart (photo-dissociation) and the freed atoms destroy ozone in catalytic cycles. Cycle 1, 2 and 3 with all equations are in question 16 in Part C.</p>
-<h3>5. The ozone hole and its effects <span class="src">slides 11–14</span></h3>
-<p>False-colour pictures of the Antarctic (1979, 1987, 2006, 2013, November 2022) show purple and blue where ozone is least. Slide 12 shows the hole changing through 2020 ("Ozone 101"). The hole lets UVB reach the surface. Surface ozone caused an estimated <b>365,000 deaths in 2019</b>, cuts plant photosynthesis and crop yields, and acts as a potent greenhouse gas at the top of the troposphere. Human health effects (sunburn, skin cancer, cataracts, melanoma up 19% in men and 16% in women), effects on whales and on crops are in question 17 in Part C.</p>
-<h3>6. Protection, the pandemic and protocols <span class="src">slides 15–18</span></h3>
-<p><b>How to protect the layer:</b> avoid ozone-depleting products and gases like CFCs, use the car less and walk or cycle, replace harsh chemical cleaners with vinegar or bicarbonate, buy local products to cut N₂O from transport, and maintain ACs so CFCs do not escape.</p>
-<p><b>Pandemic observation (NASA, June 2021):</b> during the COVID-19 lockdowns, NOₓ emissions fell 15% globally and up to 50% locally. By June 2020, global ozone had dropped to a level that policymakers thought would take at least 15 years to reach through regulation.</p>
-<p><b>International protocols:</b> the Vienna Convention (1985), the Montreal Protocol (1987), and its amendments in London (1990), Copenhagen (1992), Montreal (1997), Beijing (1999) and Kigali (2016).</p>
-<p><b>Emissions rise and fall:</b> ODS emissions, measured in tonnes of CFC-11 equivalent, rose about three times from the 1960s to the 1980s, peaked and then fell. By 2010 they were back to 1960 levels because of strict international agreements.</p>
+<h3>3. Use and storage <span class="src">slides 6–7</span></h3>
+<div class="barwrap"><div class="barlbl">Water use (slide 6)</div><div class="bar"><div style="width:70%;background:#4E342E;color:#fff">Agriculture 70%</div><div style="width:22%;background:#6D4C41;color:#fff">Industry 22%</div><div style="width:8%;background:#8D6E63;color:#fff">Dom. 8%</div></div></div>
+<table><tr><th>Storage</th><th>Helps</th><th>Concerns</th></tr>
+<tr><td><b>Groundwater</b> (aquifer)</td><td>Potable water to drink</td><td>Depletion; untreated water → use the <b>3Rs</b></td></tr>
+<tr><td><b>Surface water</b> (reservoir)</td><td>Energy, flood control, irrigation, reclaimed water</td><td>Land destroyed, wildlife hampered, people evicted</td></tr></table>
+
+<h3>4. Water pollution: the three categories <span class="src">slides 8–10</span></h3>
+<div class="box def"><span class="k">Water pollution</span> = contamination of surface water or groundwater by substances from human activity and natural phenomena that <b>harm organisms</b>.</div>
+<div class="row2">
+<div><figure style="margin:0"><svg width="250" height="168" viewBox="0 0 250 168">
+<polygon points="125,22 26,140 224,140" fill="#F6F2EF" stroke="#6D4C41" stroke-width="1.6"/>
+<text x="125" y="92" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1F5FA8">3 categories</text>
+<rect x="72" y="3" width="106" height="20" rx="3" fill="#4E342E"/><text x="125" y="17" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Point</text>
+<rect x="2" y="138" width="100" height="20" rx="3" fill="#4E342E"/><text x="52" y="152" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Non-point</text>
+<rect x="148" y="138" width="100" height="20" rx="3" fill="#4E342E"/><text x="198" y="152" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Groundwater</text>
+</svg><figcaption style="font-weight:normal;font-size:8.6pt;color:#6b625c">Pipe · wide farm area · over-pumping and seepage</figcaption></figure></div>
+<div><table><tr><th>Causes</th><th>Impacts</th></tr>
+<tr><td>Sewage · nutrients · wastewater · chemical waste · radioactive waste · oil</td><td>Aquatic animals die · food chains break · diseases · ecosystems destroyed</td></tr></table>
+<div class="box mn"><span class="lbl">Mnemonic</span>"<b>Point</b> = pipe you can point at; <b>non-point</b> = farm you can't."</div></div>
+</div>
+
+<h3>5. Water quality <span class="src">slides 12–13</span></h3>
+<div class="row2">
+<div><figure style="margin:0"><svg width="250" height="168" viewBox="0 0 250 168">
+<polygon points="125,22 26,140 224,140" fill="#F6F2EF" stroke="#6D4C41" stroke-width="1.6"/>
+<text x="125" y="92" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1F5FA8">water</text><text x="125" y="105" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1F5FA8">quality</text>
+<rect x="72" y="3" width="106" height="20" rx="3" fill="#4E342E"/><text x="125" y="17" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Physical</text>
+<rect x="2" y="138" width="100" height="20" rx="3" fill="#4E342E"/><text x="52" y="152" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Chemical</text>
+<rect x="148" y="138" width="100" height="20" rx="3" fill="#4E342E"/><text x="198" y="152" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Biological</text>
+</svg><figcaption style="font-weight:normal;font-size:8.6pt;color:#6b625c">Colour, odour · ions, nitrates · algae, bacteria</figcaption></figure></div>
+<div><ul><li><span class="k">Water quality</span> = suitability of water to sustain various uses or processes (<b>UNEP/WHO, 1996</b>).</li><li><b>Physical:</b> colour, odour, turbidity, taste, temperature, conductivity.</li><li><b>Chemical:</b> carbonates, sulphates, chlorides, fluorides, nitrates, metal ions.</li><li><b>Biological:</b> algae, fungi, viruses, protozoa, bacteria.</li><li>Dissolved oxygen below <b>4 ppm</b> at 20 °C → few fish survive.</li></ul></div>
+</div>
+
+<h3>6. Pollutants, BOD, eutrophication <span class="src">slides 14–21</span></h3>
+<table><tr><th>4 types (S-I-A-R)</th><th>Wastewater: 3 worries</th><th>Diseases</th></tr>
+<tr><td><b>S</b>ewage · <b>I</b>ndustrial · <b>A</b>gricultural · <b>R</b>adioactive &amp; thermal</td><td>1. O₂-demanding waste (E. coli)<br>2. Nutrients → eutrophication<br>3. Disease organisms</td><td>Cholera · typhoid · stomach flu · diarrhoea · hepatitis</td></tr></table>
+<table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><span class="k">BOD</span></td><td>Oxygen used by water over a time at a set temperature · <b>high BOD = more polluted</b></td></tr>
+<tr><td><span class="k">Eutrophication</span></td><td>Too many nutrients (N, P) → algal bloom</td></tr>
+<tr><td><span class="k">Cultural eutrophication</span></td><td>The same, caused by humans (sewage, fertiliser)</td></tr>
+<tr><td><span class="k">Dead zone</span></td><td>Water with almost no oxygen; fish die</td></tr>
+<tr><td>Chemical vs non-chemical</td><td>Pb, As, Hg (slide 21) vs plastic in a dead bird</td></tr></table>
+<div class="flow h"><span>Nutrients</span><span>Algal bloom</span><span>Algae die</span><span>BOD rises</span><span>Dead zone</span></div>
+<div class="box mn"><span class="lbl">Fact</span><b>One-sixth</b> of people lack enough drinking water; <b>half</b> of diarrhoea and malaria deaths are preventable with safe water and sanitation.</div>
+
+<h3>7. Treatment technology <span class="src">slides 22–25</span></h3>
+<table><tr><th>Process</th><th>Steps</th></tr>
+<tr><td>Potable reuse</td><td>Wastewater → primary → secondary → <b>UF → RO → UV</b> → potable</td></tr>
+<tr><td>Desalination</td><td>Seawater → primary → <b>UF → RO</b> → post-treatment → potable (intake, filtration, RO, remineralisation, storage, outlet)</td></tr></table>
+<div class="steps"><div><b>1</b>Pipes carry waste</div><div><b>2</b>Screens remove debris</div><div><b>3</b>Sludge settles (primary)</div><div><b>4</b>Bacteria break organics (secondary)</div><div><b>5</b>Sludge thickened</div><div><b>6</b>Sludge to landfill, burnt or fertiliser</div><div><b>7</b>Chemicals or UV kill germs</div><div><b>8</b>Clean water to river</div></div>
+<table><tr><th colspan="3">Septic system (house)</th></tr>
+<tr><td><b>Scum</b> floats on top</td><td><b>Septage</b> clear middle (still has germs, N, P)</td><td><b>Sludge</b> sinks</td></tr>
+<tr><td colspan="3">Water → pipes → <b>leach field</b> · no electricity · pump out every <b>5–10 years</b></td></tr></table>
+<div class="box mn"><span class="lbl">Mnemonic</span>Reuse "<b>U-R-U</b>" = UF, RO, UV. Septic layers top to bottom "<b>S-S-S</b>" = Scum, Septage, Sludge.</div>
+
+<h3>8. Conservation <span class="src">slide 26</span></h3>
+<div class="chips"><span>Groundwater recharge</span><span>Subsidies and incentives</span><span>Water-saving devices</span><span>Better irrigation</span><span>Potable supply</span><span>Desalination</span></div>
+
+<!-- ================= OZONE ================= -->
+<div class="part">A5 · Ozone Layer Depletion <small>20 slides</small></div>
+<div class="tiles">
+<div class="tile"><div class="n">220 DU</div><div class="t">below this = ozone hole</div></div>
+<div class="tile"><div class="n">~100 DU</div><div class="t">low point, 1980s–1990s</div></div>
+<div class="tile"><div class="n">365,000</div><div class="t">surface-ozone deaths, 2019</div></div>
+<div class="tile"><div class="n">1987</div><div class="t">Montreal Protocol</div></div>
+</div>
+<h3>1. Ozone: what, where, why <span class="src">slides 2–5</span></h3>
+<div class="box def"><span class="k">Ozone (O₃)</span> = pale blue gas, pungent smell, <b>trioxygen allotrope</b>, less stable than O₂. Made mostly in the <b>tropical stratosphere</b>.</div>
+<div class="flow h"><span>O₂ + UV → O + O</span><span>O + O₂ → O₃</span><span>Overall 3O₂ → 2O₃</span></div>
+<table><tr><th></th><th>Stratospheric ozone (good)</th><th>Ground-level ozone (bad)</th></tr>
+<tr><td>Role</td><td>Shield: controls <b>UVB</b> entry</td><td>Pollutant, oxidiser, greenhouse gas</td></tr>
+<tr><td>Protects / harms</td><td>Protects humans, plants, marine life, biogeochemical cycles, materials</td><td>Painful breathing, inflamed airways, infections, asthma, emphysema, bronchitis, wheezing</td></tr></table>
+<div class="box mn"><span class="lbl">Mnemonic</span>"<b>Good up high, bad nearby.</b>" Shield protects "<b>H-P-M-B-M</b>" = Humans, Plants, Marine life, Biogeochemical cycles, Materials.</div>
+
+<h3>2. Who destroys it? <span class="src">slides 6–8</span></h3>
+<div class="barwrap"><div class="barlbl">Sources of ozone-depleting substances (slide 6)</div><div class="bar"><div style="width:36.1%;background:#4E342E;color:#fff">Solvent cleaning 36.1%</div><div style="width:29.6%;background:#6D4C41;color:#fff">Refrigeration and AC 29.6%</div><div style="width:14.3%;background:#8D6E63;color:#fff">Foam 14.3%</div><div style="width:12%;background:#A1887F;color:#2b211c">Halons 12%</div><div style="width:8%;background:#BCAAA4;color:#2b211c">Aero 5</div></div></div>
+<ul><li><b>ODS</b> (ozone-depleting substances) = CFCs, HCFCs, halons.</li><li>From refrigerants, AC, fire extinguishers, aerosol propellants, solvents, foam-blowing agents.</li><li>They release <b>chlorine and bromine free radicals</b> that turn O₃ into O₂.</li><li><span class="k">Dobson Unit</span> = ozone thickness in a column from ground to sky. <span class="k">Ozone hole</span> = <b>below 220 DU</b>.</li></ul>
+<div class="box mn"><span class="lbl">Mnemonic</span>Sources "<b>S</b>ome <b>R</b>ich <b>F</b>amilies <b>H</b>ide <b>A</b>erosols" = Solvent 36.1, Refrigeration 29.6, Foam 14.3, Halons 12, Aerosols 5.</div>
+
+<h3>3. How it is destroyed <span class="src">slides 9–10</span></h3>
+<div class="flow h"><span>CFC reaches stratosphere</span><span>UV breaks it (photo-dissociation)</span><span>Free Cl attacks O₃</span><span>Cl comes back (catalyst)</span><span>Repeats thousands of times</span></div>
+<table><tr><th>Cycle</th><th>Key reactions</th><th>Net</th></tr>
+<tr><td>1</td><td>Cl + O₃ → ClO + O₂ · ClO + O → Cl + O₂</td><td>O + O₃ → 2O₂</td></tr>
+<tr><td>2</td><td>ClO + ClO → (ClO)₂ · sunlight → ClOO + Cl · ClOO → Cl + O₂</td><td>2O₃ → 3O₂</td></tr>
+<tr><td>3</td><td>ClO + BrO → Cl + Br + O₂ · both attack O₃</td><td>2O₃ → 3O₂</td></tr></table>
+
+<h3>4. Effects of the hole <span class="src">slides 11–14</span></h3>
+<div class="row2">
+<div><figure style="margin:0"><svg width="250" height="168" viewBox="0 0 250 168">
+<polygon points="125,22 26,140 224,140" fill="#F6F2EF" stroke="#6D4C41" stroke-width="1.6"/>
+<text x="125" y="92" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1F5FA8">more UVB</text>
+<rect x="72" y="3" width="106" height="20" rx="3" fill="#4E342E"/><text x="125" y="17" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Humans</text>
+<rect x="2" y="138" width="100" height="20" rx="3" fill="#4E342E"/><text x="52" y="152" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Animals</text>
+<rect x="148" y="138" width="100" height="20" rx="3" fill="#4E342E"/><text x="198" y="152" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">Plants</text>
+</svg><figcaption style="font-weight:normal;font-size:8.6pt;color:#6b625c">Who suffers when ozone thins</figcaption></figure></div>
+<div><ul><li><b>Humans:</b> + vitamin D; − sunburn, skin cancer, cataracts; basal and squamous cell carcinoma (DNA dimers); melanoma <b>+19% men, +16% women</b>; cortical cataracts.</li><li><b>Animals:</b> sunburnt skin of whales in the Gulf of California; marine larvae harmed.</li><li><b>Plants:</b> growth disturbed; phytoplankton less productive; crop yields fall.</li><li>Pictures: Antarctic hole 1979 → 2022 (purple and blue = least ozone).</li></ul></div>
+</div>
+
+<h3>5. Protection and protocols <span class="src">slides 15–18</span></h3>
+<div class="tl"><div><b>1985</b>Vienna Convention</div><div><b>1987</b>Montreal Protocol</div><div><b>1990</b>London</div><div><b>1992</b>Copenhagen</div><div><b>1997</b>Montreal amend.</div><div><b>1999</b>Beijing</div><div><b>2016</b>Kigali</div></div>
+<div class="chips"><span>Avoid CFC/ODS products</span><span>Walk or cycle</span><span>Vinegar or bicarbonate cleaners</span><span>Buy local (less N₂O)</span><span>Maintain ACs</span></div>
+<table><tr><th>COVID lockdown (NASA, 2021)</th><th>Emissions rise and fall</th></tr>
+<tr><td>NOₓ fell <b>15%</b> globally, up to <b>50%</b> locally; by June 2020 ozone fell to a level expected only after <b>15 years</b> of rules</td><td>ODS rose about <b>3 times</b> (1960s → 1980s); back to <b>1960 levels by 2010</b> thanks to treaties</td></tr></table>
+<div class="box mn"><span class="lbl">Mnemonic</span>Protocols "<b>V</b>ery <b>M</b>any <b>L</b>eaders <b>C</b>ame <b>M</b>eeting <b>B</b>y <b>K</b>igali" = Vienna, Montreal, London, Copenhagen, Montreal, Beijing, Kigali.</div>
 <div class="bigpart">PART B · Previous Year Questions <small>Winter 2023-24 papers, matched to this mid's 5 board topics</small></div>
 <p>Only two old papers exist: the Mid of Winter 2023-24 (1 November 2024) and the Final of Winter 2023-24 (23 April 2025). The old Mid asked only Topic 1 (ecology) and sustainable development. The Topic 1 questions and their answers are in the 15-page <i>Topic 1 &amp; 2 notes with past-paper answers</i>, so they are not repeated here. The questions below are the ones from these two papers that fall inside the other four mid topics. All of them came in the <b>Final</b>, which means this time they can come in the <b>Mid</b>.</p>
 <table class="pyq"><tr><th>No.</th><th>Paper</th><th>Question</th><th>Marks</th><th>Topic</th><th>Answer</th></tr>
