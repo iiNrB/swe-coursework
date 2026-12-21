@@ -71,6 +71,8 @@ Source: built on 2026-12-21 from the 5 mid topics on the board, the
 teacher's Classroom slides for those topics, and the Winter 2023-24 mid and
 final papers. This is a prediction, not a leaked paper.
 
+Answers to all 18 ★★★ questions (slides only, English, with diagrams): [2026-12-21-midterm-suggestion-qa.pdf](notes/2026-12-21-midterm-suggestion-qa.pdf)
+
 Priority: ★★★ = study first (came before or the slide is built for it),
 ★★ = likely, ★ = short note / part (b) material.
 
