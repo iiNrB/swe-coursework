@@ -61,6 +61,8 @@ Full semester routine: [../class-routine.md](../class-routine.md)
 4. Water Resources — [Topic 5: Water Resource](slides/Topic-5-Water-Resource.pdf)
 5. Ozone Layer Depletion — [Ozone Layer Depletion](slides/Ozone-Layer-Depletion.pdf)
 
+All 5 topics' slides together in one PDF (156 pages, bookmarked): [Mid-term-all-topics-slides.pdf](slides/Mid-term-all-topics-slides.pdf)
+
 Board corner also says "Q4 a,b | 90" — most likely 4 questions with
 parts (a), (b), total 90 marks (not confirmed).
 
