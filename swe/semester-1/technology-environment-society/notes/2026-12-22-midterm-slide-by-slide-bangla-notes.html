@@ -1,0 +1,399 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><title>Hum 4147 mid slide by slide</title><style>
+@page { size: A4; margin: 10mm 10mm 13mm; }
+body { font-family: "Nirmala UI", "Segoe UI", sans-serif; font-size: 9.3pt; line-height: 1.35; color: #2b211c; margin: 0; }
+.cols { column-count: 2; column-gap: 6mm; column-rule: 0.5pt solid #D7CCC8; }
+.banner { background: #3E2723; color: #fff; padding: 5pt 9pt; margin-bottom: 5pt; }
+.banner h1 { font-size: 14pt; margin: 0; } .banner .sub { font-size: 8.5pt; opacity: .95; }
+.topic { background: #4E342E; color: #fff; font-weight: bold; font-size: 12pt; padding: 2.5pt 8pt; margin: 5pt 0 3pt; break-after: avoid; break-inside: avoid; }
+.topic small { display: block; font-weight: normal; font-size: 7.5pt; opacity: .85; margin-left: 6pt; }
+h4 { font-size: 10pt; color: #3E2723; margin: 6pt 0 2pt; border-bottom: 0.6pt solid #D7CCC8; padding-bottom: 0.5pt; break-after: avoid; }
+.s { display: inline-block; background: #6D4C41; color: #fff; font-size: 7.3pt; padding: 0 3.5pt; border-radius: 2pt; margin-right: 3pt; line-height: 1.5; font-weight: bold; }
+p { margin: 2pt 0; } ul, ol { margin: 1pt 0 2pt; padding-left: 13pt; } li { margin: 0.5pt 0; }
+b { color: #3E2723; }
+.mini { font-size: 8.8pt; color: #5d514b; }
+.small { font-size: 8.4pt; color: #5d514b; }
+.ex { font-size: 8.6pt; color: #5d514b; }
+table { border-collapse: collapse; width: 100%; margin: 3pt 0; font-size: 8.6pt; line-height: 1.3; }
+th, td { border: 0.5pt solid #BCAAA4; padding: 1.5pt 4pt; text-align: left; vertical-align: top; }
+th { background: #EFE3DC; color: #3E2723; }
+tr, li, .box, .flow, figure, .bars, .tl, .chips, .steps, .eq, .septic { break-inside: avoid; }
+.box { padding: 2pt 6pt; margin: 3pt 0; font-size: 8.7pt; line-height: 1.32; }
+.xl, .ml, .wl { font-size: 7pt; font-weight: bold; letter-spacing: .3pt; margin-right: 4pt; }
+.exam { background: #EEF4FB; border-left: 2.5pt solid #1F5FA8; font-family: "Segoe UI", sans-serif; } .xl { color: #1F5FA8; }
+.mn { background: #F6F2FA; border-left: 2.5pt solid #7B5EA7; } .ml { color: #7B5EA7; }
+.warn { background: #FBF0EF; border-left: 2.5pt solid #B23A3A; } .wl { color: #B23A3A; }
+.banner .xl, .banner .ml, .banner .wl { background: #fff; padding: 0 3pt; border-radius: 2pt; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5pt; align-items: center; margin: 2pt 0; break-inside: avoid; }
+.row2 table { margin: 0; }
+figure { margin: 2pt 0; text-align: center; } figcaption { font-size: 7.6pt; color: #6b625c; }
+.pyr { width: 92%; margin: 3pt auto; }
+.flow.h { margin: 3pt 0; text-align: center; line-height: 1.9; }
+.flow.h span, .flow.cyc span { display: inline-block; border: 0.7pt solid #8D6E63; background: #FAF6F3; padding: 1pt 5pt; font-size: 8.5pt; line-height: 1.25; vertical-align: middle; text-align: center; }
+.flow.h span:last-child { background: #EFE3DC; font-weight: bold; }
+.flow small, .flow.cyc small { font-size: 7.3pt; color: #6b625c; font-weight: normal; }
+.ar { font-style: normal; color: #4E342E; font-weight: bold; margin: 0 2pt; vertical-align: middle; }
+.flow.cyc { text-align: center; line-height: 2; margin: 3pt 0; }
+.flow.cyc::after { content: "  ↺ আবার শুরু"; font-size: 8pt; color: #4E342E; font-weight: bold; }
+.flow.v { counter-reset: st; margin: 3pt 0; }
+.flow.v span { display: block; border: 0.7pt solid #BCAAA4; background: #FAF6F3; padding: 1pt 5pt; font-size: 8.6pt; margin-bottom: 7pt; position: relative; }
+.flow.v span::before { counter-increment: st; content: counter(st); display: inline-block; background: #4E342E; color: #fff; width: 11pt; text-align: center; border-radius: 6pt; margin-right: 4pt; font-size: 7.5pt; }
+.flow.v span:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: -8.5pt; font-size: 7.5pt; color: #4E342E; line-height: 1; }
+.flow.v span:last-child { margin-bottom: 0; }
+.bars { margin: 3pt 0; }
+.bt { font-size: 8.4pt; font-weight: bold; color: #3E2723; }
+.br { display: flex; align-items: center; font-size: 8.2pt; line-height: 1.25; }
+.bl { width: 33%; } .bb { flex: 1; height: 7pt; background: #F1ECE9; margin: 0 4pt; } .bb i { display: block; height: 100%; background: #8D6E63; }
+.br:first-of-type .bb i { background: #4E342E; } .bv { width: 11%; text-align: right; font-weight: bold; }
+.tl { display: flex; margin: 3pt 0; background: linear-gradient(#8D6E63,#8D6E63) no-repeat 0 4pt / 100% 1.6pt; }
+.tl div { flex: 1; font-size: 7.4pt; text-align: center; position: relative; padding: 9pt 1pt 0; color: #5d514b; line-height: 1.2; }
+.tl div::before { content: ""; position: absolute; top: 2pt; left: 50%; margin-left: -3pt; width: 5.5pt; height: 5.5pt; border-radius: 50%; background: #4E342E; }
+.tl b { display: block; font-size: 8.8pt; }
+.chips { margin: 3pt 0; line-height: 1.85; }
+.chips span { display: inline-block; border: 0.6pt solid #8D6E63; border-radius: 8pt; padding: 0 6pt; font-size: 8.3pt; background: #FAF6F3; line-height: 1.45; margin: 0 1pt; }
+.steps { display: grid; grid-template-columns: 1fr 1fr; gap: 2pt 4pt; margin: 2pt 0; }
+.steps div { border: 0.5pt solid #D7CCC8; background: #FAF6F3; padding: 1pt 4pt; font-size: 8.3pt; line-height: 1.25; }
+.steps b { display: inline-block; background: #4E342E; color: #fff; width: 11pt; text-align: center; border-radius: 6pt; margin-right: 3pt; font-size: 7.5pt; }
+.eq { font-family: "Segoe UI", sans-serif; background: #F6F2EF; border-left: 2.5pt solid #8D6E63; padding: 3pt 5pt; font-size: 8.6pt; line-height: 1.6; }
+.eq small { color: #6b625c; font-size: 7.3pt; }
+.septic div { border: 0.7pt solid #8D6E63; text-align: center; font-weight: bold; font-size: 8.3pt; padding: 2pt; }
+.septic div:nth-child(1) { background: #EFE3DC; } .septic div:nth-child(2) { background: #EEF4FB; border-top: none; } .septic div:nth-child(3) { background: #A1887F; color: #fff; border-top: none; }
+.septic small { font-weight: normal; font-size: 7.3pt; }
+.recap td { font-size: 8.2pt; } .recap td:first-child { font-weight: bold; white-space: nowrap; }
+.qs { font-size: 8.5pt; padding-left: 14pt; } .qs li { margin: 0.6pt 0; } .where { font-size: 7.2pt; color: #fff; background: #8D6E63; padding: 0 3pt; border-radius: 2pt; white-space: nowrap; }
+.tag { font-size: 6.8pt; padding: 0 3pt; border-radius: 6pt; color: #fff; white-space: nowrap; } .tag.h { background: #B23A3A; } .tag.n { background: #5E8B5E; }
+</style></head><body><div class="banner"><h1>Hum 4147 · Mid-term — Slide by Slide বাংলা Notes</h1>
+<div class="sub">Climate Change · Air Pollution · Acid Rain · Water Resource · Ozone Layer Depletion — প্রতিটা slide-এর সব topic, সহজ বাংলায়। <span class="s">S5</span> = PDF-এর slide নম্বর। <span class="xl">EXAM</span> = পরীক্ষায় লেখার English লাইন · <span class="ml">মনে রাখো</span> = mnemonic · <span class="wl">ভুল</span> = slide-এর ভুল। (Topic 1 Ecology আগের Topic 1 &amp; 2 notes-এ আছে।)</div></div><div class="cols">
+
+<!-- ===================== CLIMATE ===================== -->
+<div class="topic">A · Climate Change <small>Topic-3-Climate-Change.pdf · 29 slides</small></div>
+
+<p class="mini"><span class="s">S1</span> শিরোনাম: "Climate Change — Will it be our end?" <span class="s">S2</span> এই lecture-এর ৫ ভাগ: মানে কী → global warming ও কারণ → climate change ও কারণ → পরিবেশে প্রভাব → কী করতে হবে।</p>
+
+<h4><span class="s">S3</span>Weather বনাম Climate</h4>
+<table><tr><th></th><th>Weather (আবহাওয়া)</th><th>Climate (জলবায়ু)</th></tr>
+<tr><td>সময়</td><td><b>অল্প সময়</b> (আজ, কাল)</td><td><b>অনেক বছর</b>, যেমন <b>30 বছর</b></td></tr>
+<tr><td>এলাকা</td><td>একটা জায়গা</td><td><b>বিশাল</b>: দেশ, কয়েকটা দেশ, মহাদেশ</td></tr>
+<tr><td>মানে</td><td>তাপমাত্রা, বৃষ্টি ইত্যাদির অবস্থা</td><td>আবহাওয়ার <b>গড় (average)</b></td></tr>
+<tr><td>বদলায়</td><td>প্রায়ই</td><td><b>সহজে বদলায় না</b></td></tr></table>
+<p class="ex">আজ ঢাকায় বৃষ্টি = weather; বাংলাদেশে প্রতি বছর বর্ষা আসে = climate <i>(আমার উদাহরণ)</i></p>
+
+<h4><span class="s">S4</span>Climate Change কী</h4>
+<p>জলবায়ুর <b>বড় (significant)</b> পরিবর্তন, যেটা ① অঞ্চলের <b>বৃষ্টি, তাপমাত্রা, আর্দ্রতা (humidity)</b> বদলে দেয় ② <b>অনেকদিন</b> থাকে ③ প্রকৃতির <b>ভারসাম্য নষ্ট</b> করে ④ ধীরে ধীরে <b>biodiversity ধ্বংস</b> করে। ছবি: দাবানল, বরফ গলা, ফাটা মাটি।</p>
+<div class="box exam"><span class="xl">EXAM</span>Climate change is a significant, long-lasting change in the climate that affects rainfall, temperature and humidity, hampers the natural balance and slowly destroys biodiversity.</div>
+
+<h4><span class="s">S5</span>Global Warming কী</h4>
+<p>মানুষের কাজের কারণে <b>পৃথিবীর উপরিভাগ দীর্ঘ সময় ধরে গরম হওয়া</b>। দুটো শব্দ অনেকে একই অর্থে বলে, কিন্তু আলাদা: climate change-এর অনেক ফলের একটা হলো তাপমাত্রা বাড়া।</p>
+<div class="flow h"><span>Climate change<br><small>কারণ (cause)</small></span><i class="ar">→</i><span>Global warming<br><small>ফল (result)</small></span></div>
+<div class="box warn"><span class="wl">সাবধান</span>অনেক বই উল্টো বলে। পরীক্ষায় slide-এর মতো লেখো: climate change = cause, global warming = result।</div>
+
+<h4><span class="s">S6</span>রেকর্ডের সবচেয়ে গরম ১০ বছর</h4>
+<p>Bar chart-এর <b>১০টা বছরই 2015-এর পরে</b>; সবচেয়ে গরম <b>2024</b> (প্রায় +1.3 থেকে +1.4 °C)। মানে: গরম হওয়া সত্যি, আর দ্রুত হচ্ছে।</p>
+
+<h4><span class="s">S7</span>Greenhouse Effect</h4>
+<div class="row2"><div><p>GHG পৃথিবীর কাছে <b>তাপ আটকে রাখে</b>, কাচের ঘরের মতো: রোদ ঢোকে, গরম বেরোতে পারে না।</p>
+<p><b>প্রধান GHG:</b> CO₂, CH₄ (methane), N₂O (nitrous oxide), জলীয় বাষ্প।</p></div><figure class="tri"><svg viewBox="0 0 250 165" width="100%"><polygon points="125,20 28,138 222,138" fill="#F6F2EF" stroke="#6D4C41" stroke-width="1.8"/><text x="125" y="91" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1F5FA8">তাপ আটকায়</text><text x="125" y="105" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1F5FA8">+ জলীয় বাষ্প</text>
+<rect x="62" y="1" width="126" height="22" rx="3" fill="#4E342E"/><text x="125" y="17" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">CO₂</text>
+<rect x="0" y="136" width="112" height="22" rx="3" fill="#4E342E"/><text x="56" y="152" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">CH₄</text>
+<rect x="138" y="136" width="112" height="22" rx="3" fill="#4E342E"/><text x="194" y="152" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">N₂O</text></svg><figcaption>প্রধান ৩ GHG</figcaption></figure></div>
+<div class="box warn"><span class="wl">ভুল</span>Slide-এ "NO2" লেখা; আসলে <b>N₂O</b> (ছবিতে ঠিক আছে)।</div>
+
+<h4><span class="s">S8</span>কীভাবে ঘটে: ৫ ধাপ</h4>
+<div class="flow v"><span><b>দিনে</b> সূর্যের আলো আসে, কিছুটা মহাশূন্যে ফিরে যায় (reflected)</span><span>বাকি তাপের কিছু <b>মাটি ও সাগর শুষে</b> নেয় (absorbed)</span><span><b>রাতে</b> পৃথিবী তাপ ছাড়ে, <b>gas আটকে দেয়</b> (trapped)</span><span>বাড়তি আটকানো তাপে <b>তাপমাত্রা বাড়ে</b> (rises)</span><span><b>মানুষ</b> fossil fuel পোড়ায় → GHG বাড়ে → আরও দ্রুত</span></div>
+<div class="box mn"><span class="ml">মনে রাখো</span>"<b>S</b>un <b>A</b>bsorbed, <b>T</b>rapped, <b>R</b>ises, <b>H</b>umans add"</div>
+
+<h4><span class="s">S9</span>কোন sector কত GHG ছাড়ে</h4>
+<div class="bars"><div class="bt">GHG নির্গমন, sector অনুযায়ী (S9)</div><div class="br"><span class="bl">Electricity</span><span class="bb"><i style="width:100.0%"></i></span><span class="bv">30%</span></div><div class="br"><span class="bl">Transportation</span><span class="bb"><i style="width:53.3%"></i></span><span class="bv">16%</span></div><div class="br"><span class="bl">Manufacturing</span><span class="bb"><i style="width:40.0%"></i></span><span class="bv">12%</span></div><div class="br"><span class="bl">Agriculture</span><span class="bb"><i style="width:36.7%"></i></span><span class="bv">11%</span></div><div class="br"><span class="bl">Other</span><span class="bb"><i style="width:26.7%"></i></span><span class="bv">8%</span></div><div class="br"><span class="bl">Forestry</span><span class="bb"><i style="width:20.0%"></i></span><span class="bv">6%</span></div><div class="br"><span class="bl">Fugitive</span><span class="bb"><i style="width:20.0%"></i></span><span class="bv">6%</span></div><div class="br"><span class="bl">Industrial process</span><span class="bb"><i style="width:16.7%"></i></span><span class="bv">5%</span></div><div class="br"><span class="bl">Building</span><span class="bb"><i style="width:16.7%"></i></span><span class="bv">5%</span></div></div>
+<p class="small">কেন <i>(আমার ব্যাখ্যা)</i>: বিদ্যুৎকেন্দ্রে coal পোড়ে · গাড়িতে petrol · কারখানার furnace · গরু-ধানক্ষেতে CH₄, সারে N₂O · গাছ কাটলে জমা carbon বেরোয় · fugitive = pipeline/খনির gas leak · cement-এর বিক্রিয়া · ঘর গরম ও রান্না।</p>
+<div class="box mn"><span class="ml">মনে রাখো</span>"<b>E</b>very <b>T</b>ruck <b>M</b>akes <b>A</b>ir dirty" = 30-16-12-11</div>
+
+<h4><span class="s">S10</span>দেশভিত্তিক CO₂ (2011)</h4>
+<div class="bars"><div class="bt">CO₂-এর ভাগ, 2011 (S10)</div><div class="br"><span class="bl">China</span><span class="bb"><i style="width:100.0%"></i></span><span class="bv">27%</span></div><div class="br"><span class="bl">USA</span><span class="bb"><i style="width:63.0%"></i></span><span class="bv">17%</span></div><div class="br"><span class="bl">India</span><span class="bb"><i style="width:18.5%"></i></span><span class="bv">5%</span></div><div class="br"><span class="bl">Russia</span><span class="bb"><i style="width:18.5%"></i></span><span class="bv">5%</span></div><div class="br"><span class="bl">Japan</span><span class="bb"><i style="width:14.8%"></i></span><span class="bv">4%</span></div><div class="br"><span class="bl">Rest of world</span><span class="bb"><i style="width:74.1%"></i></span><span class="bv">20%</span></div></div>
+<p>China + USA মিলে প্রায় <b>44%</b>। যারা বেশি ছাড়ে, দায়ও তাদের বেশি (Kyoto)।</p>
+
+<h4><span class="s">S11</span>CO₂ বছরে বছরে বাড়ছে</h4>
+<div class="tl"><div><b>314</b>1958</div><div><b>338</b>1978</div><div><b>354</b>1990</div><div><b>369</b>2000</div><div><b>389</b>2010</div><div><b>418</b>2022</div></div>
+<p>একক <b>ppm</b> = বাতাসের দশ লাখ ভাগে কত ভাগ CO₂। গ্রাফ শুধু উঠেছে, একবারও নামেনি।</p>
+
+<h4><span class="s">S12</span><span class="s">S13</span>UNFCCC আর Kyoto Protocol</h4>
+<ul><li><b>UNFCCC</b> = জাতিসংঘের জলবায়ু চুক্তি (treaty)। লক্ষ্য: GHG এমন মাত্রায় স্থির রাখা যাতে জলবায়ুতে মানুষের <b>বিপজ্জনক হস্তক্ষেপ</b> না হয়।</li>
+<li><b>Kyoto:</b> শিল্পোন্নত দেশগুলো GHG <b>1990-এর মাত্রার নিচে</b> নামাবে। 1990 কারণ ওই বছর UN প্রথম আলোচনা শুরু করে (<b>baseline</b>)।</li>
+<li>উন্নত দেশ <b>150+ বছর</b> শিল্প চালিয়েছে, তাই তাদের বোঝা বেশি: <b>"common but differentiated responsibilities"</b> (দায় সবার, সমান নয়)।</li></ul>
+<div class="tl"><div><b>1990</b>baseline</div><div><b>1997</b>গৃহীত (adopted)</div><div><b>2005</b>কার্যকর (in force)</div></div>
+
+<h4><span class="s">S14</span>–<span class="s">S17</span>Footprint আর Trading</h4>
+<table><tr><th>ধারণা</th><th>মানে</th></tr>
+<tr><td><b>Carbon footprint</b> (S14)</td><td>কোনো প্রতিষ্ঠান কত carbon (সাধারণত <b>টন</b>) ছাড়ে। ছবির পায়ের ছাপে উৎস: বিদ্যুৎ, জ্বালানি, যাতায়াত, খাবার, বর্জ্য</td></tr>
+<tr><td><b>Carbon trading</b> (S15)</td><td>সবাই একটা <b>quota</b> পায়। বেশি দূষণ করলে permit <b>কেনে</b>, কম করলে বাড়তি permit <b>বেচে</b>। দূষণ কমালে লাভ, তাই <b>incentive</b></td></tr>
+<tr><td><b>উদাহরণ</b> (S16)</td><td><b>EU ETS</b> = পৃথিবীর সবচেয়ে বড় trading scheme; Kyoto লক্ষ্য পূরণে EU-র প্রধান হাতিয়ার। স্তর: carbon market, business-to-business, regional, country-to-country</td></tr>
+<tr><td><b>Ecological footprint</b> (S17)</td><td>একজনের জীবন চালাতে কত <b>উৎপাদনশীল জমি + সাগর</b> লাগে: খাবার ফলাতে, বর্জ্য ফেলতে, CO₂ শুষতে। ব্যবসা ও সরকারের খরচও ধরা হয়। শেষ কথা: <b>মানুষ পৃথিবীর সাধ্যের বেশি চাইছে</b></td></tr></table>
+<div class="flow h"><span>A: 130 টন<br><small>quota 100</small></span><i class="ar">→</i><span>30 টনের permit কেনে → টাকা যায় B-র কাছে</span><i class="ar">→</i><span>B: 70 টন<br><small>বেচে লাভ</small></span></div>
+<div class="box mn"><span class="ml">মনে রাখো</span>Carbon footprint = শুধু carbon, প্রতিষ্ঠানের; Ecological = জমি+সাগর, একজন মানুষের। "Over-polluter <b>buys</b>, under-polluter <b>sells</b>"।</div>
+
+<h4><span class="s">S18</span>–<span class="s">S21</span>Climate change-এর ৭টা theory</h4>
+<p>Climate change যে হচ্ছে তা প্রমাণিত; <b>কেন</b> হচ্ছে তা নিয়ে ৭টা theory, প্রাকৃতিক আর মানুষের দুই রকম কারণ।</p>
+<table><tr><th>#</th><th>Theory</th><th>এক কথায়</th></tr>
+<tr><td>1</td><td><b>AGW</b> (Anthropogenic Global Warming) <span class="tag h">মানুষ</span></td><td>মানুষের CO₂, CH₄, N₂O → <b>enhanced greenhouse effect</b>। যেমন: non-renewable energy, কৃত্রিম সার-কীটনাশক, সাধারণ দূষণ</td></tr>
+<tr><td>2</td><td><b>Human forcing</b> (gas ছাড়া) <span class="tag h">মানুষ</span></td><td>উপরিভাগ বদলানো: শহর, বন কাটা, উপকূল উন্নয়ন, বিমানের <b>jet contrail</b></td></tr>
+<tr><td>3</td><td><b>Bio-thermostat</b> <span class="tag n">প্রকৃতি</span></td><td>CO₂ বাড়লে গাছ বেশি বাড়ে, বেশি CO₂ টেনে পাতা-কাণ্ড-শিকড়-মাটিতে জমায় (<b>sequestration</b>) → ঠান্ডা হয়। COS, dimethyl sulphide, iodo compounds, aerosol-ও ঠান্ডা করে</td></tr>
+<tr><td>4</td><td><b>Cloud & albedo</b> <span class="tag n">প্রকৃতি</span></td><td><b>Albedo</b> = কত ভাগ আলো ফেরে; পৃথিবীর প্রায় <b>31%</b>। মেঘ আলো ফেরায় → <b>negative feedback</b>। Yogesh Sud (NASA, 1999): গ্রীষ্মমণ্ডলের মেঘ সাগর <b>28–30 °C</b>-এ রাখে</td></tr>
+<tr><td>5</td><td><b>Ocean currents</b> <span class="tag n">প্রকৃতি</span></td><td><b>Thermohaline Circulation (THC)</b> ধীর হওয়া: উপরের স্তরে তাপ → লবণ বদলায় → ঘনত্ব বদলায়</td></tr>
+<tr><td>6</td><td><b>Planetary motion</b> <span class="tag n">প্রকৃতি</span></td><td>পৃথিবীর tilt, orbit, অন্য গ্রহের মহাকর্ষ-চৌম্বক দোলন</td></tr>
+<tr><td>7</td><td><b>Solar variability</b> <span class="tag n">প্রকৃতি</span></td><td>Sunspot চক্র <b>11, 87, 210 বছর</b> → solar wind বদলায়</td></tr></table>
+<div class="box mn"><span class="ml">মনে রাখো</span>"<b>A</b> <b>H</b>ot <b>B</b>ird <b>C</b>an't <b>O</b>utfly <b>P</b>lanet <b>S</b>un" — প্রথম ২টা মানুষ, বাকি ৫টা প্রকৃতি। Thermo = তাপ, haline = লবণ।</div>
+<div class="box warn"><span class="wl">ভুল</span>S21-এ তিনটা theory-ই "5." নম্বর; আসলে 5, 6, 7।</div>
+
+<h4><span class="s">S22</span><span class="s">S23</span>মানুষই দায়ী</h4>
+<p>অনেকে বলে এটা প্রাকৃতিক, <b>সেটা ভুল</b>। বিজ্ঞানীরা দুই কারণই দেখে বলেছেন: <b>মানুষ ছাড়া আধুনিক climate change ঘটতে পারত না</b>। S23 quote (<b>Matt Gaetz</b>): বিশ্বাস করা না-করার বিষয় নয়, এটা ঘটছে।</p>
+<div class="box exam"><span class="xl">EXAM</span>Without human contribution, modern-era climate change could not have occurred.</div>
+
+<h4><span class="s">S24</span><span class="s">S25</span>প্রভাব</h4>
+<div class="row2"><div><p><b>পরিবেশে (S24):</b></p><ul><li><b>তাপমাত্রা বাড়ে</b></li><li><b>ঋতু সরে যায়</b>: আগে বা পরে আসে</li><li><b>দুর্যোগ বাড়ে</b>: ভারী বৃষ্টিতে বন্যা, খরায় ফসল কম, ঘূর্ণিঝড় ও সুনামি</li></ul></div>
+<table><tr><th colspan="2">উপাদানে (S25)</th></tr><tr><td><b>Water</b></td><td>তাপমাত্রা, উচ্চতা, রসায়ন বদলায়</td></tr><tr><td><b>Soil</b></td><td>উর্বরতা কমে, দূষিত</td></tr><tr><td><b>Living</b></td><td>অনেক প্রজাতি বিলুপ্ত</td></tr><tr><td><b>Food</b></td><td>দূষিত, উৎপাদন কম</td></tr><tr><td><b>Health</b></td><td>রোগ বাড়ে; ozone কমে skin cancer</td></tr></table></div>
+<div class="box mn"><span class="ml">মনে রাখো</span>উপাদান: "<b>W</b>e <b>S</b>hould <b>L</b>ive <b>F</b>or <b>H</b>ealth"</div>
+
+<h4><span class="s">S26</span><span class="s">S27</span><span class="s">S28</span><span class="s">S29</span>কী করব</h4>
+<div class="chips"><span><b>3R</b>: reduce, reuse, recycle (জিনিস বানাতে শক্তি লাগে)</span><span><b>বিদ্যুৎ বাঁচাও</b>: বন্ধ রাখো, energy-saving যন্ত্র</span><span><b>যাতায়াত</b>: public transport, সাইকেল</span><span><b>গাছ লাগাও</b>, বন বাঁচাও</span><span><b>মানুষকে জানাও</b></span></div>
+<p><b>সবচেয়ে জোর (S27):</b> ① <b>GHG উৎপাদন কমানো</b> (প্রধান কারণ) ② <b>Renewable energy</b> (fossil fuel GHG ছাড়ে আর ফুরিয়ে যাবে)। S28 quote (<b>Greta Thunberg</b>): তথ্য ও সমাধান জানা, এখন "wake up and change"। S29 reference।</p>
+
+<!-- ===================== AIR ===================== -->
+<div class="topic">B · Air Pollution <small>Topic-4-Air-Pollution.pdf · 24 slides</small></div>
+<p class="mini"><span class="s">S1</span>–<span class="s">S3</span> course title, content আর শিরোনাম।</p>
+
+<h4><span class="s">S4</span><span class="s">S5</span>সংজ্ঞা আর উৎস</h4>
+<p><b>Air pollution</b> = বাতাসে দেখা যায় বা যায় না এমন কোনো <b>কণা বা gas</b>, যা বাতাসের <b>স্বাভাবিক গঠনের অংশ নয়</b>।</p>
+<div class="box exam"><span class="xl">EXAM</span>Air pollution is any visible or invisible particle or gas found in the air that is not part of its original, normal composition.</div>
+<div class="row2"><figure class="tri"><svg viewBox="0 0 250 165" width="100%"><polygon points="125,20 28,138 222,138" fill="#F6F2EF" stroke="#6D4C41" stroke-width="1.8"/><text x="125" y="91" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1F5FA8">দূষণের</text><text x="125" y="105" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1F5FA8">৩ উৎস</text>
+<rect x="62" y="1" width="126" height="22" rx="3" fill="#4E342E"/><text x="125" y="17" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">Natural</text>
+<rect x="0" y="136" width="112" height="22" rx="3" fill="#4E342E"/><text x="56" y="152" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">Stationary</text>
+<rect x="138" y="136" width="112" height="22" rx="3" fill="#4E342E"/><text x="194" y="152" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">Mobile</text></svg><figcaption>দাবানল · কারখানা · গাড়ি</figcaption></figure><div><p><b>Natural:</b> দাবানল, পরাগরেণু (pollen), ধুলিঝড়।</p><p><b>Man-made:</b> গাড়ি, বাড়ি, কারখানায় coal, কাঠ, জ্বালানি পোড়ানো। দুই রকম: <b>stationary</b> (কারখানা, বাড়ি) আর <b>mobile</b> (গাড়ি)।</p></div></div>
+
+<h4><span class="s">S6</span>Concept map (এক ছবিতে পুরো topic)</h4>
+<table><tr><th>শাখা</th><th>ভেতরে কী</th></tr>
+<tr><td><b>Source</b></td><td>Natural; Man-made (stationary, mobile)</td></tr>
+<tr><td><b>Primary pollutant</b> (সরাসরি উৎস থেকে)</td><td>VOCs, CO, NOₓ, SO₂, PM, Lead</td></tr>
+<tr><td><b>Secondary pollutant</b> (বাতাসে তৈরি হয়)</td><td>HNO₃, O₃, H₂SO₄ → <b>acid deposition</b>; <b>smog</b> (inversion হলে খারাপ)</td></tr>
+<tr><td><b>Health effect</b></td><td>ফুসফুসের রোগ, হৃদরোগ, cancer</td></tr>
+<tr><td><b>Control</b></td><td><b>Clean Air Act</b>, technology</td></tr></table>
+<p class="small"><b>Inversion</b> = উপরে গরম বাতাসের ঢাকনা, নিচের দূষিত বাতাস আটকে থাকে <i>(আমার ব্যাখ্যা)</i>।</p>
+<div class="box warn"><span class="wl">ভুল</span>Map-এ "H2SO2"; আসলে <b>H₂SO₄</b>।</div>
+
+<h4><span class="s">S7</span>–<span class="s">S12</span>৫টা প্রধান pollutant</h4>
+<table><tr><th>Pollutant</th><th>কেমন / কোথা থেকে</th><th>শরীরে কী করে</th></tr>
+<tr><td><b>CO</b> (S8)</td><td>রঙহীন, গন্ধহীন; fossil fuel-এ carbon পুরো না পুড়লে; গাড়ির ধোঁয়া</td><td>শরীরের <b>O₂ কেড়ে নেয়</b>: মাথাব্যথা, ক্লান্তি, চোখে কম দেখা</td></tr>
+<tr><td><b>SO₂</b> (S9)</td><td>coal ও fuel oil পুড়লে; power plant</td><td>শ্বাসনালী <b>সরু</b>: শোঁ শোঁ শব্দ (wheezing), শ্বাসকষ্ট, বিশেষত asthma-তে</td></tr>
+<tr><td><b>NO₂</b> (S10)</td><td><b>লালচে-বাদামি</b>; NO + O₂ থেকে; গাড়ি, power plant</td><td>ফুসফুসে wheezing, শ্বাসযন্ত্রের সংক্রমণ বাড়ায়</td></tr>
+<tr><td><b>PM</b> (S11)</td><td>নানা আকারের কণা; জ্বালানি, ধুলা, ধোঁয়া, কুয়াশা</td><td>শ্বাসযন্ত্রে জমে; হৃদ্‌রোগ-ফুসফুস রোগ বাড়ায়</td></tr>
+<tr><td><b>O₃ (ground)</b> (S12)</td><td>গাড়ি, power ও chemical plant-এর ধোঁয়া থেকে</td><td>ফুসফুসের আস্তরণে প্রদাহ, asthma, ফুসফুসের কাজ কমে</td></tr></table>
+<div class="box mn"><span class="ml">মনে রাখো</span>"<b>C</b>ars <b>S</b>pread <b>N</b>asty <b>P</b>articles <b>O</b>utside" = CO, SO₂, NO₂, PM, O₃। Ozone: <b>উপরে ঢাল, নিচে বিষ</b>।</div>
+
+<h4><span class="s">S13</span><span class="s">S14</span>Smog আর অন্য সমস্যা</h4>
+<div class="row2"><div><p><b>Smog</b> = <b>sm</b>oke + f<b>og</b>; gas + জলীয় বাষ্প + ধুলা। তাপ আর রোদে বিক্রিয়া হলে <b>photochemical smog</b>। বেশি হয় <b>ভারী traffic, উচ্চ তাপ, শান্ত বাতাসে</b>।</p></div>
+<div><p><b>আরও সমস্যা (S14):</b></p><ul><li>Greenhouse effect</li><li>Global warming</li><li>উপরের ozone পাতলা হওয়া</li><li>Acid rain</li><li>Indoor air pollution</li></ul></div></div>
+
+<h4><span class="s">S15</span><span class="s">S16</span>AQI (Air Quality Index)</h4>
+<ul><li>প্রতিদিনের বাতাসের মান জানায়, কত দূষিত আর <b>স্বাস্থ্যের কী ঝুঁকি</b>।</li><li>দূষিত বাতাসে শ্বাস নেওয়ার <b>কয়েক ঘণ্টা বা দিনের</b> মধ্যে কী প্রভাব, সেটাই দেখে।</li><li>স্কেল <b>0 (কম চিন্তা) থেকে 500 (সবচেয়ে বেশি)</b>।</li></ul><figure class="pyr"><svg viewBox="0 0 250 144" width="100%"><polygon points="60.0,0 190.0,0 200.0,22 50.0,22" fill="#6B3B3B"/><text x="125.0" y="15.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">300+ Hazardous</text><polygon points="50.0,24 200.0,24 210.0,46 40.0,46" fill="#8E5E78"/><text x="125.0" y="39.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">201–300 V. unhealthy</text><polygon points="40.0,48 210.0,48 220.0,70 30.0,70" fill="#B8735E"/><text x="125.0" y="63.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">151–200 Unhealthy</text><polygon points="30.0,72 220.0,72 230.0,94 20.0,94" fill="#C99A5B"/><text x="125.0" y="87.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">101–150 Sensitive</text><polygon points="20.0,96 230.0,96 240.0,118 10.0,118" fill="#C9B458"/><text x="125.0" y="111.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#2b211c">51–100 Moderate</text><polygon points="10.0,120 240.0,120 250.0,142 0.0,142" fill="#8FA77A"/><text x="125.0" y="135.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">0–50 Good</text></svg><figcaption>AQI-এর ৬ ধাপ (S16): নিচে ভালো, উপরে বিপদ</figcaption></figure>
+<div class="box mn"><span class="ml">মনে রাখো</span>"<b>G</b>ood <b>M</b>orning, <b>S</b>ensitive <b>U</b>ncle, <b>V</b>ery <b>H</b>azardous"; প্রতি ধাপ 50, শেষ দুটো 100 আর 300+।</div>
+
+<h4><span class="s">S17</span><span class="s">S18</span>আমরা কী করতে পারি</h4>
+<div class="chips"><span>সাইকেল চালাও</span><span>school bus</span><span>বন্ধু-পরিবারকে জানাও</span><span>গাড়ির pollution check</span><span>জানতে থাকো</span><span>দূষণবিরোধী দলে যোগ দাও</span><span>carpool</span><span>ঘর ছাড়লে light-fan বন্ধ</span></div>
+
+<h4><span class="s">S19</span>–<span class="s">S22</span>Mechanical filter</h4>
+<p>S19 শুধু শিরোনাম ও video link। <b>Mechanical filter</b> বাতাসের <b>ভাসমান কঠিন কণা</b> আটকায়; synthetic polymer fibre-এর সূক্ষ্ম জাল। যন্ত্রকে ঘষা-ক্ষয় (abrasive wear) ও মরিচা থেকে বাঁচায়। ব্যবহার: কারখানার <b>cooling system</b>, <b>respirator/মাস্ক</b>।</p>
+<table><tr><th>#</th><th>কণা ধরার ৭ উপায় (S21–22)</th></tr>
+<tr><td>1</td><td><b>Interception:</b> প্রবাহের সাথে চলা কণা fibre-এর <b>এক radius</b>-এর মধ্যে এলে গায়ে লেগে যায়</td></tr>
+<tr><td>2</td><td><b>Impaction:</b> <b>বড় কণা</b> বাঁক নিতে পারে না, সোজা fibre-এ গাঁথে (fibre ঘন, বাতাস দ্রুত হলে বেশি)</td></tr>
+<tr><td>3</td><td><b>Diffusion:</b> <b>100 nm-এর ছোট</b> কণা gas অণুর ধাক্কায় এলোমেলো ঘোরে (<b>Brownian motion</b>-এর মতো), আটকে যায়</td></tr>
+<tr><td>4</td><td><b>Electret:</b> চার্জযুক্ত plastic fibre কণা টানে</td></tr>
+<tr><td>5</td><td><b>Coating:</b> লবণের মতো coating জীবাণু মারে</td></tr>
+<tr><td>6</td><td><b>Gravity:</b> ভারী কণা নিচে পড়ে (প্রভাব সামান্য)</td></tr>
+<tr><td>7</td><td><b>Particles:</b> আগে আটকানো কণাই নতুন কণা ধরে</td></tr></table>
+<div class="box mn"><span class="ml">মনে রাখো</span>"<b>I</b>ndia <b>I</b>s <b>D</b>oing <b>E</b>xtra <b>C</b>lean <b>G</b>reen <b>P</b>rojects" = I-I-D-E-C-G-P</div>
+
+<h4><span class="s">S23</span><span class="s">S24</span>Catalytic converter</h4>
+<p>ইঞ্জিনের <b>exhaust-এর সামনের অংশে</b> বসানো যন্ত্র। বিষাক্ত CO, NOₓ, HC-কে <b>redox reaction</b> দিয়ে কম বিষাক্ত gas বানায়।</p>
+<div class="flow h"><span>CO · NOₓ · HC<br><small>বিষাক্ত</small></span><i class="ar">→</i><span>Catalyst<br><small>Pt · Pd · Rh + alumina + rare earth</small></span><i class="ar">→</i><span>CO₂ · H₂O<br><small>কম বিষাক্ত</small></span></div>
+<p><b>"Two-way" converter:</b> O₂ + CO + পোড়েনি এমন HC → CO₂ + H₂O। ব্যবহার: petrol-diesel ইঞ্জিন (lean-burn সহ), kerosene heater, stove, generator, forklift, খনির যন্ত্র, truck, bus, রেলইঞ্জিন, জাহাজ।</p>
+<div class="box mn"><span class="ml">মনে রাখো</span>ধাতু "<b>P</b>lease <b>P</b>ass <b>R</b>ice" = Platinum, Palladium, Rhodium। Filter <b>আটকায়</b> (কণা), converter <b>বদলায়</b> (gas)।</div>
+
+<!-- ===================== ACID ===================== -->
+<div class="topic">C · Acid Rain <small>Acid-Rain.pdf · 17 slides</small></div>
+<p class="mini"><span class="s">S1</span> শিরোনাম। <span class="s">S2</span> খবরের শিরোনাম দিয়ে আলোচনা: Liver Building নষ্ট হচ্ছে, China-র এক-তৃতীয়াংশ আক্রান্ত, Manchester খালে চুনাপাথর ফেলছে, Britain-এ পরিবারপ্রতি ২টা গাড়ি, London-এর smog থেকে acid rain।</p>
+
+<h4><span class="s">S3</span><span class="s">S4</span>Acid rain কী</h4>
+<p><b>সহজ কথায় (S3):</b> জ্বালানি পুড়লে <b>sulphur dioxide</b>-এর মতো বিষাক্ত gas হয়, মেঘে মিশে বৃষ্টি হয়, এটাই acid rain। বৃষ্টিতে <b>পচা ডিমের গন্ধ</b> = sulphur।</p>
+<p><b>সংজ্ঞা (S4):</b> যে বৃষ্টির <b>pH স্বাভাবিক বৃষ্টির (প্রায় 5.6) চেয়ে কম</b>, কারণ তাতে <b>sulphur, nitrogen, carbon-এর oxide</b> মিশে আছে। এরা জলীয় বাষ্পের সাথে মিশে sulphuric, carbonic, nitric acid হয়ে বৃষ্টি, তুষার বা কুয়াশায় নামে।</p>
+<div class="box exam"><span class="xl">EXAM</span>Acid rain is precipitation with a pH below that of natural rainwater (about 5.6) due to dissolved oxides of sulphur, nitrogen and carbon.</div>
+
+<h4><span class="s">S5</span>–<span class="s">S8</span>কীভাবে তৈরি হয়</h4>
+<div class="flow v"><span>কারখানা আর গাড়িতে জ্বালানি পোড়ে</span><span>SOₓ, NOₓ বাতাসে যায়</span><span><b>বাতাস (wind)</b> বহু দূরে নিয়ে যায় (S7)</span><span>মেঘের পানিতে মিশে H₂SO₄ আর HNO₃ (S8)</span><span>Acid হয়ে নামে: <b>wet</b> বা <b>dry deposition</b></span></div>
+<table><tr><th>Dry deposition (S5)</th><th>Wet deposition (S5)</th></tr><tr><td>কণা আর gas সরাসরি মাটিতে বসে</td><td>বৃষ্টি, তুষার, শিলা দিয়ে নামে</td></tr></table>
+<p class="small">S6 ছবি: মেঘে sulphur-এর অণু থেকে "sulfuric acid" বৃষ্টি।</p>
+
+<h4><span class="s">S9</span>রাসায়নিক সমীকরণ</h4>
+<div class="row2"><div class="eq">H₂O + CO₂ ⇌ H₂CO₃ <small>(carbonic)</small><br>2SO₂ + O₂ + 2H₂O → 2H₂SO₄ <small>(sulphuric)</small><br>4NO₂ + O₂ + 2H₂O → 4HNO₃ <small>(nitric)</small></div><figure class="tri"><svg viewBox="0 0 250 165" width="100%"><polygon points="125,20 28,138 222,138" fill="#F6F2EF" stroke="#6D4C41" stroke-width="1.8"/><text x="125" y="98" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1F5FA8">pH &lt; 5.6</text>
+<rect x="62" y="1" width="126" height="22" rx="3" fill="#4E342E"/><text x="125" y="17" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">S → H₂SO₄</text>
+<rect x="0" y="136" width="112" height="22" rx="3" fill="#4E342E"/><text x="56" y="152" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">N → HNO₃</text>
+<rect x="138" y="136" width="112" height="22" rx="3" fill="#4E342E"/><text x="194" y="152" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">C → H₂CO₃</text></svg><figcaption>প্রতি oxide থেকে এক acid</figcaption></figure></div>
+<div class="box mn"><span class="ml">মনে রাখো</span>"<b>S-S, N-N, C-C</b>": Sulphur→Sulphuric, Nitrogen→Nitric, Carbon→Carbonic। pH সীমা "<b>5.6</b>"।</div>
+
+<h4><span class="s">S10</span>–<span class="s">S14</span>প্রভাব</h4>
+<p>S10–13 ছবি: শুকিয়ে যাওয়া ফসল, হলুদ হয়ে যাওয়া পাইন পাতা (পাশে সুস্থ পাতা), ক্ষয় হওয়া মূর্তি ও দালান।</p>
+<table><tr><th>কোথায়</th><th>কী হয় (S14)</th></tr>
+<tr><td><b>গাছ ও মাটি</b></td><td>গাছ নষ্ট; মাটিতে <b>aluminium বেরিয়ে আসে</b> → গাছ পানি টানতে পারে না</td></tr>
+<tr><td><b>পানি ও জলজ প্রাণী</b></td><td>লেক acidic; পোকামাকড় আর জলজ প্রাণী মরে</td></tr>
+<tr><td><b>দালান</b></td><td>রং উঠে যায়; ইস্পাতের সেতুতে <b>মরিচা (corrosion)</b>; পাথরের দালান-মূর্তি <b>ক্ষয় (weathering)</b></td></tr>
+<tr><td><b>মানুষ</b></td><td>স্বাস্থ্যের ক্ষতি</td></tr></table>
+<div class="box mn"><span class="ml">মনে রাখো</span>"<b>T</b>rees, <b>W</b>ater, <b>B</b>uildings, <b>H</b>ealth" — T-W-B-H</div>
+
+<h4><span class="s">S15</span>–<span class="s">S17</span>প্রতিরোধ: Liming</h4>
+<p><b>Liming</b> = পানি আর মাটিতে <b>চুনাপাথরের গুঁড়া বা চুনের পানি</b> দিয়ে acid <b>neutralise</b> করা। <b>Norway আর Sweden</b>-এ বেশি ব্যবহার হয়। কিন্তু <b>দামি আর সাময়িক (short-term)</b> সমাধান। S17 reference।</p>
+<div class="box mn"><span class="ml">মনে রাখো</span>"<b>Lime it like Sweden</b>"</div>
+
+<!-- ===================== WATER ===================== -->
+<div class="topic">D · Water Resource <small>Topic-5-Water-Resource.pdf · 27 slides</small></div>
+<p class="mini"><span class="s">S1</span> শিরোনাম।</p>
+
+<h4><span class="s">S2</span>পৃথিবীর পানি কোথায়</h4>
+<figure class="pyr"><svg viewBox="0 0 250 96" width="100%"><polygon points="0.0,0 250.0,0 240.6,22 9.4,22" fill="#4E342E"/><text x="125.0" y="15.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">সব পানি: সাগর 97% · fresh 3%</text><polygon points="9.4,24 240.6,24 231.2,46 18.8,46" fill="#6D4C41"/><text x="125.0" y="39.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">Fresh-এর: বরফ 79 · ground 20 · surface 1</text><polygon points="18.8,48 231.2,48 221.9,70 28.1,70" fill="#8D6E63"/><text x="125.0" y="63.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">Surface-এর: lake 52 · মাটি 38 · বাষ্প 8</text><polygon points="28.1,72 221.9,72 212.5,94 37.5,94" fill="#BCAAA4"/><text x="125.0" y="87.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#2b211c">আমাদের হাতে খুব অল্প</text></svg><figcaption>ফানেল: পানি কোথায় (S2)</figcaption></figure><p>মোট পানির <b>97% সাগরে</b> (লবণাক্ত), মাত্র <b>3% fresh</b>। তার বেশিরভাগ বরফ (79%) আর মাটির নিচে (20%)। নদী-লেকে খুব অল্প, তাই পানি <b>সীমিত সম্পদ</b>।</p><p class="small">সহজলভ্য surface water: lakes 52%, soil moisture 38%, বাষ্প 8%, নদী 1%, জীবদেহে 1%।</p>
+<div class="box warn"><span class="wl">ভুল</span>Slide-এ groundwater "29%"; 79 + 20 + 1 = 100, তাই <b>20%</b>।</div>
+
+<h4><span class="s">S3</span>–<span class="s">S5</span>Hydrological cycle আর aquifer</h4>
+<div class="flow cyc"><span>Evaporation<br><small>সাগর থেকে বাষ্প</small></span><i class="ar">→</i><span>Condensation<br><small>বাষ্প জমে মেঘ</small></span><i class="ar">→</i><span>Precipitation<br><small>বৃষ্টি</small></span><i class="ar">→</i><span>Runoff<br><small>নদী দিয়ে সাগরে</small></span><i class="ar">→</i><span>Infiltration<br><small>মাটিতে ঢোকে</small></span><i class="ar">→</i><span>Groundwater<br><small>আবার সাগরে</small></span></div>
+<p class="small">গাছ থেকেও বাষ্প ওঠে: <b>evapotranspiration</b>।</p>
+<table><tr><th>মাটির নিচের স্তর (S5)</th><th>মানে</th></tr>
+<tr><td><b>Unsaturated zone</b></td><td>উপরের মাটি, পানি আছে কিন্তু ভরা নয়</td></tr>
+<tr><td><b>Water table</b></td><td>পানিতে ভরা (saturated) অংশের উপরের সীমা</td></tr>
+<tr><td><b>Unconfined aquifer</b></td><td>উপর খোলা, বৃষ্টির পানি সরাসরি ঢোকে</td></tr>
+<tr><td><b>Confined aquifer</b></td><td>দুই পাথরের স্তরের মাঝে আটকা</td></tr>
+<tr><td><b>Recharge</b></td><td>বৃষ্টির পানি নিচে গিয়ে aquifer আবার ভরে; আমরা well দিয়ে তুলি</td></tr></table>
+<div class="box mn"><span class="ml">মনে রাখো</span>"<b>E</b>very <b>C</b>loud <b>P</b>ours, <b>R</b>ivers <b>I</b>nfiltrate <b>G</b>round"</div>
+
+<h4><span class="s">S6</span><span class="s">S7</span>ব্যবহার আর সংরক্ষণ</h4>
+<div class="bars"><div class="bt">পানির ব্যবহার (S6)</div><div class="br"><span class="bl">Agriculture (চাষ)</span><span class="bb"><i style="width:100.0%"></i></span><span class="bv">70%</span></div><div class="br"><span class="bl">Industry (শিল্প)</span><span class="bb"><i style="width:31.4%"></i></span><span class="bv">22%</span></div><div class="br"><span class="bl">Domestic (ঘর)</span><span class="bb"><i style="width:11.4%"></i></span><span class="bv">8%</span></div></div>
+<table><tr><th>Storage</th><th>উপকার (Helps)</th><th>সমস্যা (Concern)</th></tr>
+<tr><td><b>Groundwater</b> (aquifer)</td><td>খাওয়ার পানি (potable)</td><td>বেশি তুললে <b>depletion</b>; untreated পানি; সমাধান <b>3R</b></td></tr>
+<tr><td><b>Surface water</b> (reservoir/বাঁধ)</td><td>বিদ্যুৎ, বন্যা কমায়, সেচ, reclaimed water</td><td>জমি ডোবে, বাষ্পীভবন, বন্যপ্রাণীর ক্ষতি, মানুষ উচ্ছেদ</td></tr></table>
+
+<h4><span class="s">S8</span>–<span class="s">S11</span>Water pollution</h4>
+<p class="small">S8 = পুরো topic-এর concept map: Clean Water Act, quality, technology, category, pollutant, BOD, dead zone, eutrophication, রোগ, sewage, septic, metal, acid, oil, কঠিন বর্জ্য, পলি, thermal।</p>
+<p><b>সংজ্ঞা (S9):</b> নদী, লেক, সাগর বা groundwater-এ মানুষের কাজ ও প্রাকৃতিক কারণে এমন জিনিস মেশা, যা <b>জীবের ক্ষতি</b> করে।</p>
+<div class="box exam"><span class="xl">EXAM</span>Water pollution is the contamination of surface water or groundwater with substances from human activities and natural phenomena that negatively affect organisms.</div>
+<div class="row2"><figure class="tri"><svg viewBox="0 0 250 165" width="100%"><polygon points="125,20 28,138 222,138" fill="#F6F2EF" stroke="#6D4C41" stroke-width="1.8"/><text x="125" y="98" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1F5FA8">৩ category</text>
+<rect x="62" y="1" width="126" height="22" rx="3" fill="#4E342E"/><text x="125" y="17" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">Point</text>
+<rect x="0" y="136" width="112" height="22" rx="3" fill="#4E342E"/><text x="56" y="152" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">Non-point</text>
+<rect x="138" y="136" width="112" height="22" rx="3" fill="#4E342E"/><text x="194" y="152" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">Groundwater</text></svg><figcaption>পাইপ · খেত · মাটির নিচ</figcaption></figure><table><tr><th>কারণ (S11)</th><th>প্রভাব</th></tr><tr><td>Sewage, nutrients, wastewater, chemical ও radioactive বর্জ্য, তেল</td><td>জলজ প্রাণী মরে, food chain ভাঙে, রোগ, ecosystem ধ্বংস</td></tr></table></div>
+<table><tr><th>Category (S9–10)</th><th>মানে</th></tr>
+<tr><td><b>Point</b></td><td>নির্দিষ্ট জায়গা (পাইপ, কারখানা); আঙুল দিয়ে দেখানো যায়</td></tr>
+<tr><td><b>Non-point</b></td><td>বিশাল এলাকা (পুরো চাষের এলাকা); উৎস ঠিক বলা কঠিন</td></tr>
+<tr><td><b>Groundwater</b></td><td>অনেকদিন বেশি পানি তোলা বা দূষণে স্তর ও মান কমা</td></tr></table>
+<div class="box mn"><span class="ml">মনে রাখো</span>"<b>Point</b> = pipe you can point at; <b>non-point</b> = farm you can't"</div>
+
+<h4><span class="s">S12</span><span class="s">S13</span>Water quality</h4>
+<p>পানি কোনো কাজের জন্য <b>কতটা উপযুক্ত</b> (UNEP/WHO, 1996)।</p>
+<div class="row2"><figure class="tri"><svg viewBox="0 0 250 165" width="100%"><polygon points="125,20 28,138 222,138" fill="#F6F2EF" stroke="#6D4C41" stroke-width="1.8"/><text x="125" y="91" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1F5FA8">Water</text><text x="125" y="105" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1F5FA8">quality</text>
+<rect x="62" y="1" width="126" height="22" rx="3" fill="#4E342E"/><text x="125" y="17" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">Physical</text>
+<rect x="0" y="136" width="112" height="22" rx="3" fill="#4E342E"/><text x="56" y="152" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">Chemical</text>
+<rect x="138" y="136" width="112" height="22" rx="3" fill="#4E342E"/><text x="194" y="152" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">Biological</text></svg><figcaption>রং-গন্ধ · ion · জীবাণু</figcaption></figure><ul><li><b>Physical:</b> রং, গন্ধ, ঘোলাভাব (turbidity), স্বাদ, তাপমাত্রা, conductivity</li><li><b>Chemical:</b> carbonate, sulphate, chloride, fluoride, nitrate, metal ion</li><li><b>Biological:</b> algae, fungi, virus, protozoa, bacteria</li><li><b>S13:</b> 20 °C-এ <b>DO 4 ppm-এর নিচে</b> হলে খুব কম মাছ বাঁচে</li></ul></div>
+
+<h4><span class="s">S14</span><span class="s">S15</span>Pollutant-এর ধরন আর wastewater</h4>
+<div class="row2"><div><p><b>৪ ধরন (S14):</b> ① <b>S</b>ewage (বাসা ও শহরের বর্জ্য) ② <b>I</b>ndustrial ③ <b>A</b>gricultural ④ <b>R</b>adioactive ও thermal। রূপ: human wastewater, chemical, non-chemical।</p></div>
+<div><p><b>Wastewater নিয়ে ৩ চিন্তা (S15):</b></p><ol><li><b>O₂-demanding</b> বর্জ্য (E. coli) পানির অক্সিজেন খায়</li><li><b>Nutrient</b> পানি অতি উর্বর করে → eutrophication</li><li><b>রোগজীবাণু</b> ছড়ায়</li></ol></div></div>
+<div class="box mn"><span class="ml">মনে রাখো</span>ধরন "<b>S-I-A-R</b>"</div>
+
+<h4><span class="s">S16</span>–<span class="s">S19</span>BOD, eutrophication, dead zone</h4>
+<p><b>BOD</b> (Biochemical Oxygen Demand) = নির্দিষ্ট তাপমাত্রায় নির্দিষ্ট সময়ে পানি কতটা অক্সিজেন খরচ করে। <b>BOD কম = পরিষ্কার, বেশি = দূষিত</b>। জীবাণু পচাতে গিয়ে অক্সিজেন শেষ করে, অন্য জীব পায় না।</p>
+<p><b>Eutrophication</b> = পানিতে nutrient (N, P), যেমন সার, বেশি → <b>algal bloom</b>। <b>Cultural eutrophication</b> = একই জিনিস, মানুষের কারণে।</p>
+<div class="flow h"><span>সার, sewage<br><small>N, P বাড়ে</small></span><i class="ar">→</i><span>Algal bloom</span><i class="ar">→</i><span>Algae মরে</span><i class="ar">→</i><span>জীবাণু পচায়<br><small>BOD বাড়ে</small></span><i class="ar">→</i><span>DEAD ZONE<br><small>O₂ প্রায় শূন্য</small></span></div>
+<div class="box mn"><span class="ml">মনে রাখো</span>"<b>N</b>utrients → <b>A</b>lgae → <b>D</b>ecay → <b>BOD</b> up → <b>D</b>ead zone"</div>
+
+<h4><span class="s">S20</span><span class="s">S21</span>রোগ আর chemical pollutant</h4>
+<p><b>Wastewater থেকে রোগ:</b> cholera, typhoid, stomach flu, diarrhoea, hepatitis। পৃথিবীর <b>ছয় ভাগের এক ভাগ</b> মানুষ যথেষ্ট খাওয়ার পানি পায় না; নিরাপদ পানি ও পরিচ্ছন্নতায় diarrhoea-malaria মৃত্যুর <b>অর্ধেক</b> ঠেকানো যেত। <b>S21 ছবি:</b> chemical = Pb, As, Hg-এর মতো ধাতু; non-chemical = যেমন plastic খেয়ে মরা পাখি।</p>
+
+<h4><span class="s">S22</span>–<span class="s">S25</span>পানি শোধনের technology</h4>
+<table><tr><th>Process</th><th>ধাপ</th></tr>
+<tr><td><b>Potable reuse</b></td><td>Wastewater → primary → secondary → <b>UF → RO → UV</b> → খাওয়ার পানি</td></tr>
+<tr><td><b>Desalination</b></td><td>সাগরের পানি → primary → UF → RO → post-treatment → খাওয়ার পানি</td></tr></table>
+<p><b>Sewage treatment plant-এর ৮ ধাপ:</b></p>
+<div class="steps"><div><b>1</b>পাইপে বর্জ্য আসে</div><div><b>2</b>Screen ময়লা আটকায়</div><div><b>3</b>Sludge তলায় জমে (primary)</div><div><b>4</b>Bacteria জৈব পদার্থ ভাঙে (secondary)</div><div><b>5</b>Sludge ঘন করা হয়</div><div><b>6</b>Sludge landfill, পোড়ানো বা সার</div><div><b>7</b>Chemical বা UV জীবাণু মারে</div><div><b>8</b>পরিষ্কার পানি নদীতে</div></div>
+<div class="row2"><div class="septic"><div>SCUM <small>উপরে ভাসে</small></div><div>SEPTAGE <small>মাঝে পানি</small></div><div>SLUDGE <small>তলায় জমে</small></div></div><p><b>Septic system</b> (বাড়ির): tank থেকে পানি পাইপে <b>leach field</b>-এ মাটিতে ছড়ায়। বিদ্যুৎ লাগে না; প্রতি <b>5–10 বছরে</b> পাম্প করে খালি করতে হয়।</p></div>
+<div class="box mn"><span class="ml">মনে রাখো</span>Reuse "<b>U-R-U</b>" = UF, RO, UV। Septic "<b>S-S-S</b>" = Scum, Septage, Sludge (উপর থেকে নিচে)।</div>
+
+<h4><span class="s">S26</span><span class="s">S27</span>Conservation (পানি সাশ্রয়)</h4>
+<div class="chips"><span>Groundwater recharge (প্রাকৃতিক, saturated flow)</span><span>Subsidy ও incentive</span><span>পানি বাঁচানোর device</span><span>ভালো সেচ</span><span>Potable water supply</span><span>Desalination</span></div>
+
+<!-- ===================== OZONE ===================== -->
+<div class="topic">E · Ozone Layer Depletion <small>Ozone-Layer-Depletion.pdf · 20 slides</small></div>
+<p class="mini"><span class="s">S1</span> শিরোনাম: "Ozone: a toxic saviour of life" — ozone একই সাথে বিষ আর রক্ষাকর্তা।</p>
+
+<h4><span class="s">S2</span><span class="s">S3</span>Ozone কী, কোথায় তৈরি</h4>
+<p><b>Ozone (O₃)</b> = <b>হালকা নীল</b> gas, <b>ঝাঁঝালো গন্ধ</b>, অক্সিজেনের <b>trioxygen allotrope</b>; O₂-র চেয়ে অনেক <b>কম স্থিতিশীল</b>। নিচের বায়ুমণ্ডলে ভেঙে O₂ হয়ে যায়। (বাতাসে অক্সিজেন 21%।)</p>
+<p><b>তৈরি (S3):</b> সবচেয়ে বেশি হয় <b>গ্রীষ্মমণ্ডলের stratosphere</b>-এ, সূর্যের <b>UV</b>-র উপস্থিতিতে, ধাপে ধাপে:</p>
+<div class="flow h"><span>O₂ + UV → O + O</span><i class="ar">→</i><span>O + O₂ → O₃</span><i class="ar">→</i><span>মোট: 3O₂ → 2O₃</span></div>
+
+<h4><span class="s">S4</span><span class="s">S5</span>ভালো ozone বনাম খারাপ ozone</h4>
+<table><tr><th></th><th>Stratospheric (উপরে, ভালো) S4</th><th>Tropospheric (মাটির কাছে, খারাপ) S5</th></tr>
+<tr><td>কাজ</td><td><b>UVB ঢোকা নিয়ন্ত্রণ</b> করে, ঢালের মতো</td><td>দূষক, শক্তিশালী oxidiser</td></tr>
+<tr><td>কাকে রক্ষা / ক্ষতি</td><td><b>মানুষ, উদ্ভিদ-প্রাণী, সামুদ্রিক জীব</b> (phytoplankton, জলজ food web), <b>biogeochemical cycle</b> (CO₂, CO, COS-এর চক্র), <b>materials</b> (জিনিসপত্রের মান ও আয়ু)</td><td>গভীর শ্বাসে ব্যথা; শ্বাসনালীতে প্রদাহ; সংক্রমণ সহজ; asthma, emphysema, chronic bronchitis বাড়ে; asthma attack বেশি; শ্বাসনালীর পেশি সংকুচিত → wheezing ও শ্বাসকষ্ট</td></tr></table>
+<div class="box mn"><span class="ml">মনে রাখো</span>"<b>Good up high, bad nearby</b>"। ঢাল রক্ষা করে "<b>H-P-M-B-M</b>" = Humans, Plants, Marine life, Biogeochemical cycles, Materials।</div>
+
+<h4><span class="s">S6</span>–<span class="s">S8</span>কে ozone ধ্বংস করে</h4>
+<p>মানুষ পরিবেশের চেয়ে আরামকে বেশি গুরুত্ব দিয়েছে। Refrigerator, AC, aerosol, শিল্পের ধোঁয়া, গাড়ির ইঞ্জিন থেকে <b>CFC ও HCFC</b> বেরোয়; এরা <b>chlorine আর bromine free radical</b> তৈরি করে, যা <b>O₃-কে ভেঙে O₂</b> বানায়।</p>
+<div class="bars"><div class="bt">ODS-এর উৎস (S6)</div><div class="br"><span class="bl">Solvent cleaning</span><span class="bb"><i style="width:100.0%"></i></span><span class="bv">36.1%</span></div><div class="br"><span class="bl">Refrigeration ও AC</span><span class="bb"><i style="width:82.0%"></i></span><span class="bv">29.6%</span></div><div class="br"><span class="bl">Foam</span><span class="bb"><i style="width:39.6%"></i></span><span class="bv">14.3%</span></div><div class="br"><span class="bl">Halons</span><span class="bb"><i style="width:33.2%"></i></span><span class="bv">12%</span></div><div class="br"><span class="bl">Aerosol</span><span class="bb"><i style="width:13.9%"></i></span><span class="bv">5%</span></div></div>
+<p><b>ODS</b> (ozone-depleting substances) = <b>CFC, HCFC, halon</b>; আসে refrigerant, AC, অগ্নিনির্বাপক, aerosol propellant, solvent, foam-blowing agent থেকে (S8)।</p>
+<p><b>S7:</b> <b>Dobson Unit (DU)</b> = মাটি থেকে আকাশ পর্যন্ত বাতাসের স্তম্ভে ozone কতটা পুরু। <b>Ozone hole</b> = যেখানে ozone <b>220 DU-এর নিচে</b>। 1979–80 থেকে 1990-এর দশক পর্যন্ত কমে প্রায় <b>100 DU</b>-তে নামে, কয়েক দশক ওখানেই থাকে। গ্রাফে 1980–2010-এর দক্ষিণ গোলার্ধের hole-এর আকার।</p>
+<div class="box mn"><span class="ml">মনে রাখো</span>উৎস "<b>S</b>ome <b>R</b>ich <b>F</b>amilies <b>H</b>ide <b>A</b>erosols" = Solvent 36.1, Refrigeration 29.6, Foam 14.3, Halons 12, Aerosol 5।</div>
+
+<h4><span class="s">S9</span><span class="s">S10</span>কীভাবে ধ্বংস হয় (৩টা cycle)</h4>
+<div class="flow h"><span>CFC stratosphere-এ যায়</span><i class="ar">→</i><span>UV ভেঙে দেয় <small>(photo-dissociation)</small></span><i class="ar">→</i><span>মুক্ত Cl, O₃ ভাঙে</span><i class="ar">→</i><span>Cl ফেরত আসে <small>(catalyst)</small>, হাজারবার</span></div>
+<table><tr><th>Cycle</th><th>বিক্রিয়া</th><th>Net</th></tr>
+<tr><td>1</td><td>Cl + O₃ → ClO + O₂<br>ClO + O → Cl + O₂</td><td>O + O₃ → 2O₂</td></tr>
+<tr><td>2</td><td>ClO + ClO → (ClO)₂<br>(ClO)₂ + আলো → ClOO + Cl<br>ClOO → Cl + O₂</td><td>2O₃ → 3O₂</td></tr>
+<tr><td>3</td><td>ClO + BrO → Cl + Br + O₂<br>Cl ও Br দুটোই আবার O₃ ভাঙে</td><td>2O₃ → 3O₂</td></tr></table>
+<p class="small">Chlorine-এর source gas-এ শুধু carbon, chlorine, fluorine থাকলে তাকে <b>CFC</b> বলে (S9)।</p>
+
+<h4><span class="s">S11</span>–<span class="s">S13</span>Ozone hole-এর ছবি আর ফল</h4>
+<p>S11–12: Antarctica-র উপর ozone-এর রঙিন ছবি <b>1979 → 1987 → 2006 → 2013 → নভেম্বর 2022</b>; <b>বেগুনি-নীল = সবচেয়ে কম ozone</b>, হলুদ-লাল = বেশি। S13: hole দিয়ে <b>UVB</b> মাটিতে পৌঁছায়। মাটির কাছের ozone <b>2019 সালে প্রায় 365,000 মৃত্যু</b> ঘটিয়েছে (শিশু ও asthma রোগী); গাছের photosynthesis কমিয়ে ফসল কমায়; troposphere-এর উপরে এটা শক্তিশালী greenhouse gas।</p>
+
+<h4><span class="s">S14</span>Ozone ভারসাম্য নষ্ট হলে বিপদ</h4>
+<div class="row2"><figure class="tri"><svg viewBox="0 0 250 165" width="100%"><polygon points="125,20 28,138 222,138" fill="#F6F2EF" stroke="#6D4C41" stroke-width="1.8"/><text x="125" y="98" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1F5FA8">বেশি UVB</text>
+<rect x="62" y="1" width="126" height="22" rx="3" fill="#4E342E"/><text x="125" y="17" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">মানুষ</text>
+<rect x="0" y="136" width="112" height="22" rx="3" fill="#4E342E"/><text x="56" y="152" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">প্রাণী</text>
+<rect x="138" y="136" width="112" height="22" rx="3" fill="#4E342E"/><text x="194" y="152" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">উদ্ভিদ</text></svg><figcaption>ozone কমলে কার ক্ষতি</figcaption></figure><ul><li><b>মানুষ:</b> ভালো দিক vitamin D বাড়ে; খারাপ দিক sunburn, skin cancer, cataract। <b>Basal ও squamous cell carcinoma</b>: DNA-তে dimer তৈরি হয়ে কপির ভুল। <b>Melanoma</b>: পুরুষে <b>19%</b>, নারীতে <b>16%</b> বেশি। Cortical cataract। মাটির ozone asthma রোগীর জন্য প্রাণঘাতী হতে পারে।</li><li><b>প্রাণী:</b> Gulf of California-র তিমির চামড়ায় রোদে পোড়া ক্ষত; সামুদ্রিক লার্ভার ক্ষতি।</li><li><b>উদ্ভিদ:</b> বৃদ্ধি ব্যাহত; phytoplankton কমে; ফসল কম।</li></ul></div>
+<div class="box warn"><span class="wl">ভুল</span>Slide-এ "pyridine"; আসলে DNA-র <b>pyrimidine</b> অণু dimer বানায়।</div>
+
+<h4><span class="s">S15</span>Ozone রক্ষায় আমরা যা করব</h4>
+<div class="chips"><span>CFC বা ODS আছে এমন জিনিস বাদ</span><span>গাড়ি কম, হাঁটা-সাইকেল</span><span>রাসায়নিক cleaner-এর বদলে vinegar বা bicarbonate</span><span>স্থানীয় পণ্য কেনো (পরিবহনের N₂O কমে)</span><span>AC ঠিক রাখো (নষ্ট হলে CFC বেরোয়)</span></div>
+
+<h4><span class="s">S16</span>Corona lockdown-এর শিক্ষা</h4>
+<p>NASA (June 2021): lockdown-এ <b>NOₓ</b> (যা মাটির ozone বানায়) বিশ্বজুড়ে <b>15%</b> কমে, কোথাও <b>50%</b> পর্যন্ত। ফলে June 2020-এর মধ্যে ozone এমন মাত্রায় নামে, যা নিয়ম-কানুন দিয়ে আনতে অন্তত <b>15 বছর</b> লাগত বলে ভাবা হয়েছিল।</p>
+
+<h4><span class="s">S17</span>–<span class="s">S20</span>আন্তর্জাতিক চুক্তি আর নির্গমন</h4>
+<div class="tl"><div><b>1985</b>Vienna Convention</div><div><b>1987</b>Montreal Protocol</div><div><b>1990</b>London</div><div><b>1992</b>Copenhagen</div><div><b>1997</b>Montreal amend.</div><div><b>1999</b>Beijing</div><div><b>2016</b>Kigali</div></div>
+<p><b>S18:</b> ODS নির্গমন মাপা হয় <b>CFC-11 equivalent</b> টনে (সব ODS-কে এক মাপে আনা)। 1960 থেকে 1980-এর দশকে <b>৩ গুণ</b> বাড়ে, তারপর চূড়া, তারপর কমে; <b>2010-এ আবার 1960-এর মাত্রায়</b>, কঠোর আন্তর্জাতিক চুক্তির ফলে। S19 reference, S20 thank you।</p>
+<div class="box mn"><span class="ml">মনে রাখো</span>চুক্তি "<b>V</b>ery <b>M</b>any <b>L</b>eaders <b>C</b>ame <b>M</b>eeting <b>B</b>y <b>K</b>igali" = Vienna, Montreal, London, Copenhagen, Montreal, Beijing, Kigali।</div>
+
+<h4>এক নজরে: সব mnemonic আর সংখ্যা</h4>
+<table class="recap"><tr><th>Topic</th><th>মনে রাখো</th></tr>
+<tr><td>Climate</td><td>৭ theory "A Hot Bird Can't Outfly Planet Sun" · sector 30-16-12-11 · CO₂ 314 → 418 ppm · Kyoto 1990 → 1997 → 2005 · cause = climate change, result = global warming</td></tr>
+<tr><td>Air</td><td>৫ pollutant "Cars Spread Nasty Particles Outside" · AQI 0–500, 300+ বিপদ · filter I-I-D-E-C-G-P · Pt, Pd, Rh "Please Pass Rice"</td></tr>
+<tr><td>Acid</td><td>pH &lt; 5.6 · S-S, N-N, C-C · T-W-B-H · liming, Norway ও Sweden</td></tr>
+<tr><td>Water</td><td>97 সাগর, 3 fresh · 70-22-8 · S-I-A-R · Nutrients → Algae → Decay → BOD → Dead zone · DO &lt; 4 ppm · U-R-U · S-S-S</td></tr>
+<tr><td>Ozone</td><td>220 DU-এর নিচে hole · "Good up high, bad nearby" · Solvent 36.1 · 365,000 মৃত্যু (2019) · melanoma 19 ও 16 · Vienna 1985, Montreal 1987, Kigali 2016</td></tr></table>
+
+<h4>পরীক্ষায় সবচেয়ে বেশি আসতে পারে (★★★)</h4>
+<ol class="qs">
+<li>Greenhouse gas কী, কীভাবে তাপ আটকায়; ৫ ধাপ ও diagram <span class="where">A · S7–8</span></li>
+<li>Weather বনাম climate; climate change বনাম global warming <span class="where">A · S3–5</span></li>
+<li>Global warming-এর anthropogenic কারণ, sector-এর % সহ <span class="where">A · S9, S19</span></li>
+<li>Climate change-এর প্রভাব: পরিবেশ ও ৫ উপাদান <span class="where">A · S24–25</span></li>
+<li>Air pollution-এর সংজ্ঞা, উৎস আর ৫ প্রধান pollutant <span class="where">B · S4–12</span></li>
+<li>Acid rain কী, তৈরি হওয়া ও ৩ সমীকরণ, diagram <span class="where">C · S4–9</span></li>
+<li>Acid rain-এর প্রভাব আর liming <span class="where">C · S14–16</span></li>
+<li>Water pollution; point, non-point, groundwater <span class="where">D · S9–10</span></li>
+<li>BOD, eutrophication, dead zone <span class="where">D · S16–19</span></li>
+<li>Water pollutant-এর ধরন, কারণ আর প্রভাব <span class="where">D · S11, S14</span></li>
+<li>Ozone কী, কীভাবে তৈরি, কেন জরুরি <span class="where">E · S2–4</span></li>
+<li>CFC দিয়ে ozone ক্ষয়, সমীকরণসহ <span class="where">E · S8–10</span></li>
+<li>Ozone hole (220 DU-এর নিচে) আর মানুষ, প্রাণী, উদ্ভিদে প্রভাব <span class="where">E · S7, S11–14</span></li>
+</ol>
+</div></body></html>
