@@ -5,6 +5,57 @@ you Silicon-Valley-ready, into a strong grad program, or research-capable.
 This is what to add on top, roughly in the order it starts paying off.
 Not a checklist to rush — spread over the full 4 years.
 
+## 0. What the SWE catalogue covers vs. misses
+
+Checked against the course titles of all 8 semesters in the
+[SWE Academic Catalogue](../syllabus/) (Course Structure, pp. 21–27).
+Only titles were compared, not the detailed course descriptions, so some
+topics may appear inside a course.
+
+**Strong already:** the software engineering process is well covered —
+SRS (Sem 4), Design Patterns and Software Security (Sem 5), Software
+Design & Architecture and Testing & QA (Sem 6), Software Metrics (Sem 7),
+Project Management, V&V and Maintenance (Sem 8). The CS core is there too:
+Data Structures and DBMS (Sem 3), Algorithms and Networking (Sem 4),
+Operating Systems (Sem 5), AI (Sem 6).
+
+### No course at all
+
+| Topic | Why industry needs it |
+|---|---|
+| Git and collaboration (branching, PRs, code review) | Used from day one of any job |
+| DevOps / CI-CD (GitHub Actions, automated deploys) | Shipping code, not just writing it |
+| Containers (Docker, Kubernetes) | How almost all servers run today |
+| System design (caching, load balancing, queues, scaling) | A core big-tech interview round |
+| Distributed systems / microservices | Foundation of modern backends (the CSE catalogue has it; SWE dropped it) |
+| Generative AI / LLMs (building on AI APIs, AI-assisted coding) | The biggest shift in the field; not in the catalogue at all |
+| Observability / SRE (monitoring, logging, incidents) | Running production systems |
+| Linux / shell | No dedicated course |
+
+### Elective only — you can graduate without it
+
+| Topic | Where |
+|---|---|
+| Web development (frontend + backend) | Sem 6 Elective 6-I (Web & Mobile App Dev), Sem 5 Elective 5-I (Server Programming) |
+| Cloud computing | Sem 5 Elective 5-II (open) |
+| Machine learning | Sem 5 Elective 5-II (open); the Sem 6 AI core course is classic AI |
+| UI/UX | Sem 8 Elective 8-I |
+| Concurrency / parallel programming, Big Data, NLP | Sem 8 Elective 8-II (open) |
+
+Web development is the biggest risk here: it is possible to finish the
+degree without ever building a web app.
+
+### Present, but late
+
+- **Agile/Scrum** sits in Software Project Management (Sem 8), but team
+  projects start with Software Project Lab I in Sem 3.
+- **Data Structures** arrives in Sem 3; interview-style DSA practice
+  should start in Year 1.
+
+In short: the curriculum teaches how to *design and test* software, not
+how to *build, deploy and scale* it or how to work with AI. The sections
+below fill that gap.
+
 ## 1. Data Structures & Algorithms (start now, never stop)
 
 The single highest-leverage thing for both industry interviews and CS
@@ -23,17 +74,22 @@ maturity. Your "Structured Programming I" course barely scratches this.
   Programming Interviews* or *Cracking the Coding Interview* for
   interview-style practice.
 
-## 2. CS Fundamentals your curriculum under-covers
+## 2. CS Fundamentals — get ahead of the courses
 
-- **Operating Systems**: processes/threads, scheduling, memory
-  management, concurrency, file systems. (Book: *Operating Systems:
-  Three Easy Pieces* — free online.)
-- **Computer Networks**: TCP/IP, HTTP, DNS, how the web actually works.
-- **Databases**: relational modeling, SQL (seriously, beyond "SELECT *"),
-  indexing, transactions; then one NoSQL store (MongoDB or Redis) to see
-  the trade-offs.
-- **Discrete Math & Linear Algebra**: needed for algorithms, ML, and any
-  grad-level CS theory course — go beyond what Math 4141 alone gives you.
+These all have a core course (see §0), but self-study before and
+alongside it pays off.
+
+- **Operating Systems** (course in Sem 5): processes/threads, scheduling,
+  memory management, concurrency, file systems. (Book: *Operating
+  Systems: Three Easy Pieces* — free online.)
+- **Computer Networks** (Data Communication and Networking, Sem 4):
+  TCP/IP, HTTP, DNS, how the web actually works.
+- **Databases** (DBMS Sem 3, DBMS II Sem 4): relational modeling, SQL
+  (seriously, beyond "SELECT *"), indexing, transactions; then one NoSQL
+  store (MongoDB or Redis) to see the trade-offs.
+- **Discrete Math & Linear Algebra** (Sem 2 and Sem 3): needed for
+  algorithms, ML, and any grad-level CS theory course — go beyond what
+  Math 4141 alone gives you.
 
 ## 3. Software Engineering practice (the part courses never teach)
 
@@ -114,6 +170,9 @@ maturity. Your "Structured Programming I" course barely scratches this.
 - Math prerequisites from #2/#7 above are not optional here — linear
   algebra and probability are the actual foundation of ML, not DSA.
 - Andrew Ng's ML/DL courses (Coursera) are a well-trodden, solid start.
+- Generative AI is not in the catalogue at all (§0): build at least one
+  project on an LLM API, and learn to use AI coding assistants well —
+  both are now expected in industry.
 - Pick a concrete sub-area to go deep in eventually (CV, NLP, RL, etc.)
   rather than staying generalist forever — depth is what research and
   specialized roles reward.
@@ -158,8 +217,7 @@ feels.
 - **DSA (§1)**: trees deeper, graphs (BFS/DFS), basic recursion-heavy
   problems. If you joined a CP group, start rated contests.
 - **CS fundamentals (§2)**: start Operating Systems self-study (processes,
-  threads, scheduling) — it isn't deep in the core curriculum until later,
-  if at all.
+  threads, scheduling) — the core course only comes in Sem 5.
 - **Databases (§2)**: learn real SQL — schema design, joins, indexes —
   not just SELECT/INSERT.
 
