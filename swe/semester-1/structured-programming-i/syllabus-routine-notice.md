@@ -21,3 +21,32 @@ Full semester routine: [../class-routine.md](../class-routine.md)
 
 ## Notices
 - Google Classroom code: `li76yqk7`
+
+## Exam Suggestion
+
+### Mid Semester (CSE 4107)
+Source: class suggestion message for the Mid, added here 2026-12-23.
+
+**Format:** exactly 4 questions, 90 marks in total.
+
+| Question | Marks | Note |
+|---|---|---|
+| Q1, Q2 | 25 each | one more sub-question than Q3 and Q4 |
+| Q3, Q4 | 20 each | |
+
+**Syllabus:** up to Basic Data Types. Arrays are not included. Nothing comes
+from the Introduction chapter, so it can be skipped.
+
+**Writing code:** use a pencil, so a line can be corrected without
+overwriting or rewriting it.
+
+**Important topics** (not limited to these):
+1. Identifiers
+2. Operator precedence and associativity
+3. Short-circuit behavior of logical operators
+4. Behavior of `scanf` and `printf` for different input scenarios
+5. Pattern printing using loops
+6. Cascaded and nested if-else statements
+7. Output tracing for code mixing loops and if-else
+8. Code debugging
+9. Implicit and explicit type conversions
