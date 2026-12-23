@@ -51,5 +51,5 @@ overwriting or rewriting it.
 8. Code debugging
 9. Implicit and explicit type conversions
 
-**Practice set:** `notes/Mid-Super-Suggestion.pdf` (47 questions with solutions and
+**Practice set:** `notes/Mid-Super-Suggestion.pdf` (55 questions with solutions and
 sources). Past SWE mids reuse many exercises from K. N. King, Chapters 3 to 7.
