@@ -9,7 +9,7 @@ int main(void)
     printf("Enter integers (0 to terminate): ");
     scanf("%d", &num);
     while (num != 0) {
-        sum += num;
+        sum = sum + num;
         scanf("%d", &num);
     }
     printf("The sum is: %d\n", sum);

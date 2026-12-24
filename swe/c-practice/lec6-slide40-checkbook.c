@@ -17,11 +17,11 @@ int main(void)
         } else if (command == 1) {
             printf("Enter amount of credit: ");
             scanf("%f", &amount);
-            balance += amount;
+            balance = balance + amount;
         } else if (command == 2) {
             printf("Enter amount of debit: ");
             scanf("%f", &amount);
-            balance -= amount;
+            balance = balance - amount;
         } else if (command == 3) {
             printf("Current balance: $%.2f\n", balance);
         } else if (command == 4) {

@@ -9,7 +9,7 @@ int main(void) {
         if (coin == 0) {
             break;
         } else if (coin == 1 || coin == 2 || coin == 5 || coin == 10) {
-            total += coin;
+            total = total + coin;
             if (total >= 20)
                 continue;
         } else {
