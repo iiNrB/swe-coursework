@@ -9,7 +9,7 @@ int main(void)
 
     count = 0;
     do {
-        n /= 10;
+        n = n / 10;
         count++;
     } while (n != 0);
 
