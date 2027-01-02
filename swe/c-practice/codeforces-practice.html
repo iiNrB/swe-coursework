@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE 4108 Codeforces Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Spectral:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm study notebook, a reference to keep open while solving.
+   IDEA: a printed problem sheet from a lab manual, one problem per leaf.
+   PICTURE: the lab-by-lab index board at the top: every problem as a tile.
+   COLOUR and TYPE: white paper, ink, ultramarine accent; Spectral titles, Hind Siliguri for Bangla, JetBrains Mono for code.
+   LAYOUT: one reading column up to 900px, code blocks full column width, sticky lab links on wide screens. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d0e18);--paper:light-dark(#f6f6f8,#151726);--ink:light-dark(#14110f,#ecebf2);
+--mute:light-dark(#5b5a63,#a3a2b3);--line:light-dark(#e3e3e8,#272a40);--acc:light-dark(#1d2bd8,#8f99ff);
+--accbg:light-dark(#eceefe,#1c2048);--code:light-dark(#f3f4f8,#10121f);--ok:light-dark(#11713f,#6bd49a);--okbg:light-dark(#e6f5ec,#13291f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+h1{font:600 clamp(32px,5vw,46px)/1.08 Spectral,Georgia,serif;margin:0 0 10px;text-wrap:balance}
+h2{font:600 30px/1.1 Spectral,Georgia,serif;margin:0 0 4px}
+h3{font:600 24px/1.15 Spectral,Georgia,serif;margin:0}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 26px}
+code,pre{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+code{font-size:.88em;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}
+.col h4{margin:0 0 8px;font:600 14px/1.2 Spectral,serif;color:var(--mute)}
+.tile{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:7px 9px;margin-bottom:7px;font-size:14px;line-height:1.3}
+.tile b{display:block;font:600 13px "JetBrains Mono",monospace;color:var(--acc)}
+.tile:hover,.tile:focus-visible{border-color:var(--acc);outline:none}
+.tile.done{background:var(--okbg);border-color:var(--ok)}.tile.done b{color:var(--ok)}.tile.done b::after{content:" ✓"}
+.prog{margin:16px 0 0;font-size:16px}.prog strong{color:var(--ok);font-size:20px}
+.order{margin:18px 0 0;font-size:15px;color:var(--mute)}
+.order strong{color:var(--ink)}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav.scroll a{flex:none;text-decoration:none;color:var(--acc);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px}
+html{scroll-padding-top:72px}
+.lab{margin-top:44px}
+.lab>p{color:var(--mute);margin:0 0 18px}
+.prob{border-top:1px solid var(--line);padding:26px 0 8px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.pid{font:600 15px "JetBrains Mono",monospace;color:var(--acc)}
+.tag{font-size:13px;border-radius:999px;padding:1px 10px;background:var(--accbg);color:var(--acc)}
+.tag.ok{background:var(--okbg);color:var(--ok)}
+.meta{font-size:14px;color:var(--mute);margin:4px 0 12px}
+.meta a{color:var(--acc)}
+.q{margin:0 0 10px}
+.io{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-size:15px}
+.io span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.io code{background:none;padding:0}
+.codebox{position:relative;margin:0 0 12px}
+pre{margin:0;overflow-x:auto;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.5;tab-size:4}
+.copy{position:absolute;top:8px;right:8px;min-height:36px;min-width:64px;font:600 13px "Hind Siliguri",sans-serif;background:var(--bg);color:var(--acc);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--acc)}
+.notes{margin:0 0 10px;padding-left:20px}
+.notes li{margin-bottom:4px}
+.warn{background:var(--paper);border-left:3px solid var(--acc);padding:8px 12px;border-radius:0 8px 8px 0;font-size:15px}
+details{margin:6px 0 14px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:32px}
+details .codebox{margin-top:8px}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:720px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){body{font-size:16px}pre{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.tile{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>CSE 4108 Lab: Codeforces practice</h1>
+<p class="lede">Lab 01–06-এর task-এর মতো Codeforces problem: নাম, code, ছোট করে প্রশ্ন আর পরীক্ষা করা সমাধান। সব code gcc দিয়ে compile করে sample input দিয়ে চালানো হয়েছে। নিচে আরও ২৭টা extra problem আছে, যেগুলো শুধু slide-এ যা পড়ানো হয়েছে (if-else, switch, loop) দিয়েই হয়: কোনো array, string বা function লাগে না।</p>
+<div class="board" id="board" aria-label="Problem index"></div>
+<p class="prog" id="progress"></p>
+<p class="order"><strong>কোনটা আগে করবে:</strong> loop ছাড়া হয় এমন সহজগুলো: 535A → 479A → 1154A। তারপর loop লাগে এমনগুলো: 791A → 579A → 155A। Extra-গুলো করো এই ক্রমে: Extra ১ → Extra ৩ → Extra ২ → Extra ৪।</p>
+</div></header>
+<nav class="scroll" id="nav" aria-label="Labs"></nav>
+<main class="band" style="padding-top:8px"><div class="wrap" id="main"></div>
+<div class="wrap"><p class="warn" style="margin-top:40px">যে Lab task-গুলোর মতো Codeforces-এ কিছু নেই (Inventory, Know your ID, Swapperoo, Currency Converter), সেগুলো এখানে রাখা হয়নি।</p></div>
+</main>
+<footer class="band"><div class="wrap">CSE 4108 Structured Programming I Lab · IUT</div></footer>
+<script>
+{
+const LABS=[
+{id:"lab-01",name:"Lab 01",topic:"C Fundamentals"},
+{id:"lab-02",name:"Lab 02",topic:"Formatted I/O"},
+{id:"lab-03",name:"Lab 03",topic:"Expressions"},
+{id:"lab-04",name:"Lab 04",topic:"Selection Statements"},
+{id:"lab-05",name:"Lab 05",topic:"Loops"},
+{id:"lab-06",name:"Lab 06",topic:"Arrays: Lab task আর Lecture 8 slide"},
+{id:"extra-1",name:"Extra ১",topic:"শুধু if-else, কোনো loop লাগে না"},
+{id:"extra-2",name:"Extra ২",topic:"একটা loop দিয়ে সংখ্যা একটা একটা করে পড়া"},
+{id:"extra-3",name:"Extra ৩",topic:"t টা test case: while loop + if-else"},
+{id:"extra-4",name:"Extra ৪",topic:"Pattern: nested loop"}];
+
+const P=[
+{lab:"lab-01",id:"479A",name:"Expression",url:"https://codeforces.com/problemset/problem/479/A",task:"Polynomial / Horner's Rule",done:true,
+q:"তিনটা সংখ্যা a, b, c (1–10) দেওয়া আছে, ক্রম বদলানো যাবে না। মাঝে `+` বা `*` আর দরকার হলে bracket বসিয়ে সবচেয়ে বড় কত মান পাওয়া যায়?",
+inp:"2 10 3",out:"60",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int a,b,c,max,x;
+scanf("%d %d %d",&a,&b,&c);
+max=a+b+c;
+x=a*b*c;     if(x>max) max=x;
+x=(a+b)*c;   if(x>max) max=x;
+x=a*(b+c);   if(x>max) max=x;
+x=a+b*c;     if(x>max) max=x;
+x=a*b+c;     if(x>max) max=x;
+printf("%d\n",max);
+    return 0;
+}`,
+notes:["সম্ভাব্য ৬ রকম expression-ই হিসাব করে সবচেয়ে বড়টা রাখা হয়েছে।"]},
+
+{lab:"lab-01",id:"791A",name:"Bear and Big Brother",url:"https://codeforces.com/problemset/problem/791/A",task:"Mountain Climbing, Counting Geese",done:true,
+q:"Limak-এর ওজন a, Bob-এর ওজন b (a ≤ b)। প্রতি বছর Limak-এর ওজন ৩ গুণ হয়, Bob-এর ২ গুণ। কত বছর পর Limak Bob-এর চেয়ে বেশি ভারী হবে?",
+inp:"4 7",out:"2",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int a,b,year=0;
+scanf("%d %d",&a,&b);
+while(a<=b)
+{
+    a=a*3;
+    b=b*2;
+    year=year+1;
+}
+printf("%d\n",year);
+    return 0;
+}`,notes:[]},
+
+{lab:"lab-02",id:"1950C",name:"Clock Conversion",url:"https://codeforces.com/problemset/problem/1950/C",task:"It's a Date, Welcome Aboard",done:true,
+q:"t টা 24-hour সময় (`hh:mm`) দেওয়া আছে। প্রতিটাকে 12-hour format-এ (AM/PM) লেখো।",
+inp:"2 / 09:41 / 18:06",out:"09:41 AM / 06:06 PM",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int t,H,M;
+scanf("%d",&t);
+while(t>0)
+{
+scanf("%d:%d", &H ,&M);
+if(H==0)
+{
+    printf("12:%02d AM\n",M);
+}
+else if(H<12)
+{
+    printf("%02d:%02d AM\n",H ,M);
+}
+else if(H==12)
+{
+    printf("12:%02d PM\n",M);
+}
+else
+{
+H=H-12;
+printf("%02d:%02d PM\n",H ,M);
+}
+t=t-1;
+}
+    return 0;
+}`,notes:[]},
+
+{lab:"lab-02",id:"263A",name:"Beautiful Matrix",url:"https://codeforces.com/problemset/problem/263/A",task:"Numbers Square",
+q:"5×5 matrix-এ ২৪টা 0 আর একটা 1 আছে। পাশাপাশি row বা column অদলবদল করে 1-কে ঠিক মাঝখানে (৩য় row, ৩য় column) আনতে সবচেয়ে কম কয়টা move লাগবে?",
+inp:"1 আছে row 2, column 5-এ",out:"3",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int i,j,x,r,c;
+for(i=1;i<=5;i++)
+{
+    for(j=1;j<=5;j++)
+    {
+        scanf("%d",&x);
+        if(x==1)
+        {
+            r=i;
+            c=j;
+        }
+    }
+}
+r=r-3;
+c=c-3;
+if(r<0) r=-r;
+if(c<0) c=-c;
+printf("%d\n",r+c);
+    return 0;
+}`,
+notes:["উত্তর = মাঝখান থেকে 1-এর row-এর দূরত্ব + column-এর দূরত্ব। (Condition Calamity-র মতোই, negative হলে `-` দিয়ে positive করা হয়েছে।)"]},
+
+{lab:"lab-02",id:"339A",name:"Helpful Maths",url:"https://codeforces.com/problemset/problem/339/A",task:"Fraction Addition",warn:"প্রথম code-এ `char` লাগে, যেটা slide-এ এখনো আসেনি। Slide অনুযায়ী নিচের ‘অন্য উপায় ২’ (%d দিয়ে পড়া) submit করো।",
+q:"শুধু 1, 2, 3 আর `+` দিয়ে লেখা একটা যোগফল দেওয়া আছে (যেমন `3+2+1`)। সংখ্যাগুলোকে ছোট থেকে বড় ক্রমে সাজিয়ে আবার লেখো।",
+inp:"1+1+3+1+3",out:"1+1+1+3+3",
+code:String.raw`#include<stdio.h>
+int main()
+{
+char ch;
+int c1=0,c2=0,c3=0,first=1;
+while(scanf("%c",&ch)==1)
+{
+    if(ch=='1') c1++;
+    else if(ch=='2') c2++;
+    else if(ch=='3') c3++;
+}
+while(c1>0)
+{
+    if(first==0) printf("+");
+    printf("1");
+    first=0;
+    c1--;
+}
+while(c2>0)
+{
+    if(first==0) printf("+");
+    printf("2");
+    first=0;
+    c2--;
+}
+while(c3>0)
+{
+    if(first==0) printf("+");
+    printf("3");
+    first=0;
+    c3--;
+}
+printf("\n");
+    return 0;
+}`,
+notes:["একটা একটা character পড়ে গুনে রাখি কয়টা 1, কয়টা 2, কয়টা 3 আছে।","তারপর ক্রমে print করি।","`first` দিয়ে খেয়াল রাখি যেন প্রথম সংখ্যার আগে `+` না বসে।"],
+alts:[
+{title:"অন্য উপায় ১: মাত্র ২টা loop, বাকি সব if-else",
+note:"প্রথম c1টা ঘরে 1, পরের c2টা ঘরে 2, বাকিগুলোতে 3 বসে। `if(i<total)` দিয়ে শেষ সংখ্যার পরে `+` বসানো আটকানো হয়েছে।",
+code:String.raw`#include<stdio.h>
+int main()
+{
+char ch;
+int c1=0,c2=0,c3=0,total,i;
+while(scanf("%c",&ch)==1)
+{
+    if(ch=='1')
+    {
+        c1++;
+    }
+    else if(ch=='2')
+    {
+        c2++;
+    }
+    else if(ch=='3')
+    {
+        c3++;
+    }
+}
+total=c1+c2+c3;
+for(i=1;i<=total;i++)
+{
+    if(i<=c1)
+    {
+        printf("1");
+    }
+    else if(i<=c1+c2)
+    {
+        printf("2");
+    }
+    else
+    {
+        printf("3");
+    }
+    if(i<total)
+    {
+        printf("+");
+    }
+}
+printf("\n");
+    return 0;
+}`},
+{title:"অন্য উপায় ২ (slide অনুযায়ী, এটাই করো): %d দিয়ে সরাসরি সংখ্যা পড়া",
+note:"`%d` সামনের `+`-কে চিহ্ন ধরে, তাই `+2` পড়লে x-এ 2 যায়। `printed` গুনে রাখে কয়টা print হলো; `printed<total` হলে পরে `+` বসে।",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int x,c1=0,c2=0,c3=0,total,printed=0,i;
+while(scanf("%d",&x)==1)
+{
+    if(x==1)
+    {
+        c1++;
+    }
+    else if(x==2)
+    {
+        c2++;
+    }
+    else
+    {
+        c3++;
+    }
+}
+total=c1+c2+c3;
+for(i=1;i<=c1;i++)
+{
+    printf("1");
+    printed++;
+    if(printed<total) printf("+");
+}
+for(i=1;i<=c2;i++)
+{
+    printf("2");
+    printed++;
+    if(printed<total) printf("+");
+}
+for(i=1;i<=c3;i++)
+{
+    printf("3");
+    printed++;
+    if(printed<total) printf("+");
+}
+printf("\n");
+    return 0;
+}`}]},
+
+{lab:"lab-03",id:"1676A",name:"Lucky?",url:"https://codeforces.com/problemset/problem/1676/A",task:"Reversed Four Ever, Check EAN",
+q:"t টা ৬ অঙ্কের ticket দেওয়া আছে (শুরুতে 0 থাকতে পারে)। প্রথম ৩ অঙ্কের যোগফল আর শেষ ৩ অঙ্কের যোগফল সমান হলে `YES`, না হলে `NO`।",
+inp:"2 / 213132 / 973894",out:"YES / NO",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int t,a,b,c,d,e,f;
+scanf("%d",&t);
+while(t>0)
+{
+    scanf("%1d%1d%1d%1d%1d%1d",&a,&b,&c,&d,&e,&f);
+    if(a+b+c==d+e+f)
+    {
+        printf("YES\n");
+    }
+    else
+    {
+        printf("NO\n");
+    }
+    t=t-1;
+}
+    return 0;
+}`,notes:[]},
+
+{lab:"lab-03",id:"271A",name:"Beautiful Year",url:"https://codeforces.com/problemset/problem/271/A",task:"Reversed Four Ever",done:true,
+q:"একটা সাল y দেওয়া আছে। y-এর পরের প্রথম সাল কোনটা, যার চারটা অঙ্কই আলাদা?",
+inp:"1987",out:"2013",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int a,b,c,d,y;
+scanf("%1d%1d%1d%1d",&a,&b,&c,&d);
+y=a*1000+b*100+c*10+d;
+y=y+1;
+while(1)
+{
+    a=y/1000;
+    b=(y/100)%10;
+    c=(y/10)%10;
+    d=y%10;
+    if(a!=b && a!=c && a!=d && b!=c && b!=d && c!=d)
+    {
+        break;
+    }
+    y=y+1;
+}
+printf("%d\n",y);
+    return 0;
+}`,notes:[]},
+
+{lab:"lab-03",id:"579A",name:"Raising Bacteria",url:"https://codeforces.com/problemset/problem/579/A",task:"Octal Conversion",
+q:"বাক্সে bacteria রাখা যায়, আর প্রতি রাতে প্রতিটা bacteria ভেঙে ২টা হয়ে যায়। কোনো এক সময় বাক্সে ঠিক x টা bacteria পেতে হলে সব মিলিয়ে সবচেয়ে কম কয়টা নিজে রাখতে হবে?",
+inp:"5",out:"2",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int x,count=0;
+scanf("%d",&x);
+while(x>0)
+{
+    if(x%2==1)
+    {
+        count++;
+    }
+    x=x/2;
+}
+printf("%d\n",count);
+    return 0;
+}`,
+notes:["উত্তর হলো x-কে binary-তে লিখলে কয়টা 1 আসে। Octal-এর মতোই ভাগশেষ নিয়ে অঙ্ক বের করা, শুধু এখানে 8-এর জায়গায় 2 দিয়ে ভাগ।"]},
+
+{lab:"lab-04",id:"1742A",name:"Sum",url:"https://codeforces.com/problemset/problem/1742/A",task:"GPA Calculator",
+q:"t বার তিনটা সংখ্যা দেওয়া হবে। কোনো একটা সংখ্যা বাকি দুটোর যোগফলের সমান হলে `YES`, না হলে `NO`।",
+inp:"2 / 1 4 3 / 2 5 8",out:"YES / NO",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int t,a,b,c;
+scanf("%d",&t);
+while(t>0)
+{
+    scanf("%d %d %d",&a,&b,&c);
+    if(a+b==c || a+c==b || b+c==a)
+    {
+        printf("YES\n");
+    }
+    else
+    {
+        printf("NO\n");
+    }
+    t=t-1;
+}
+    return 0;
+}`,notes:[]},
+
+{lab:"lab-04",id:"535A",name:"Tavas and Nafas",url:"https://codeforces.com/problemset/problem/535/A",task:"Number Translator",star:true,
+q:"0 থেকে 99-এর একটা সংখ্যাকে ইংরেজি শব্দে লেখো। সব ছোট হাতের অক্ষরে, মাঝে দরকার হলে `-`।",
+inp:"99",out:"ninety-nine",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,tens,ones;
+scanf("%d",&n);
+tens=n/10;
+ones=n%10;
+if(n==0)
+{
+    printf("zero");
+}
+else if(tens==1)
+{
+switch(n)
+{
+    case 10: printf("ten"); break;
+    case 11: printf("eleven"); break;
+    case 12: printf("twelve"); break;
+    case 13: printf("thirteen"); break;
+    case 14: printf("fourteen"); break;
+    case 15: printf("fifteen"); break;
+    case 16: printf("sixteen"); break;
+    case 17: printf("seventeen"); break;
+    case 18: printf("eighteen"); break;
+    case 19: printf("nineteen"); break;
+}
+}
+else
+{
+switch(tens)
+{
+    case 2: printf("twenty"); break;
+    case 3: printf("thirty"); break;
+    case 4: printf("forty"); break;
+    case 5: printf("fifty"); break;
+    case 6: printf("sixty"); break;
+    case 7: printf("seventy"); break;
+    case 8: printf("eighty"); break;
+    case 9: printf("ninety"); break;
+}
+if(tens!=0 && ones!=0)
+{
+    printf("-");
+}
+switch(ones)
+{
+    case 1: printf("one"); break;
+    case 2: printf("two"); break;
+    case 3: printf("three"); break;
+    case 4: printf("four"); break;
+    case 5: printf("five"); break;
+    case 6: printf("six"); break;
+    case 7: printf("seven"); break;
+    case 8: printf("eight"); break;
+    case 9: printf("nine"); break;
+}
+}
+printf("\n");
+    return 0;
+}`,
+notes:["Lab-এর code-এর সাথে পার্থক্য মাত্র দুটো: `0` হলে \"zero\" লেখে, আর 1–9-এর আগে কোনো `-` বসায় না।"]},
+
+{lab:"lab-04",id:"144A",name:"Arrival of the General",url:"https://codeforces.com/problemset/problem/144/A",task:"Condition Calamity",
+q:"n জন সৈনিক এক লাইনে দাঁড়িয়ে, প্রত্যেকের উচ্চতা দেওয়া। সবচেয়ে লম্বা জনকে সবার সামনে আর সবচেয়ে খাটো জনকে সবার শেষে আনতে হবে। প্রতি সেকেন্ডে পাশাপাশি দুজনের জায়গা অদলবদল করা যায়। সবচেয়ে কম কত সেকেন্ড লাগবে?",
+inp:"4 / 33 44 11 22",out:"2",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,i,h,max=0,min=101,maxpos=0,minpos=0,ans;
+scanf("%d",&n);
+for(i=1;i<=n;i++)
+{
+    scanf("%d",&h);
+    if(h>max)
+    {
+        max=h;
+        maxpos=i;
+    }
+    if(h<=min)
+    {
+        min=h;
+        minpos=i;
+    }
+}
+ans=(maxpos-1)+(n-minpos);
+if(maxpos>minpos)
+{
+    ans=ans-1;
+}
+printf("%d\n",ans);
+    return 0;
+}`,
+notes:["সবচেয়ে লম্বা কয়েকজন থাকলে সবচেয়ে বামেরটা নিই (`>`), আর সবচেয়ে খাটো কয়েকজন থাকলে সবচেয়ে ডানেরটা নিই (`<=`)।","উত্তর = লম্বাকে সামনে আনার move + খাটোকে শেষে আনার move।","লম্বা জন যদি খাটো জনের ডানে থাকে, সামনে আসার পথে দুজন একবার নিজেরাই জায়গা বদলায়। তাই তখন 1 কম লাগে।"]},
+
+{lab:"lab-04",id:"1154A",name:"Restoring Three Numbers",url:"https://codeforces.com/problemset/problem/1154/A",task:"Condition Calamity",
+q:"তিনটা গোপন সংখ্যা a, b, c আছে। এলোমেলো ক্রমে দেওয়া আছে a+b, a+c, b+c আর a+b+c। a, b, c বের করো (যেকোনো ক্রমে print করা যাবে)।",
+inp:"3 6 5 4",out:"3 1 2",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int a,b,c,d,max;
+scanf("%d %d %d %d",&a,&b,&c,&d);
+max=a;
+if(b>max) max=b;
+if(c>max) max=c;
+if(d>max) max=d;
+if(a!=max) printf("%d ",max-a);
+if(b!=max) printf("%d ",max-b);
+if(c!=max) printf("%d ",max-c);
+if(d!=max) printf("%d ",max-d);
+printf("\n");
+    return 0;
+}`,
+notes:["সবচেয়ে বড় সংখ্যাটাই a+b+c। সেখান থেকে বাকি তিনটা (জোড়ার যোগফল) বিয়োগ করলেই একটা একটা করে a, b, c বেরিয়ে আসে।"]},
+
+{lab:"lab-04",id:"678B",name:"The Same Calendar",url:"https://codeforces.com/problemset/problem/678/B",task:"Days Gone",
+q:"একটা সাল y দেওয়া আছে। y-এর পরের প্রথম কোন সালের calendar হুবহু y-এর মতো? মানে ১লা জানুয়ারি একই বারে পড়ে, আর দুটোই leap year বা দুটোই সাধারণ বছর।",
+inp:"2016",out:"2044",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int y,yy,shift=0,leapY,leapPrev,leapYY;
+scanf("%d",&y);
+leapY=((y%4==0 && y%100!=0) || y%400==0);
+yy=y+1;
+while(1)
+{
+    leapPrev=(((yy-1)%4==0 && (yy-1)%100!=0) || (yy-1)%400==0);
+    if(leapPrev==1)
+    {
+        shift=(shift+2)%7;
+    }
+    else
+    {
+        shift=(shift+1)%7;
+    }
+    leapYY=((yy%4==0 && yy%100!=0) || yy%400==0);
+    if(shift==0 && leapYY==leapY)
+    {
+        break;
+    }
+    yy=yy+1;
+}
+printf("%d\n",yy);
+    return 0;
+}`,
+notes:["সাধারণ বছর (365 দিন) শেষে বার ১ দিন এগোয়, leap year (366 দিন) শেষে ২ দিন। এই সরণ `shift`-এ যোগ করতে থাকি। যে সালে `shift` আবার 0 হয় আর leap অবস্থাও মেলে, সেটাই উত্তর।"]},
+
+{lab:"lab-05",id:"155A",name:"I_love_%username%",url:"https://codeforces.com/problemset/problem/155/A",task:"Find Max",
+q:"একজন coder n টা contest-এ পরপর কত point পেয়েছে তা দেওয়া আছে। কোনো contest-এ আগের সবগুলোর চেয়ে বেশি বা আগের সবগুলোর চেয়ে কম পেলে সেটা \"amazing\"। প্রথম contest গোনা হয় না। মোট কয়টা amazing?",
+inp:"5 / 100 50 200 150 200",out:"2",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,i,x,max,min,amazing=0;
+scanf("%d",&n);
+scanf("%d",&x);
+max=x;
+min=x;
+for(i=2;i<=n;i++)
+{
+    scanf("%d",&x);
+    if(x>max)
+    {
+        amazing++;
+        max=x;
+    }
+    else if(x<min)
+    {
+        amazing++;
+        min=x;
+    }
+}
+printf("%d\n",amazing);
+    return 0;
+}`,notes:[]},
+
+{lab:"lab-05",id:"664A",name:"Complicated GCD",url:"https://codeforces.com/problemset/problem/664/A",task:"GCD Finder",skip:true,
+q:"a থেকে b পর্যন্ত সব সংখ্যার GCD কত? a আর b সর্বোচ্চ 10¹⁰⁰ পর্যন্ত বড় হতে পারে।",
+inp:"1 2",out:"1",
+code:String.raw`#include<stdio.h>
+#include<string.h>
+int main()
+{
+char a[105],b[105];
+scanf("%s %s",a,b);
+if(strcmp(a,b)==0)
+{
+    printf("%s\n",a);
+}
+else
+{
+    printf("1\n");
+}
+    return 0;
+}`,
+notes:["পাশাপাশি দুটো সংখ্যার GCD সবসময় 1। তাই a ≠ b হলে উত্তর 1, আর a = b হলে উত্তর a নিজেই। সংখ্যা এত বড় যে কোনো `int` বা `long long`-এ ধরে না, তাই string হিসেবে পড়তে হয়েছে।"],
+warn:"Slide-এর বাইরে: এখানে char array আর `strcmp` লাগে। এটা বাদ দাও; GCD practice-এর জন্য 854A করো।"},
+
+{lab:"lab-05",id:"854A",name:"Fraction",url:"https://codeforces.com/problemset/problem/854/A",task:"Reduce the Fractions",star:true,
+q:"n দেওয়া আছে। a/b fraction খুঁজতে হবে যেখানে a + b = n, a < b, আর a, b-এর GCD 1 (আর ছোট করা যায় না)। এমন fraction-গুলোর মধ্যে সবচেয়ে বড়টা print করো।",
+inp:"12",out:"5 7",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,a,b,m,k,r;
+scanf("%d",&n);
+a=(n-1)/2;
+while(a>=1)
+{
+    b=n-a;
+    m=a;
+    k=b;
+    while(k!=0)
+    {
+        r=m%k;
+        m=k;
+        k=r;
+    }
+    if(m==1)
+    {
+        break;
+    }
+    a=a-1;
+}
+printf("%d %d\n",a,n-a);
+    return 0;
+}`,
+notes:["a যত বড়, fraction তত বড়। তাই a-কে সবচেয়ে বড় সম্ভাব্য মান (`(n-1)/2`) থেকে কমাতে থাকি। প্রথম যেখানে GCD = 1, সেখানেই উত্তর। ভেতরের loop হুবহু Lab-এর GCD code।"]},
+
+{lab:"lab-05",id:"822A",name:"I'm bored with life",url:"https://codeforces.com/problemset/problem/822/A",task:"Euler's Number",
+q:"A আর B দেওয়া আছে। A! আর B!-এর GCD বের করো। (দুটোর মধ্যে ছোটটা সর্বোচ্চ 12।)",
+inp:"4 3",out:"6",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int a,b,small,i;
+int fact=1;
+scanf("%d %d",&a,&b);
+small=a;
+if(b<small)
+{
+    small=b;
+}
+for(i=1;i<=small;i++)
+{
+    fact=fact*i;
+}
+printf("%d\n",fact);
+    return 0;
+}`,
+notes:["ছোট সংখ্যার factorial বড় সংখ্যার factorial-কে নিঃশেষে ভাগ করে। তাই উত্তর হলো min(A, B)!।","12! = 479001600, যেটা `int`-এই ধরে যায়।"]},
+
+{lab:"lab-05",id:"510A",name:"Fox And Snake",url:"https://codeforces.com/problemset/problem/510/A",task:"Is it really Christmas?",
+q:"n×m গ্রিডে `#` দিয়ে সাপ আঁকো। বিজোড় row পুরোটা `#`। জোড় row-তে একবার শুধু ডান কোণে `#`, পরের বার শুধু বাম কোণে, এভাবে পালা করে।",
+inp:"3 3",out:"### / ..# / ###",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,m,i,j;
+scanf("%d %d",&n,&m);
+for(i=1;i<=n;i++)
+{
+    if(i%2==1)
+    {
+        for(j=1;j<=m;j++) printf("#");
+    }
+    else if(i%4==2)
+    {
+        for(j=1;j<m;j++) printf(".");
+        printf("#");
+    }
+    else
+    {
+        printf("#");
+        for(j=1;j<m;j++) printf(".");
+    }
+    printf("\n");
+}
+    return 0;
+}`,notes:[]},
+
+{lab:"lab-05",id:"118B",name:"Present from Lena",url:"https://codeforces.com/problemset/problem/118/B",task:"Is it really Christmas?",
+q:"n দেওয়া আছে। অঙ্ক দিয়ে হীরার (rhombus) আকৃতি আঁকো, যার মাঝের লাইন `0 1 2 … n … 2 1 0`। অঙ্কগুলোর মাঝে একটা করে space থাকবে, লাইনের শেষে কোনো বাড়তি space থাকবে না।",
+inp:"2",out:"হীরা আকৃতি (নিচে দেখো)",
+sample:"    0\n  0 1 0\n0 1 2 1 0\n  0 1 0\n    0",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,i,j,k,r;
+scanf("%d",&n);
+for(r=0;r<=2*n;r++)
+{
+    k=r;
+    if(r>n)
+    {
+        k=2*n-r;
+    }
+    for(j=1;j<=2*(n-k);j++)
+    {
+        printf(" ");
+    }
+    for(i=0;i<=k;i++)
+    {
+        if(i>0) printf(" ");
+        printf("%d",i);
+    }
+    for(i=k-1;i>=0;i--)
+    {
+        printf(" %d",i);
+    }
+    printf("\n");
+}
+    return 0;
+}`,
+notes:["`k` হলো ওই লাইনের সবচেয়ে বড় অঙ্ক। মাঝ পর্যন্ত বাড়ে, তারপর কমে।","প্রতি লাইনের শুরুতে `2*(n-k)`টা space বসে।"]},
+
+{lab:"lab-05",id:"80A",name:"Panoramix's Prediction",url:"https://codeforces.com/problemset/problem/80/A",task:"Primal Instinct",
+q:"n একটা prime সংখ্যা, আর m > n। n-এর ঠিক পরের prime যদি m হয় তাহলে `YES`, না হলে `NO`।",
+inp:"7 11",out:"YES",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,m,next,j,prime;
+scanf("%d %d",&n,&m);
+next=n+1;
+while(1)
+{
+    prime=1;
+    for(j=2;j*j<=next;j++)
+    {
+        if(next%j==0)
+        {
+            prime=0;
+            break;
+        }
+    }
+    if(prime==1)
+    {
+        break;
+    }
+    next=next+1;
+}
+if(next==m)
+{
+    printf("YES\n");
+}
+else
+{
+    printf("NO\n");
+}
+    return 0;
+}`,notes:[]},
+
+{lab:"lab-05",id:"26A",name:"Almost Prime",url:"https://codeforces.com/problemset/problem/26/A",task:"Primal Instinct",
+q:"কোনো সংখ্যার যদি ঠিক ২টা আলাদা prime উৎপাদক থাকে, তাকে \"almost prime\" বলে (যেমন 6 = 2×3, 12 = 2²×3)। 1 থেকে n-এর মধ্যে এমন কয়টা সংখ্যা আছে?",
+inp:"10",out:"2 (6 আর 10)",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,i,x,p,distinct,count=0;
+scanf("%d",&n);
+for(i=1;i<=n;i++)
+{
+    x=i;
+    distinct=0;
+    for(p=2;p*p<=x;p++)
+    {
+        if(x%p==0)
+        {
+            distinct++;
+            while(x%p==0)
+            {
+                x=x/p;
+            }
+        }
+    }
+    if(x>1)
+    {
+        distinct++;
+    }
+    if(distinct==2)
+    {
+        count++;
+    }
+}
+printf("%d\n",count);
+    return 0;
+}`,
+notes:["প্রতিটা সংখ্যাকে ছোট থেকে বড় prime দিয়ে যতবার যায় ততবার ভাগ করি, আর গুনি কয়টা আলাদা prime দিয়ে ভাগ হলো।","সব ভাগের পরও x > 1 থাকলে সেই অবশিষ্ট x নিজেই আরেকটা prime।"]},
+
+{lab:"lab-06",id:"1228A",name:"Distinct Digits",url:"https://codeforces.com/problemset/problem/1228/A",task:"Repeat After Me",
+q:"l আর r দেওয়া আছে। l থেকে r-এর মধ্যে এমন একটা সংখ্যা বের করো যার কোনো অঙ্ক দুবার আসে না। এমন সংখ্যা না থাকলে `-1`। কয়েকটা থাকলে যেকোনো একটা দিলেই হবে।",
+inp:"121 130",out:"123",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int l,r,x,n,d,ok,i,ans=-1;
+scanf("%d %d",&l,&r);
+for(x=l;x<=r;x++)
+{
+    int count[10]={0};
+    n=x;
+    while(n>0)
+    {
+        d=n%10;
+        count[d]=count[d]+1;
+        n=n/10;
+    }
+    ok=1;
+    for(i=0;i<10;i++)
+    {
+        if(count[i]>1)
+        {
+            ok=0;
+        }
+    }
+    if(ok==1)
+    {
+        ans=x;
+        break;
+    }
+}
+printf("%d\n",ans);
+    return 0;
+}`,
+notes:["প্রতিটা x-এর জন্য `count` নতুন করে 0 হয়, তারপর অঙ্ক গোনা হয় (Lab-এর মতোই)।", "কোনো `count[i]` 1-এর বেশি মানে অঙ্ক repeat হয়েছে, তাই ওই x বাদ।"]},
+
+{lab:"lab-06",id:"2091A",name:"Olympiad Date",url:"https://codeforces.com/problemset/problem/2091/A",task:"Repeating Again",
+q:"থলে থেকে একটা একটা করে অঙ্ক তোলা হচ্ছে। `01.03.2025` লিখতে যা যা অঙ্ক লাগে, সবগুলো প্রথম কত নম্বর তোলায় পাওয়া হয়ে যায়? না হলে `0`।",
+inp:"2 / 10 / 2 0 1 2 3 2 5 0 0 1 / 8 / 2 0 1 2 3 2 5 0",out:"9 / 0",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int t,n,i,x,left,ans;
+scanf("%d",&t);
+while(t>0)
+{
+    int need[10]={3,1,2,1,0,1};
+    left=8;
+    ans=0;
+    scanf("%d",&n);
+    for(i=1;i<=n;i++)
+    {
+        scanf("%d",&x);
+        if(need[x]>0)
+        {
+            need[x]=need[x]-1;
+            left=left-1;
+            if(left==0)
+            {
+                ans=i;
+            }
+        }
+    }
+    printf("%d\n",ans);
+    t=t-1;
+}
+    return 0;
+}`,
+notes:["`need[i]` = i অঙ্কটা আর কয়টা লাগবে: 0 লাগে 3টা, 1 লাগে 1টা, 2 লাগে 2টা, 3 লাগে 1টা, 5 লাগে 1টা। মোট 8টা।", "দরকারি অঙ্ক পেলে `need` আর `left` 1 কমে। `left` 0 হলে সেটাই উত্তর।"]},
+
+{lab:"lab-06",id:"59A",name:"Word",url:"https://codeforces.com/problemset/problem/59/A",task:"B1FF Translator",
+q:"একটা শব্দে বড় আর ছোট হাতের অক্ষর মেশানো। বড় হাতের বেশি হলে পুরোটা বড় হাতের করো, না হলে (সমান হলেও) পুরোটা ছোট হাতের।",
+inp:"HoUse",out:"house",
+code:String.raw`#include<stdio.h>
+int main()
+{
+char s[100],c;
+int n=0,i,upper=0,lower=0;
+while(scanf(" %c",&c)==1)
+{
+    s[n]=c;
+    n=n+1;
+    if(c>='A' && c<='Z')
+    {
+        upper=upper+1;
+    }
+    else
+    {
+        lower=lower+1;
+    }
+}
+for(i=0;i<n;i++)
+{
+    c=s[i];
+    if(upper>lower)
+    {
+        if(c>='a' && c<='z')
+        {
+            c=c-32;
+        }
+    }
+    else
+    {
+        if(c>='A' && c<='Z')
+        {
+            c=c+32;
+        }
+    }
+    printf("%c",c);
+}
+printf("\n");
+    return 0;
+}`,
+notes:["আগে পুরো শব্দ array-তে রেখে গুনি, তারপর বদলে print করি।", "`c-32` ছোট হাতের থেকে বড় হাতের, `c+32` বড় হাতের থেকে ছোট হাতের।"]},
+
+{lab:"lab-06",id:"1003A",name:"Polycarp's Pockets",url:"https://codeforces.com/problemset/problem/1003/A",task:"B1FF Translator (সবচেয়ে বেশি কতবার)",
+q:"n টা কয়েনের মান দেওয়া আছে। এক পকেটে একই মানের দুটো কয়েন রাখা যায় না। সবচেয়ে কম কয়টা পকেট লাগবে?",
+inp:"6 / 1 2 4 3 3 2",out:"2",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,i,x,max=0;
+int count[101]={0};
+scanf("%d",&n);
+for(i=1;i<=n;i++)
+{
+    scanf("%d",&x);
+    count[x]=count[x]+1;
+    if(count[x]>max)
+    {
+        max=count[x];
+    }
+}
+printf("%d\n",max);
+    return 0;
+}`,
+notes:["যে মানটা সবচেয়ে বেশিবার এসেছে, ততগুলো পকেট লাগবেই। B1FF-এর `!` গোনার `max`-ই এখানে উত্তর।"]},
+
+{lab:"lab-06",id:"157A",name:"Game Outcome",url:"https://codeforces.com/problemset/problem/157/A",task:"Matrix Sum",
+q:"n×n বোর্ডে সংখ্যা দেওয়া আছে। যে ঘরের column-এর যোগফল তার row-এর যোগফলের চেয়ে বড়, সেটা winning। মোট কয়টা winning ঘর?",
+inp:"2 / 1 2 / 3 4",out:"2",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,row,col,x,win=0;
+int rowSum[30]={0},colSum[30]={0};
+scanf("%d",&n);
+for(row=0;row<n;row++)
+{
+    for(col=0;col<n;col++)
+    {
+        scanf("%d",&x);
+        rowSum[row]=rowSum[row]+x;
+        colSum[col]=colSum[col]+x;
+    }
+}
+for(row=0;row<n;row++)
+{
+    for(col=0;col<n;col++)
+    {
+        if(colSum[col]>rowSum[row])
+        {
+            win=win+1;
+        }
+    }
+}
+printf("%d\n",win);
+    return 0;
+}`,
+notes:["পড়ার সময়ই প্রতিটা row আর column-এর যোগফল আলাদা array-তে জমা হয়।", "তারপর প্রতিটা ঘরের জন্য `colSum[col]` আর `rowSum[row]` তুলনা করি।"]},
+
+{lab:"lab-06",id:"41A",name:"Translation",url:"https://codeforces.com/problemset/problem/41/A",task:"Palindrome",
+q:"দুটো শব্দ s আর t দেওয়া আছে। t যদি s-এর উল্টো হয় তাহলে `YES`, না হলে `NO`।",
+inp:"code / edoc",out:"YES",
+code:String.raw`#include<stdio.h>
+int main()
+{
+char s[101],t[101],c;
+int n=0,m=0,i,ok=1;
+scanf("%c",&c);
+while(c>='a' && c<='z')
+{
+    s[n]=c;
+    n=n+1;
+    scanf("%c",&c);
+}
+while(scanf(" %c",&c)==1)
+{
+    t[m]=c;
+    m=m+1;
+}
+if(n!=m)
+{
+    ok=0;
+}
+else
+{
+    for(i=0;i<n;i++)
+    {
+        if(s[i]!=t[n-1-i])
+        {
+            ok=0;
+        }
+    }
+}
+if(ok==1)
+{
+    printf("YES\n");
+}
+else
+{
+    printf("NO\n");
+}
+    return 0;
+}`,
+notes:["Palindrome-এর মতোই `n-1-i` দিয়ে মেলানো, শুধু এখানে দুটো আলাদা array।", "দৈর্ঘ্য আলাদা হলে মেলানোর দরকার নেই, সরাসরি `NO`।"]},
+
+{lab:"lab-06",id:"863A",name:"Quasi-palindrome",url:"https://codeforces.com/problemset/problem/863/A",task:"Palindrome",
+q:"একটা সংখ্যার সামনে ইচ্ছামতো 0 বসানো যায় (না বসালেও চলে)। তাহলে সেটা palindrome হতে পারে কি?",
+inp:"2010200",out:"YES",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int x,n=0,i,ok=1;
+int d[10];
+scanf("%d",&x);
+while(x%10==0)
+{
+    x=x/10;
+}
+while(x>0)
+{
+    d[n]=x%10;
+    n=n+1;
+    x=x/10;
+}
+for(i=0;i<n/2;i++)
+{
+    if(d[i]!=d[n-1-i])
+    {
+        ok=0;
+    }
+}
+if(ok==1)
+{
+    printf("YES\n");
+}
+else
+{
+    printf("NO\n");
+}
+    return 0;
+}`,
+notes:["সামনে 0 বসানো আর শেষের 0 ফেলে দেওয়া একই কথা। তাই প্রথম loop শেষের 0-গুলো ফেলে দেয়।", "তারপর অঙ্কগুলো array-তে রেখে Lab-এর মতো দুই দিক থেকে মেলাই।"]},
+
+{lab:"lab-06",id:"469A",name:"I Wanna Be the Guy",url:"https://codeforces.com/problemset/problem/469/A",task:"Seen array (slide 15)",
+q:"Game-এ n টা level আছে। Little X কোন কোন level পারে আর Little Y কোন কোন level পারে, তা দেওয়া আছে। দুজন মিলে সব level পারলে `I become the guy.`, না হলে `Oh, my keyboard!`।",
+inp:"4 / 3 1 2 3 / 2 2 4",out:"I become the guy.",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,p,q,x,i,ok=1;
+int seen[101]={0};
+scanf("%d",&n);
+scanf("%d",&p);
+for(i=1;i<=p;i++)
+{
+    scanf("%d",&x);
+    seen[x]=1;
+}
+scanf("%d",&q);
+for(i=1;i<=q;i++)
+{
+    scanf("%d",&x);
+    seen[x]=1;
+}
+for(i=1;i<=n;i++)
+{
+    if(seen[i]==0)
+    {
+        ok=0;
+    }
+}
+if(ok==1)
+{
+    printf("I become the guy.\n");
+}
+else
+{
+    printf("Oh, my keyboard!\n");
+}
+    return 0;
+}`,
+notes:["`seen[x]=1` মানে level x কেউ একজন পারে। শেষে 1 থেকে n পর্যন্ত কোনো ঘর 0 থাকলে উত্তর না।", "প্রতি লাইনের প্রথম সংখ্যা p আর q level না, কয়টা level আসবে সেটা।"]},
+
+{lab:"lab-06",id:"1703B",name:"ICPC Balloons",url:"https://codeforces.com/problemset/problem/1703/B",task:"Seen array (slide 15)",
+q:"প্রতিটা অক্ষর একটা করে solve হওয়া problem। কোনো problem প্রথমবার solve হলে team 2টা balloon পায়, পরে অন্য কেউ সেটা solve করলে 1টা। মোট কয়টা balloon লাগবে?",
+inp:"2 / 3 / ABA / 1 / A",out:"5 / 2",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int t,n,i,total;
+char c;
+scanf("%d",&t);
+while(t>0)
+{
+    int seen[26]={0};
+    total=0;
+    scanf("%d",&n);
+    for(i=1;i<=n;i++)
+    {
+        scanf(" %c",&c);
+        if(seen[c-'A']==0)
+        {
+            total=total+2;
+            seen[c-'A']=1;
+        }
+        else
+        {
+            total=total+1;
+        }
+    }
+    printf("%d\n",total);
+    t=t-1;
+}
+    return 0;
+}`,
+notes:["`c-'A'` অক্ষরকে index বানায়: A হলে 0, B হলে 1।", "প্রতিটা test case-এ `seen` আবার 0 করতে হয়, তাই এটা while-এর ভেতরে।"]},
+
+{lab:"lab-06",id:"520A",name:"Pangram",url:"https://codeforces.com/problemset/problem/520/A",task:"Seen array + ছোট/বড় হাতের অক্ষর",
+q:"n টা অক্ষরের একটা লেখা দেওয়া আছে। ইংরেজির 26টা অক্ষরই (ছোট বা বড় হাতের) অন্তত একবার থাকলে `YES`, না হলে `NO`।",
+inp:"12 / toosmallword",out:"NO",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,i,ok=1;
+int seen[26]={0};
+char c;
+scanf("%d",&n);
+for(i=1;i<=n;i++)
+{
+    scanf(" %c",&c);
+    if(c>='A' && c<='Z')
+    {
+        seen[c-'A']=1;
+    }
+    else
+    {
+        seen[c-'a']=1;
+    }
+}
+for(i=0;i<26;i++)
+{
+    if(seen[i]==0)
+    {
+        ok=0;
+    }
+}
+if(ok==1)
+{
+    printf("YES\n");
+}
+else
+{
+    printf("NO\n");
+}
+    return 0;
+}`,
+notes:["বড় হাতের হলে `c-'A'`, ছোট হাতের হলে `c-'a'`: দুটোই একই ঘরে যায়।", "শেষে 26টা ঘরের একটাও 0 থাকলে উত্তর `NO`।"]},
+
+{lab:"lab-06",id:"1462A",name:"Favorite Sequence",url:"https://codeforces.com/problemset/problem/1462/A",task:"Slide 10, 29: Reverse a Series",
+q:"Polycarp একটা array-র সংখ্যাগুলো পালা করে বোর্ডের একবার বাঁ দিকে, একবার ডান দিকে লিখেছে (১মটা বাঁয়ে, ২য়টা ডানে, এভাবে মাঝের দিকে)। বোর্ডের লেখা দেখে আসল ক্রম বের করো।",
+inp:"1 / 7 / 3 4 5 2 9 1 1",out:"3 1 4 1 5 9 2",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int t,n,i,left,right;
+int a[300];
+scanf("%d",&t);
+while(t>0)
+{
+    scanf("%d",&n);
+    for(i=0;i<n;i++)
+    {
+        scanf("%d",&a[i]);
+    }
+    left=0;
+    right=n-1;
+    for(i=0;i<n;i++)
+    {
+        if(i%2==0)
+        {
+            printf("%d ",a[left]);
+            left=left+1;
+        }
+        else
+        {
+            printf("%d ",a[right]);
+            right=right-1;
+        }
+    }
+    printf("\n");
+    t=t-1;
+}
+    return 0;
+}`,
+notes:["`left` সামনে থেকে বাড়ে, `right` পিছন থেকে কমে। i জোড় হলে বাঁ দিক থেকে, বিজোড় হলে ডান দিক থেকে নিই।", "পিছন থেকে পড়াটা Reverse program-এর মতোই, শুরু `n-1` থেকে।"]},
+
+{lab:"lab-06",id:"1445A",name:"Array Rearrangment",url:"https://codeforces.com/problemset/problem/1445/A",task:"Slide 10, 29: Reverse a Series",
+q:"ছোট থেকে বড় সাজানো দুটো array a আর b, আর একটা সংখ্যা x। b-কে নতুন করে সাজিয়ে কি প্রতিটা ঘরে a + b ≤ x করা যায়? গেলে `Yes`, না হলে `No`।",
+inp:"2 / 3 4 / 1 2 3 / 1 1 2 / 1 5 / 5 / 5",out:"Yes / No",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int t,n,x,i,ok;
+int a[50],b[50];
+scanf("%d",&t);
+while(t>0)
+{
+    scanf("%d %d",&n,&x);
+    for(i=0;i<n;i++)
+    {
+        scanf("%d",&a[i]);
+    }
+    for(i=0;i<n;i++)
+    {
+        scanf("%d",&b[i]);
+    }
+    ok=1;
+    for(i=0;i<n;i++)
+    {
+        if(a[i]+b[n-1-i]>x)
+        {
+            ok=0;
+        }
+    }
+    if(ok==1)
+    {
+        printf("Yes\n");
+    }
+    else
+    {
+        printf("No\n");
+    }
+    t=t-1;
+}
+    return 0;
+}`,
+notes:["a-র সবচেয়ে ছোটর সাথে b-র সবচেয়ে বড়টা মেলানোই সবচেয়ে ভালো। তাই b-কে উল্টো করে নিই: `b[n-1-i]`।"]},
+
+{lab:"lab-06",id:"236A",name:"Boy or Girl",url:"https://codeforces.com/problemset/problem/236/A",task:"Slide 14–15: Repeated Digits",
+q:"ছোট হাতের অক্ষরে একটা নাম দেওয়া আছে। আলাদা অক্ষর জোড় সংখ্যক হলে `CHAT WITH HER!`, বিজোড় হলে `IGNORE HIM!`।",
+inp:"wjmzbmr",out:"CHAT WITH HER!",
+code:String.raw`#include<stdio.h>
+int main()
+{
+char c;
+int seen[26]={0};
+int different=0;
+while(scanf(" %c",&c)==1)
+{
+    if(seen[c-'a']==0)
+    {
+        seen[c-'a']=1;
+        different=different+1;
+    }
+}
+if(different%2==0)
+{
+    printf("CHAT WITH HER!\n");
+}
+else
+{
+    printf("IGNORE HIM!\n");
+}
+    return 0;
+}`,
+notes:["`digit_seen`-এর মতোই `seen`। অক্ষরটা প্রথমবার এলে গুনি, আবার এলে গুনি না।"]},
+
+{lab:"lab-06",id:"1520A",name:"Do Not Be Distracted!",url:"https://codeforces.com/problemset/problem/1520/A",task:"Slide 14–15: Repeated Digits",
+q:"প্রতিদিন কোন task করা হয়েছে তা অক্ষর দিয়ে লেখা। একটা task ছেড়ে অন্যটা ধরলে আগেরটায় আর ফেরা যাবে না। নিয়ম মানা হলে `YES`, না হলে `NO`।",
+inp:"2 / 3 / ABA / 7 / FFGZZZY",out:"NO / YES",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int t,n,i,ok;
+char c,prev;
+scanf("%d",&t);
+while(t>0)
+{
+    int seen[26]={0};
+    ok=1;
+    prev=' ';
+    scanf("%d",&n);
+    for(i=1;i<=n;i++)
+    {
+        scanf(" %c",&c);
+        if(c!=prev && seen[c-'A']==1)
+        {
+            ok=0;
+        }
+        seen[c-'A']=1;
+        prev=c;
+    }
+    if(ok==1)
+    {
+        printf("YES\n");
+    }
+    else
+    {
+        printf("NO\n");
+    }
+    t=t-1;
+}
+    return 0;
+}`,
+notes:["আগের দিনের থেকে আলাদা (`c!=prev`) অথচ আগে দেখা (`seen` 1) হলে মানে সে পুরোনো task-এ ফিরেছে।"]},
+
+{lab:"lab-06",id:"1097A",name:"Gennady and a Card Game",url:"https://codeforces.com/problemset/problem/1097/A",task:"Slide 25–26: Hand of Cards",
+q:"টেবিলে একটা card, হাতে ৫টা। হাতের কোনো card-এর rank বা suit টেবিলেরটার সাথে মিললে `YES`, না হলে `NO`।",
+inp:"AS / 2H 4C TH JH AD",out:"YES",
+code:String.raw`#include<stdio.h>
+int main()
+{
+char rank,suit,r,s;
+int i,ok=0;
+scanf(" %c%c",&rank,&suit);
+for(i=1;i<=5;i++)
+{
+    scanf(" %c%c",&r,&s);
+    if(r==rank || s==suit)
+    {
+        ok=1;
+    }
+}
+if(ok==1)
+{
+    printf("YES\n");
+}
+else
+{
+    printf("NO\n");
+}
+    return 0;
+}`,
+notes:["প্রতিটা card দুটো অক্ষর: rank, তারপর suit। Slide-এর program-এর output-এর মতোই।", "Array ছাড়াই হয়: একটা একটা করে card পড়ে মেলাই।"]},
+
+{lab:"lab-06",id:"680A",name:"Bear and Five Cards",url:"https://codeforces.com/problemset/problem/680/A",task:"Slide 25–26: Hand of Cards",
+q:"৫টা card-এ সংখ্যা লেখা। একবার একই সংখ্যার ২টা বা ৩টা card ফেলে দেওয়া যায় (না ফেললেও চলে)। বাকি card-গুলোর যোগফল সবচেয়ে কম কত হতে পারে?",
+inp:"7 3 7 3 20",out:"26",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int i,x,sum=0,cut,best=0;
+int count[101]={0};
+for(i=1;i<=5;i++)
+{
+    scanf("%d",&x);
+    sum=sum+x;
+    count[x]=count[x]+1;
+}
+for(i=1;i<=100;i++)
+{
+    cut=0;
+    if(count[i]>=3)
+    {
+        cut=3*i;
+    }
+    else if(count[i]==2)
+    {
+        cut=2*i;
+    }
+    if(cut>best)
+    {
+        best=cut;
+    }
+}
+printf("%d\n",sum-best);
+    return 0;
+}`,
+notes:["`count` দিয়ে গুনি কোন সংখ্যা কয়বার আছে। ৩টা বা বেশি হলে ৩টা, ঠিক ২টা হলে ২টা ফেলা যায়।", "যেটা ফেললে সবচেয়ে বেশি কমে (`best`), সেটা মোট থেকে বাদ।"]},
+
+{lab:"extra-1",id:"996A",name:"Hit the Lottery",url:"https://codeforces.com/problemset/problem/996/A",task:"Expressions (/ আর %)",
+q:"ব্যাংকে n ডলার আছে। নোট পাওয়া যায় 1, 5, 10, 20 আর 100 ডলারের। সবচেয়ে কম কয়টা নোটে পুরো টাকা তোলা যায়?",
+inp:"125",out:"3",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,bills=0;
+scanf("%d",&n);
+bills=bills+n/100;
+n=n%100;
+bills=bills+n/20;
+n=n%20;
+bills=bills+n/10;
+n=n%10;
+bills=bills+n/5;
+n=n%5;
+bills=bills+n;
+printf("%d\n",bills);
+    return 0;
+}`,
+notes:["বড় নোট থেকে শুরু করো: `/` দিয়ে কয়টা নোট যায়, `%` দিয়ে বাকি কত টাকা থাকে।"]},
+
+{lab:"extra-1",id:"122A",name:"Lucky Division",url:"https://codeforces.com/problemset/problem/122/A",task:"Selection (||)",
+q:"যে সংখ্যায় শুধু 4 আর 7 অঙ্ক থাকে তাকে lucky বলে (4, 7, 44, 47, …)। n (1–1000) যদি কোনো lucky সংখ্যা দিয়ে নিঃশেষে ভাগ যায় তাহলে `YES`, না হলে `NO`।",
+inp:"16",out:"YES",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n;
+scanf("%d",&n);
+if(n%4==0 || n%7==0 || n%44==0 || n%47==0 || n%74==0 || n%77==0 ||
+   n%444==0 || n%447==0 || n%474==0 || n%477==0 ||
+   n%744==0 || n%747==0 || n%774==0 || n%777==0)
+{
+    printf("YES\n");
+}
+else
+{
+    printf("NO\n");
+}
+    return 0;
+}`,
+notes:["1000 পর্যন্ত lucky সংখ্যা মোট ১৪টা। সবগুলো `||` দিয়ে একসাথে check করেছি।"]},
+
+{lab:"extra-1",id:"228A",name:"Is your horseshoe on the other hoof?",url:"https://codeforces.com/problemset/problem/228/A",task:"Condition Calamity",
+q:"Valera-র ৪টা ঘোড়ার নালের রং (সংখ্যা দিয়ে) দেওয়া আছে। ৪টাই আলাদা রঙের হতে হবে। সবচেয়ে কম কয়টা নতুন নাল কিনতে হবে?",
+inp:"1 7 3 3",out:"1",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int a,b,c,d,diff=1;
+scanf("%d %d %d %d",&a,&b,&c,&d);
+if(b!=a)
+{
+    diff++;
+}
+if(c!=a && c!=b)
+{
+    diff++;
+}
+if(d!=a && d!=b && d!=c)
+{
+    diff++;
+}
+printf("%d\n",4-diff);
+    return 0;
+}`,
+notes:["আলাদা রং কয়টা গুনি। প্রথমটা নিশ্চয়ই নতুন (diff=1); পরেরটা আগের কারো সাথে না মিললে diff বাড়ে।","উত্তর 4−diff। তুমি আগে এটা চেষ্টা করেছিলে: শুধু পাশাপাশি জোড়া না, আগের সবার সাথে মেলাতে হয়।"]},
+
+{lab:"extra-2",id:"231A",name:"Team",url:"https://codeforces.com/problemset/problem/231/A",task:"Loop + if",
+q:"তিন বন্ধু n টা problem দেখে। কেউ নিশ্চিত হলে 1, না হলে 0। অন্তত দুজন নিশ্চিত হলে তারা problem-টা করবে। কয়টা করবে?",
+inp:"3 / 1 1 0 / 1 1 1 / 1 0 0",out:"2",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,i,a,b,c,count=0;
+scanf("%d",&n);
+for(i=1;i<=n;i++)
+{
+    scanf("%d %d %d",&a,&b,&c);
+    if(a+b+c>=2)
+    {
+        count++;
+    }
+}
+printf("%d\n",count);
+    return 0;
+}`,
+notes:["তিনটার যোগফল ২ বা বেশি মানেই অন্তত দুজন নিশ্চিত।"]},
+
+{lab:"extra-2",id:"116A",name:"Tram",url:"https://codeforces.com/problemset/problem/116/A",task:"Find Max",
+q:"Tram n টা stop-এ থামে। প্রতি stop-এ প্রথমে a জন নামে, তারপর b জন ওঠে। Tram-এ সবচেয়ে কম কতজনের জায়গা থাকলে কখনো জায়গার অভাব হবে না?",
+inp:"4 / 0 3 / 2 5 / 4 2 / 4 0",out:"6",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,i,a,b,inside=0,max=0;
+scanf("%d",&n);
+for(i=1;i<=n;i++)
+{
+    scanf("%d %d",&a,&b);
+    inside=inside-a+b;
+    if(inside>max)
+    {
+        max=inside;
+    }
+}
+printf("%d\n",max);
+    return 0;
+}`,
+notes:["ভেতরে এখন কতজন আছে তার হিসাব রাখি। কখনো সবচেয়ে বেশি কতজন হলো, সেটাই উত্তর (Find Max-এর মতো)।"]},
+
+{lab:"extra-2",id:"977A",name:"Wrong Subtraction",url:"https://codeforces.com/problemset/problem/977/A",task:"while + if-else",
+q:"Tanya ভুলভাবে 1 বিয়োগ করে: শেষ অঙ্ক 0 না হলে 1 কমায়, 0 হলে শেষ অঙ্কটা মুছে দেয়। n থেকে k বার এভাবে বিয়োগ করলে কত থাকে?",
+inp:"512 4",out:"50",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,k;
+scanf("%d %d",&n,&k);
+while(k>0)
+{
+    if(n%10!=0)
+    {
+        n=n-1;
+    }
+    else
+    {
+        n=n/10;
+    }
+    k=k-1;
+}
+printf("%d\n",n);
+    return 0;
+}`,
+notes:["শেষ অঙ্ক মুছে দেওয়া মানে 10 দিয়ে ভাগ করা।"]},
+
+{lab:"extra-2",id:"677A",name:"Vanya and Fence",url:"https://codeforces.com/problemset/problem/677/A",task:"Loop + if-else",
+q:"n জন বন্ধু বেড়ার পাশ দিয়ে এক সারিতে হাঁটবে, বেড়ার উচ্চতা h। যার উচ্চতা h-এর বেশি সে নিচু হয়ে হাঁটে আর 2 ঘর জায়গা নেয়, বাকিরা 1 ঘর। রাস্তা কত চওড়া হতে হবে?",
+inp:"3 7 / 4 5 14",out:"4",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,h,i,a,width=0;
+scanf("%d %d",&n,&h);
+for(i=1;i<=n;i++)
+{
+    scanf("%d",&a);
+    if(a>h)
+    {
+        width=width+2;
+    }
+    else
+    {
+        width=width+1;
+    }
+}
+printf("%d\n",width);
+    return 0;
+}`,notes:[]},
+
+{lab:"extra-2",id:"467A",name:"George and Accommodation",url:"https://codeforces.com/problemset/problem/467/A",task:"Loop + if",
+q:"Hostel-এ n টা রুম। প্রতিটা রুমে এখন p জন আছে, সর্বোচ্চ q জন থাকতে পারে। George আর Alex একসাথে এক রুমে উঠতে চায়। কয়টা রুমে দুজনের জায়গা আছে?",
+inp:"3 / 1 10 / 0 10 / 10 10",out:"2",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,i,p,q,count=0;
+scanf("%d",&n);
+for(i=1;i<=n;i++)
+{
+    scanf("%d %d",&p,&q);
+    if(q-p>=2)
+    {
+        count++;
+    }
+}
+printf("%d\n",count);
+    return 0;
+}`,
+notes:["খালি জায়গা q−p, দুজনের জন্য এটা অন্তত 2 লাগবে।"]},
+
+{lab:"extra-2",id:"69A",name:"Young Physicist",url:"https://codeforces.com/problemset/problem/69/A",task:"Loop + যোগফল",
+q:"একটা বস্তুর উপর n টা বল (x, y, z) কাজ করছে। সব বলের x-এর যোগফল, y-এর যোগফল আর z-এর যোগফল তিনটাই শূন্য হলে বস্তু স্থির থাকে: তখন `YES`, না হলে `NO`।",
+inp:"3 / 4 1 7 / -2 4 -1 / 1 -5 -3",out:"NO",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,i,x,y,z,sx=0,sy=0,sz=0;
+scanf("%d",&n);
+for(i=1;i<=n;i++)
+{
+    scanf("%d %d %d",&x,&y,&z);
+    sx=sx+x;
+    sy=sy+y;
+    sz=sz+z;
+}
+if(sx==0 && sy==0 && sz==0)
+{
+    printf("YES\n");
+}
+else
+{
+    printf("NO\n");
+}
+    return 0;
+}`,notes:[]},
+
+{lab:"extra-2",id:"1030A",name:"In Search of an Easy Problem",url:"https://codeforces.com/problemset/problem/1030/A",task:"Loop + flag",
+q:"n জন একটা problem নিয়ে মত দিয়েছে: 0 মানে সহজ, 1 মানে কঠিন। একজনও 1 দিলে `HARD`, না হলে `EASY`।",
+inp:"3 / 0 0 1",out:"HARD",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,i,x,hard=0;
+scanf("%d",&n);
+for(i=1;i<=n;i++)
+{
+    scanf("%d",&x);
+    if(x==1)
+    {
+        hard=1;
+    }
+}
+if(hard==1)
+{
+    printf("HARD\n");
+}
+else
+{
+    printf("EASY\n");
+}
+    return 0;
+}`,
+notes:["`hard` একটা flag, Primal Instinct-এর `prime` variable-এর মতো।"]},
+
+{lab:"extra-2",id:"344A",name:"Magnets",url:"https://codeforces.com/problemset/problem/344/A",task:"Loop + আগের মানের সাথে তুলনা",
+q:"n টা চুম্বক এক সারিতে রাখা, প্রতিটা `01` বা `10`। পাশাপাশি দুটো একই রকম হলে জোড়া লেগে এক group হয়, আলাদা হলে নতুন group শুরু হয়। মোট কয়টা group?",
+inp:"6 / 10 10 10 01 10 10",out:"3",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,i,x,prev,groups=1;
+scanf("%d",&n);
+scanf("%d",&prev);
+for(i=2;i<=n;i++)
+{
+    scanf("%d",&x);
+    if(x!=prev)
+    {
+        groups++;
+    }
+    prev=x;
+}
+printf("%d\n",groups);
+    return 0;
+}`,
+notes:["`%d` দিয়ে পড়লে `01` হয়ে যায় 1, আর `10` থাকে 10। তাই string লাগে না!","আগেরটার (`prev`) থেকে আলাদা হলেই নতুন group।"]},
+
+{lab:"extra-2",id:"158A",name:"Next Round",url:"https://codeforces.com/problemset/problem/158/A",task:"Loop + if-else",
+q:"n জন প্রতিযোগীর score বড় থেকে ছোট ক্রমে দেওয়া আছে। k-তম জনের score-এর সমান বা বেশি পেয়েছে, আর score 0-এর বেশি: এমন সবাই পরের round-এ যাবে। কতজন যাবে?",
+inp:"8 5 / 10 9 8 7 7 7 5 5",out:"6",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,k,i,a,kth=0,count=0;
+scanf("%d %d",&n,&k);
+for(i=1;i<=n;i++)
+{
+    scanf("%d",&a);
+    if(i==k)
+    {
+        kth=a;
+    }
+    if(i<=k)
+    {
+        if(a>0)
+        {
+            count++;
+        }
+    }
+    else
+    {
+        if(a>0 && a==kth)
+        {
+            count++;
+        }
+    }
+}
+printf("%d\n",count);
+    return 0;
+}`,
+notes:["Array ছাড়া কৌশল: score বড় থেকে ছোট সাজানো, তাই k পর্যন্ত সবাই নিশ্চয়ই k-তমর সমান বা বেশি। তাদের শুধু 0-এর বেশি কিনা দেখি।","k-এর পরে যারা, তারা k-তমর সমান হলেই যাবে।"]},
+
+{lab:"extra-2",id:"200B",name:"Drinks",url:"https://codeforces.com/problemset/problem/200/B",task:"Loop + গড় (double)",
+q:"n টা পানীয়তে কমলার রস কত শতাংশ আছে তা দেওয়া। সব সমান পরিমাণে মেশালে মিশ্রণে কত শতাংশ রস থাকবে?",
+inp:"3 / 50 50 100",out:"66.666666666667",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int n,i,p;
+double sum=0,avg;
+scanf("%d",&n);
+for(i=1;i<=n;i++)
+{
+    scanf("%d",&p);
+    sum=sum+p;
+}
+avg=sum/n;
+printf("%.12f\n",avg);
+    return 0;
+}`,
+notes:["উত্তর হলো গড়। `sum`-কে `double` রেখেছি, কারণ int-কে int দিয়ে ভাগ করলে দশমিক অংশ কেটে যায়।"]},
+
+{lab:"extra-3",id:"1950A",name:"Stair, Peak, or Neither?",url:"https://codeforces.com/problemset/problem/1950/A",task:"if / else if / else",
+q:"t বার তিনটা অঙ্ক a, b, c দেওয়া হবে। a<b<c হলে `STAIR`, a<b আর b>c হলে `PEAK`, না হলে `NONE`।",
+inp:"3 / 1 2 3 / 1 5 3 / 3 2 1",out:"STAIR / PEAK / NONE",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int t,a,b,c;
+scanf("%d",&t);
+while(t>0)
+{
+    scanf("%d %d %d",&a,&b,&c);
+    if(a<b && b<c)
+    {
+        printf("STAIR\n");
+    }
+    else if(a<b && b>c)
+    {
+        printf("PEAK\n");
+    }
+    else
+    {
+        printf("NONE\n");
+    }
+    t=t-1;
+}
+    return 0;
+}`,
+notes:["Clock Conversion (1950C) যে contest-এর, এটাও সেই contest-এর প্রথম problem।"]},
+
+{lab:"extra-3",id:"1760A",name:"Medium Number",url:"https://codeforces.com/problemset/problem/1760/A",task:"if / else if / else",
+q:"t বার তিনটা আলাদা সংখ্যা দেওয়া হবে। মাঝের সংখ্যাটা (যেটা সবচেয়ে বড়ও না, সবচেয়ে ছোটও না) print করো।",
+inp:"2 / 5 2 6 / 14 3 4",out:"5 / 4",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int t,a,b,c;
+scanf("%d",&t);
+while(t>0)
+{
+    scanf("%d %d %d",&a,&b,&c);
+    if((a>b && a<c) || (a<b && a>c))
+    {
+        printf("%d\n",a);
+    }
+    else if((b>a && b<c) || (b<a && b>c))
+    {
+        printf("%d\n",b);
+    }
+    else
+    {
+        printf("%d\n",c);
+    }
+    t=t-1;
+}
+    return 0;
+}`,
+notes:["a মাঝের হবে যদি সে একজনের চেয়ে বড় আর অন্যজনের চেয়ে ছোট হয়।"]},
+
+{lab:"extra-3",id:"1971A",name:"My First Sorting Problem",url:"https://codeforces.com/problemset/problem/1971/A",task:"if-else",
+q:"t বার দুটো সংখ্যা x, y দেওয়া হবে। ছোটটা আগে, বড়টা পরে print করো।",
+inp:"2 / 1 9 / 8 4",out:"1 9 / 4 8",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int t,x,y;
+scanf("%d",&t);
+while(t>0)
+{
+    scanf("%d %d",&x,&y);
+    if(x<y)
+    {
+        printf("%d %d\n",x,y);
+    }
+    else
+    {
+        printf("%d %d\n",y,x);
+    }
+    t=t-1;
+}
+    return 0;
+}`,notes:[]},
+
+{lab:"extra-3",id:"1335A",name:"Candies and Two Sisters",url:"https://codeforces.com/problemset/problem/1335/A",task:"Expression",
+q:"n টা candy দুই বোনকে ভাগ করে দিতে হবে। বড় বোন বেশি পাবে, ছোট বোন কম পাবে কিন্তু অন্তত 1 টা পাবে, আর সব candy দিতে হবে। কত রকমভাবে ভাগ করা যায়?",
+inp:"7",out:"3",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int t,n;
+scanf("%d",&t);
+while(t>0)
+{
+    scanf("%d",&n);
+    printf("%d\n",(n-1)/2);
+    t=t-1;
+}
+    return 0;
+}`,
+notes:["n=7 হলে ছোট বোন পেতে পারে 1, 2 বা 3টা (বড় বোন 6, 5, 4)। সাধারণভাবে উত্তর (n−1)/2।"]},
+
+{lab:"extra-3",id:"1328A",name:"Divisibility Problem",url:"https://codeforces.com/problemset/problem/1328/A",task:"if-else + %",
+q:"t বার a আর b দেওয়া হবে। প্রতি move-এ a-কে 1 বাড়ানো যায়। সবচেয়ে কম কয়টা move-এ a, b দিয়ে নিঃশেষে ভাগ যাবে?",
+inp:"2 / 10 4 / 13 9",out:"2 / 5",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int t,a,b;
+scanf("%d",&t);
+while(t>0)
+{
+    scanf("%d %d",&a,&b);
+    if(a%b==0)
+    {
+        printf("0\n");
+    }
+    else
+    {
+        printf("%d\n",b-a%b);
+    }
+    t=t-1;
+}
+    return 0;
+}`,
+notes:["ভাগশেষ a%b হলে পরের গুণিতকে পৌঁছাতে আরও b−a%b লাগে।"]},
+
+{lab:"extra-3",id:"1409A",name:"Yet Another Two Integers Problem",url:"https://codeforces.com/problemset/problem/1409/A",task:"if-else + ceiling",
+q:"t বার a আর b দেওয়া হবে। প্রতি move-এ a-তে 1 থেকে 10-এর যেকোনো সংখ্যা যোগ বা বিয়োগ করা যায়। a থেকে b-তে যেতে সবচেয়ে কম কয়টা move লাগে?",
+inp:"2 / 13 42 / 18 4",out:"3 / 2",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int t,a,b,d;
+scanf("%d",&t);
+while(t>0)
+{
+    scanf("%d %d",&a,&b);
+    d=a-b;
+    if(d<0)
+    {
+        d=-d;
+    }
+    if(d%10==0)
+    {
+        printf("%d\n",d/10);
+    }
+    else
+    {
+        printf("%d\n",d/10+1);
+    }
+    t=t-1;
+}
+    return 0;
+}`,
+notes:["পার্থক্য d-কে 10 দিয়ে ভাগ করে উপরের দিকে round (Theatre Square-এর ceiling-এর মতো)।"]},
+
+{lab:"extra-3",id:"1999A",name:"A+B Again?",url:"https://codeforces.com/problemset/problem/1999/A",task:"Digit বের করা",
+q:"t বার একটা দুই অঙ্কের সংখ্যা n দেওয়া হবে। তার অঙ্ক দুটোর যোগফল print করো।",
+inp:"2 / 77 / 21",out:"14 / 3",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int t,n;
+scanf("%d",&t);
+while(t>0)
+{
+    scanf("%d",&n);
+    printf("%d\n",n/10+n%10);
+    t=t-1;
+}
+    return 0;
+}`,notes:[]},
+
+{lab:"extra-3",id:"1807A",name:"Plus or Minus",url:"https://codeforces.com/problemset/problem/1807/A",task:"if-else",
+q:"t বার a, b, c দেওয়া হবে। হয় a+b=c, নয়তো a−b=c। যোগ হলে `+`, বিয়োগ হলে `-` print করো।",
+inp:"2 / 1 2 3 / 3 2 1",out:"+ / -",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int t,a,b,c;
+scanf("%d",&t);
+while(t>0)
+{
+    scanf("%d %d %d",&a,&b,&c);
+    if(a+b==c)
+    {
+        printf("+\n");
+    }
+    else
+    {
+        printf("-\n");
+    }
+    t=t-1;
+}
+    return 0;
+}`,notes:[]},
+
+{lab:"extra-3",id:"1899A",name:"Game with Integers",url:"https://codeforces.com/problemset/problem/1899/A",task:"if-else + %",
+q:"একটা সংখ্যা n নিয়ে Vanya আর Vova পালা করে খেলে, Vanya আগে। প্রতি চালে 1 যোগ বা বিয়োগ করা যায়। Vanya-র চালের পর সংখ্যা 3 দিয়ে ভাগ গেলে Vanya জেতে; 10 চালেও না হলে Vova জেতে। Vanya জিতলে `First`, না হলে `Second`।",
+inp:"3 / 1 / 3 / 5",out:"First / Second / First",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int t,n;
+scanf("%d",&t);
+while(t>0)
+{
+    scanf("%d",&n);
+    if(n%3==0)
+    {
+        printf("Second\n");
+    }
+    else
+    {
+        printf("First\n");
+    }
+    t=t-1;
+}
+    return 0;
+}`,
+notes:["n 3 দিয়ে ভাগ না গেলে Vanya প্রথম চালেই 1 যোগ বা বিয়োগ করে জিতে যায়।","ভাগ গেলে Vova প্রতিবার সংখ্যাটা আবার 3-এর গুণিতকে ফিরিয়ে আনে, তাই Vanya কখনো জিততে পারে না।"]},
+
+{lab:"extra-3",id:"1360A",name:"Minimal Square",url:"https://codeforces.com/problemset/problem/1360/A",task:"if-else (min/max)",
+q:"a×b মাপের দুটো একই আয়তক্ষেত্র একটা বর্গের ভেতরে পাশাপাশি বসাতে হবে (ঘোরানো যায়)। সবচেয়ে ছোট বর্গের ক্ষেত্রফল কত?",
+inp:"2 / 3 2 / 1 1",out:"16 / 4",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int t,a,b,small,big,side;
+scanf("%d",&t);
+while(t>0)
+{
+    scanf("%d %d",&a,&b);
+    if(a<b)
+    {
+        small=a;
+        big=b;
+    }
+    else
+    {
+        small=b;
+        big=a;
+    }
+    side=2*small;
+    if(big>side)
+    {
+        side=big;
+    }
+    printf("%d\n",side*side);
+    t=t-1;
+}
+    return 0;
+}`,
+notes:["দুটোকে ছোট দিক বরাবর পাশাপাশি রাখলে এক দিক হয় 2×ছোট, অন্য দিক বড়। বর্গের বাহু এ দুটোর মধ্যে যেটা বড়।"]},
+
+{lab:"extra-3",id:"1426A",name:"Floor Number",url:"https://codeforces.com/problemset/problem/1426/A",task:"if-else + ভাগ",
+q:"একটা বিল্ডিং-এর প্রথম তলায় 2টা flat, পরের প্রতি তলায় x টা করে। Flat নম্বর n কোন তলায়?",
+inp:"2 / 7 3 / 22 5",out:"3 / 5",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int t,n,x;
+scanf("%d",&t);
+while(t>0)
+{
+    scanf("%d %d",&n,&x);
+    if(n<=2)
+    {
+        printf("1\n");
+    }
+    else
+    {
+        printf("%d\n",(n-3)/x+2);
+    }
+    t=t-1;
+}
+    return 0;
+}`,
+notes:["n ≤ 2 হলে প্রথম তলা। না হলে প্রথম তলার 2টা বাদ দিয়ে x টা করে গুনি।"]},
+
+{lab:"extra-3",id:"1729A",name:"Two Elevators",url:"https://codeforces.com/problemset/problem/1729/A",task:"if-else + abs ছাড়া দূরত্ব",
+q:"Vlad 1 তলায় দাঁড়িয়ে। লিফট ১ আছে a তলায়, সোজা নেমে আসবে। লিফট ২ এখন b তলা থেকে c তলায় যাচ্ছে, তারপর 1-এ আসবে। প্রতি তলা যেতে 1 সেকেন্ড। লিফট ১ আগে এলে `1`, লিফট ২ আগে এলে `2`, সমান হলে `3`।",
+inp:"3 / 1 2 3 / 3 1 2 / 3 2 1",out:"1 / 3 / 2",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int t,a,b,c,t1,t2,d;
+scanf("%d",&t);
+while(t>0)
+{
+    scanf("%d %d %d",&a,&b,&c);
+    t1=a-1;
+    d=b-c;
+    if(d<0)
+    {
+        d=-d;
+    }
+    t2=d+(c-1);
+    if(t1<t2)
+    {
+        printf("1\n");
+    }
+    else if(t2<t1)
+    {
+        printf("2\n");
+    }
+    else
+    {
+        printf("3\n");
+    }
+    t=t-1;
+}
+    return 0;
+}`,
+notes:["লিফট ১-এর সময় a−1। লিফট ২-এর সময় |b−c| + (c−1)। `abs` ছাড়া negative হলে `-` দিয়ে positive করেছি (Condition Calamity-র মতো)।"]},
+
+{lab:"extra-3",id:"1352A",name:"Sum of Round Numbers",url:"https://codeforces.com/problemset/problem/1352/A",task:"Loop দিয়ে digit বের করা",
+q:"যে সংখ্যার শুধু প্রথম অঙ্ক 0 নয়, বাকি সব 0 (যেমন 7, 40, 9000), তাকে round বলে। n-কে সবচেয়ে কম কয়টা round সংখ্যার যোগফল হিসেবে লেখো: আগে কয়টা, তারপর সংখ্যাগুলো।",
+inp:"1 / 5009",out:"2 / 9 5000",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int t,n,x,place,count;
+scanf("%d",&t);
+while(t>0)
+{
+    scanf("%d",&n);
+    count=0;
+    x=n;
+    while(x>0)
+    {
+        if(x%10!=0)
+        {
+            count++;
+        }
+        x=x/10;
+    }
+    printf("%d\n",count);
+    x=n;
+    place=1;
+    while(x>0)
+    {
+        if(x%10!=0)
+        {
+            printf("%d ",(x%10)*place);
+        }
+        x=x/10;
+        place=place*10;
+    }
+    printf("\n");
+    t=t-1;
+}
+    return 0;
+}`,
+notes:["প্রতিটা 0-নয় অঙ্ক একটা করে round সংখ্যা। প্রথম loop গোনে কয়টা আছে, দ্বিতীয় loop অঙ্ককে তার ঘরের মান (`place` = 1, 10, 100…) দিয়ে গুণ করে print করে।","যেকোনো ক্রমে print করলেই চলে।"]},
+
+{lab:"extra-4",id:"1950B",name:"Upscaling",url:"https://codeforces.com/problemset/problem/1950/B",task:"Is it really Christmas?",
+q:"t বার n দেওয়া হবে। 2n×2n মাপের দাবার বোর্ড আঁকো, যার প্রতিটা ঘর 2×2 মাপের। উপরের বাম ঘর `#`, তার পাশের ঘর `.`, এভাবে পালা করে।",
+inp:"1 / 2",out:"নিচে দেখো",
+sample:"##..\n##..\n..##\n..##",
+code:String.raw`#include<stdio.h>
+int main()
+{
+int t,n,i,j;
+scanf("%d",&t);
+while(t>0)
+{
+    scanf("%d",&n);
+    for(i=0;i<2*n;i++)
+    {
+        for(j=0;j<2*n;j++)
+        {
+            if((i/2+j/2)%2==0)
+            {
+                printf("#");
+            }
+            else
+            {
+                printf(".");
+            }
+        }
+        printf("\n");
+    }
+    t=t-1;
+}
+    return 0;
+}`,
+notes:["i/2 আর j/2 বলে দেয় কোন বড় ঘরে আছি। দুটোর যোগফল জোড় হলে `#`, বিজোড় হলে `.`।"]}
+];
+
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const rich=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>");
+const CODES=[];
+const box=c=>{CODES.push(c);const i=CODES.length-1;return `<div class="codebox"><button class="copy" type="button" data-i="${i}">Copy</button><pre><code>${esc(c)}</code></pre></div>`};
+const tags=p=>(p.skip?'<span class="tag">slide-এর বাইরে, বাদ দাও</span>':'')+(p.done?'<span class="tag ok">আগে solve করেছ</span>':'')+(p.star?'<span class="tag">সবচেয়ে কাছের match</span>':'');
+
+document.getElementById("board").innerHTML=LABS.map(l=>`<div class="col"><h4>${esc(l.name)}</h4>${P.filter(p=>p.lab===l.id).map(p=>`<a class="tile${p.done?" done":""}" href="#p-${p.id.toLowerCase()}"><b>${esc(p.id)}</b>${esc(p.name)}</a>`).join("")}</div>`).join("");
+const doable=P.filter(p=>!p.skip);
+const solved=doable.filter(p=>p.done).length;
+document.getElementById("progress").innerHTML=`Solve করেছ: <strong>${solved}</strong> / ${doable.length}টা (সবুজ ঘরগুলো)। এর বাইরেও Accepted: 4A, 50A, 617A, 546A, 486A, 1A।`;
+document.getElementById("nav").innerHTML=LABS.map(l=>`<a href="#${l.id}">${esc(l.name)} · ${esc(l.topic)}</a>`).join("");
+document.getElementById("main").innerHTML=LABS.map(l=>`<section class="lab" id="${l.id}"><h2>${esc(l.name)}</h2><p>${esc(l.topic)}</p>${P.filter(p=>p.lab===l.id).map(p=>`
+<article class="prob" id="p-${p.id.toLowerCase()}">
+<div class="head"><span class="pid">${esc(p.id)}</span><h3>${esc(p.name)}</h3>${tags(p)}</div>
+<div class="meta"><a href="${esc(p.url)}">${esc(p.url.replace("https://",""))}</a> · Lab task: ${esc(p.task)}</div>
+<p class="q"><strong>প্রশ্ন:</strong> ${rich(p.q)}</p>
+<div class="io"><span>Input: <code>${esc(p.inp)}</code></span><span>Output: <code>${esc(p.out)}</code></span></div>
+${p.sample?`<pre style="margin-bottom:12px"><code>${esc(p.sample)}</code></pre>`:""}
+${box(p.code)}
+${p.notes.length?`<ul class="notes">${p.notes.map(n=>`<li>${rich(n)}</li>`).join("")}</ul>`:""}
+${p.warn?`<p class="warn">${rich(p.warn)}</p>`:""}
+${(p.alts||[]).map(a=>`<details><summary>${esc(a.title)}</summary><p>${rich(a.note)}</p>${box(a.code)}</details>`).join("")}
+</article>`).join("")}</section>`).join("");
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".copy");if(!b)return;
+  const t=CODES[+b.dataset.i];
+  const done=ok=>{b.textContent=ok?"Copied":"Select";setTimeout(()=>{b.textContent="Copy"},1500)};
+  try{navigator.clipboard.writeText(t).then(()=>done(true),()=>done(false))}catch(err){done(false)}
+});
+}
+</script>
+</body>
+</html>
